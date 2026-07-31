@@ -135,14 +135,14 @@ export default function HeroSection() {
 
         // Parallax elements on scroll
         gsap.to(contentRef.current, {
-          y: -80,
-          opacity: 0.5,
+          y: -100,
+          opacity: 0,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
             start: 'top top',
-            end: 'bottom top',
-            scrub: 0.5,
+            end: '70% top',
+            scrub: true,
           },
         });
       });
@@ -264,20 +264,14 @@ export default function HeroSection() {
             </span>
           </h1>
 
-          <p className={styles.heroDesc}>
-            {t('hero.desc')}
-          </p>
+        
 
           <div className={styles.heroActions}>
             <a href="#projects" className={styles.btnPortfolio}>
-              {t('hero.portfolioBtn')}
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
+              {t('hero.workBtn')}
             </a>
             <a href="#contact" className={styles.btnHire}>
-              {t('hero.hireBtn')}
+              {t('hero.contactBtn')}
             </a>
           </div>
         </div>

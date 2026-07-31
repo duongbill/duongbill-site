@@ -4,6 +4,19 @@ import { useEffect } from 'react';
 
 export function useDragToScroll() {
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const checkIsTouchDevice = () => {
+      return (
+        'ontouchstart' in window || 
+        navigator.maxTouchPoints > 0 || 
+        window.matchMedia('(pointer: coarse)').matches ||
+        window.innerWidth <= 768
+      );
+    };
+
+    if (checkIsTouchDevice()) return;
+
     let isDown = false;
     let lastY = 0;
     let velocityY = 0;
@@ -22,7 +35,8 @@ export function useDragToScroll() {
         target.closest('a') ||
         target.closest('input') ||
         target.closest('textarea') ||
-        target.closest('.no-drag')
+        target.closest('.no-drag') ||
+        target.closest('p, span, li, h1, h2, h3, h4, h5, h6, code, pre, strong, em, b, i, u, td, th')
       ) {
         return;
       }

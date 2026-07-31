@@ -454,66 +454,87 @@
   .hero {
     height: auto !important;
     min-height: 100vh !important;
-    padding: 100px 0 60px 0 !important;
+    padding: 100px 0 40px 0 !important;
+    justify-content: center !important;
     overflow-y: visible !important;
   }
 
   .heroContent {
     flex-direction: column !important;
-    gap: 40px !important;
+    gap: 24px !important;
     padding: 0 24px !important;
     text-align: center;
+  }
+
+  /* Ảnh lên trước, text xuống sau */
+  .imageContent {
+    order: 1;
   }
 
   .textContent {
     align-items: center;
     text-align: center;
-    order: 1;
-  }
-
-  .imageContent {
     order: 2;
   }
 
   .heroTitle {
     text-align: center;
-    font-size: clamp(1.6rem, 5.2vw, 2.4rem);
+    font-size: clamp(1.7rem, 5vw, 2.6rem);
   }
 
   .heroDesc {
     text-align: center;
-    max-width: 480px;
-    margin-bottom: 20px;
+    max-width: 460px;
+    margin-bottom: 16px;
   }
 
   .heroActions {
     margin: 0 auto;
+    /* Compact inline — không full width */
+    width: auto;
   }
 
+  /* Avatar to hơn trên tablet */
   .avatarWrapper {
-    width: clamp(280px, 45vw, 360px);
-    height: clamp(280px, 45vw, 360px);
-    margin-top: 10px;
+    width: min(360px, 70vw);
+    height: min(360px, 70vw);
+    margin-top: 0;
+    margin-bottom: 4px;
   }
 }
 
 @media (max-width: 768px) {
   .hero {
-    padding: 90px 0 50px 0 !important;
+    padding: 96px 0 32px 0 !important;
+    min-height: calc(100vh - 60px) !important;
   }
 
   .heroContent {
-    gap: 30px !important;
+    gap: 12px !important;
+    padding: 0 20px !important;
+  }
+
+  .badgeHello {
+    margin-bottom: 6px !important;
   }
 
   .heroTitle {
-    font-size: clamp(1.4rem, 7vw, 1.9rem);
+    font-size: clamp(1.5rem, 7.5vw, 2rem);
+    margin-bottom: 8px !important;
+    letter-spacing: -1px;
   }
 
+  .heroDesc {
+    font-size: clamp(0.9rem, 4vw, 1rem);
+    margin-bottom: 12px !important;
+    max-width: 100%;
+  }
+
+  /* Avatar to hơn, nhưng vẫn vừa màn hình */
   .avatarWrapper {
-    width: 280px !important;
-    height: 280px !important;
-    margin-bottom: 30px !important;
+    width: min(300px, 78vw) !important;
+    height: min(300px, 78vw) !important;
+    margin-bottom: 4px !important;
   }
 
   .avatarImage {
@@ -522,19 +543,40 @@
     border-radius: 0 0 24px 24px !important;
   }
 
-  /* Hide 4 of the floating icons */
+  /* Buttons compact inline — không stacked */
+  .heroActions {
+    flex-direction: row !important;
+    width: auto !important;
+    flex-wrap: nowrap;
+    padding: 5px !important;
+    gap: 4px !important;
+    border-radius: 100px !important;
+  }
+
+  .btnPortfolio {
+    padding: 9px 18px !important;
+    font-size: 0.78rem !important;
+    white-space: nowrap;
+  }
+
+  .btnHire {
+    padding: 9px 16px !important;
+    font-size: 0.78rem !important;
+    white-space: nowrap;
+  }
+
+  /* Icon2,3,4,6 ẩn, 1 và 5 giữ như dấu hiệu nền nhẹ */
   .icon2, .icon3, .icon4, .icon6 {
     display: none !important;
   }
 
-  /* Style remaining 2 icons as very subtle background accents */
   .icon1, .icon5 {
     display: flex !important;
     position: absolute;
-    width: 44px;
-    height: 44px;
-    opacity: 0.08;
-    border-radius: 12px;
+    width: 40px;
+    height: 40px;
+    opacity: 0.06;
+    border-radius: 10px;
     background: transparent;
     border: 1px solid var(--accent);
     box-shadow: none;
@@ -544,19 +586,71 @@
   }
 
   .icon1 {
-    top: 5% !important;
+    top: 4% !important;
     left: -2% !important;
     right: auto !important;
   }
 
   .icon5 {
-    bottom: 5% !important;
+    bottom: 4% !important;
     right: -2% !important;
     left: auto !important;
   }
 
+  /* Scroll indicator — giữ lại nhưng nhỏ hơn và mờ */
   .scrollIndicator {
-    display: none !important;
+    bottom: 16px;
+    opacity: 0.55;
+    gap: 8px;
+  }
+
+  .scrollLine {
+    height: 32px;
+  }
+
+  .scrollText {
+    font-size: 0.55rem;
+    letter-spacing: 2px;
+  }
+}
+
+/* ===== Extra Small — <480px ===== */
+@media (max-width: 480px) {
+  .hero {
+    padding: 90px 0 24px 0 !important;
+  }
+  .heroTitle {
+    font-size: clamp(1.3rem, 8.5vw, 1.7rem);
+    letter-spacing: -0.5px;
+  }
+
+  .heroDesc {
+    font-size: 0.88rem;
+  }
+
+  /* Avatar vẫn to trên màn hình nhỏ */
+  .avatarWrapper {
+    width: min(280px, 84vw) !important;
+    height: min(280px, 84vw) !important;
+  }
+
+  /* Buttons giữ inline, chỉ nhỏ padding */
+  .heroActions {
+    flex-direction: row !important;
+    width: auto !important;
+    flex-wrap: nowrap;
+    padding: 4px !important;
+    gap: 3px !important;
+  }
+
+  .btnPortfolio {
+    padding: 8px 14px !important;
+    font-size: 0.75rem !important;
+  }
+
+  .btnHire {
+    padding: 8px 12px !important;
+    font-size: 0.75rem !important;
   }
 }
 

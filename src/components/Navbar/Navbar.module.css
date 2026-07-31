@@ -4,7 +4,7 @@
   left: 50%;
   transform: translateX(-50%);
   width: 90%;
-  max-width: 920px;
+  max-width: 780px;
   z-index: 1000;
   pointer-events: none;
   transition: all 0.4s var(--ease-out-expo);
@@ -37,10 +37,20 @@
 }
 
 /* Left & Right Links */
-.leftLinks, .rightLinks {
+.leftLinks {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex: 1;
+  justify-content: flex-start;
+}
+
+.rightLinks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  justify-content: flex-end;
 }
 
 /* Link */
@@ -50,7 +60,7 @@
   letter-spacing: 0.3px;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.7);
-  padding: 8px 22px;
+  padding: 8px 16px;
   border-radius: 100px;
   transition: all 0.3s ease;
   position: relative;
@@ -73,7 +83,7 @@
   letter-spacing: 0.3px;
   text-transform: uppercase;
   color: #ffffff;
-  padding: 8px 22px;
+  padding: 8px 16px;
   border-radius: 100px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -108,6 +118,8 @@
   display: flex;
   align-items: center;
   gap: 2px;
+  flex-shrink: 0;
+  margin: 0 16px;
 }
 
 .logoText {
@@ -207,86 +219,185 @@
   font-weight: 700;
 }
 
-@media (max-width: 820px) {
+/* navLangInline — ẩn trên desktop, chỉ hiện trong mobile pill */
+.navLangInline {
+  display: none;
+}
+
+/* ===== MOBILE — ≤960px ===== */
+@media (max-width: 960px) {
   .leftLinks, .rightLinks {
     display: none;
   }
+
+  /* Ẩn floating lang switcher (đã tích hợp trong navbar) */
+  .langSwitchFloating {
+    display: none !important;
+  }
+
   .hamburger {
     display: flex;
   }
+
+  /* Navbar vẫn floating pill — nhỏ hơn nhưng giữ premium look */
   .nav {
-    top: 0 !important;
-    left: 0 !important;
-    transform: none !important;
-    width: 100% !important;
-    max-width: 100% !important;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 480px;
   }
+
+  .nav.scrolled {
+    top: 10px;
+  }
+
+  /* Capsule trên mobile — giữ pill shape */
   .capsule {
-    height: 60px !important;
-    border-radius: 0 !important;
-    border-left: none !important;
-    border-right: none !important;
-    border-top: none !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-    padding: 0 20px !important;
+    height: 54px;
+    padding: 0 16px;
+    background: rgba(10, 14, 28, 0.97);
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.04);
   }
+
+  /* Mobile Menu — compact dropdown (không full-screen) */
   .mobileOverlay {
-    top: 60px !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    border-radius: 0 !important;
-    border: none !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-    height: calc(100vh - 60px) !important;
-    padding: 30px 20px !important;
+    top: calc(100% + 12px);
+    left: 0;
+    right: 0;
+    bottom: auto;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    max-height: 70vh;
+    height: auto;
+    padding: 20px 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgba(10, 14, 28, 0.98);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    gap: 6px;
+    align-items: stretch;
     justify-content: flex-start;
-    align-items: center;
-    gap: 20px;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top center;
   }
+
+  .mobileOverlayOpen {
+    transform: translateY(0) scale(1);
+  }
+
   .mobileLink {
-    font-size: 1.3rem !important;
-    text-align: center;
+    font-size: 1rem;
+    text-align: left;
     width: 100%;
+    padding: 14px 20px;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    border-radius: 14px;
   }
 }
 
-.langSwitch {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  color: #ffffff;
+/* Flag Switcher Pill */
+.langSwitchPill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border);
-  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3px;
   border-radius: 100px;
-  cursor: pointer;
+  height: 32px;
   transition: all 0.3s ease;
-  margin-right: 4px;
 }
 
-.langSwitch:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.2);
+.langSwitchPill:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.15);
 }
 
-.mobileLangSwitch {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 10px 24px;
-  border-radius: 12px;
+.langFlagBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: transparent;
   cursor: pointer;
+  opacity: 0.45;
+  transition: all 0.3s ease;
+  padding: 0;
+  border: none;
+}
+
+.langFlagBtn:hover {
+  opacity: 0.85;
+  transform: scale(1.05);
+}
+
+.langFlagActive {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.mobileLangWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 12px 20px;
   width: 100%;
-  max-width: 240px;
-  text-align: center;
-  transition: all 0.3s ease;
-  margin-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.mobileLangSwitch:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+.mobileLangLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.langSwitchFloating {
+  position: fixed;
+  top: 37px;
+  right: 24px;
+  z-index: 1001;
+  pointer-events: auto;
+  transition: all 0.4s var(--ease-out-expo);
+}
+
+.langSwitchFloating.scrolled {
+  top: 25px;
+}
+
+/* Lang flag buttons — tăng touch target 44×44 */
+.langFlagBtn {
+  width: 36px !important;
+  height: 36px !important;
+}
+
+@media (max-width: 960px) {
+  .langFlagBtn {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  /* Language switcher trong mobile pill navbar */
+  .navLangInline {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+    margin-right: 12px;
+  }
 }

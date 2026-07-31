@@ -15,8 +15,10 @@ import Preloader from '@/components/Preloader';
 const StarsCanvas = dynamic(() => import('@/components/canvas/Stars'), { ssr: false });
 import { useDragToScroll } from '@/hooks/useDragToScroll';
 
-export default function Layout({ children }) {
+export default function Layout({ children, activeFlow }) {
   useDragToScroll();
+  const showNavAndFooter = activeFlow === 'work';
+
   return (
     <LanguageProvider>
       <WebGLProvider>
@@ -26,11 +28,11 @@ export default function Layout({ children }) {
           <StarsCanvas />
           <div className="app-shell">
             <CustomCursor />
-            <Navbar />
+            {showNavAndFooter && <Navbar />}
             <PageTransition>
               <main>{children}</main>
             </PageTransition>
-            <Footer />
+            {showNavAndFooter && <Footer />}
           </div>
         </SmoothScroll>
       </WebGLProvider>

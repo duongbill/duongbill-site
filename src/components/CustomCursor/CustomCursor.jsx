@@ -11,8 +11,14 @@ export default function CustomCursor() {
   const isHidden = useRef(false);
 
   useEffect(() => {
-    // Hide on touch devices
-    if ('ontouchstart' in window) return;
+    // Hide on touch and mobile devices
+    if (
+      typeof window === 'undefined' ||
+      'ontouchstart' in window ||
+      navigator.maxTouchPoints > 0 ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.innerWidth <= 768
+    ) return;
 
     const cursor = cursorRef.current;
     const dot = cursorDotRef.current;

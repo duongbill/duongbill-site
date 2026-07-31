@@ -13,33 +13,46 @@ const Earth = () => {
 	);
 };
 
-const FloatingText = ({ angle, x, z, index }: { angle: number; x: number; z: number; index: number }) => {
+const CurvedWord = ({ baseAngle, radius }: { baseAngle: number; radius: number }) => {
+	const word = "DuongBill";
+	const charAngleStep = 0.09; // Angular spacing between characters to create arc curve
 	const groupRef = useRef<THREE.Group>(null);
-	const phase = index * 0.8;
 
 	useFrame((state) => {
 		if (groupRef.current) {
 			const t = state.clock.elapsedTime;
-			// Gentle bobbing on Y axis — each instance has a unique phase
-			groupRef.current.position.y = Math.sin(t * 0.6 + phase) * 0.15;
-			// Subtle breathing opacity via scale pulse
-			const pulse = 0.97 + Math.sin(t * 0.4 + phase) * 0.03;
-			groupRef.current.scale.setScalar(pulse);
+			groupRef.current.position.y = Math.sin(t * 0.8 + baseAngle) * 0.08;
 		}
 	});
 
 	return (
-		<group ref={groupRef} position={[x, 0, z]} rotation={[0, -angle + Math.PI / 2, 0]}>
-			<Text
-				fontSize={0.3}
-				letterSpacing={0.22}
-				color="#c4b5fd"
-				anchorX="center"
-				anchorY="middle"
-				fillOpacity={0.85}
-			>
-				DuongBill
-			</Text>
+		<group ref={groupRef}>
+			{word.split("").map((char, charIdx) => {
+				// Offset angle for each character centered around 0
+				const charOffset = (charIdx - (word.length - 1) / 2) * charAngleStep;
+				const angle = baseAngle + charOffset;
+				const x = Math.cos(angle) * radius;
+				const z = Math.sin(angle) * radius;
+
+				return (
+					<group
+						key={charIdx}
+						position={[x, 0, z]}
+						rotation={[0, -angle - Math.PI / 2, 0]}
+					>
+						<Text
+							fontSize={0.24}
+							letterSpacing={0.05}
+							color="#c7d2fe"
+							anchorX="center"
+							anchorY="middle"
+							fillOpacity={0.9}
+						>
+							{char}
+						</Text>
+					</group>
+				);
+			})}
 		</group>
 	);
 };
@@ -49,24 +62,21 @@ const OrbitingText = () => {
 
 	useFrame((_, delta) => {
 		if (ringRef.current) {
-			ringRef.current.rotation.y += delta * 0.12;
+			ringRef.current.rotation.y += delta * 0.15;
 		}
 	});
 
-	const repeats = 8;
-	const radius = 3.6;
+	const repeats = 5;
+	const radius = 2.65; // Curved radius tightly hugging the sphere
 
-	const items = useMemo(() => {
-		return Array.from({ length: repeats }).map((_, i) => {
-			const angle = (i / repeats) * Math.PI * 2;
-			return { angle, x: Math.cos(angle) * radius, z: Math.sin(angle) * radius };
-		});
+	const baseAngles = useMemo(() => {
+		return Array.from({ length: repeats }).map((_, i) => (i / repeats) * Math.PI * 2);
 	}, []);
 
 	return (
-		<group ref={ringRef} rotation={[0.35, 0, 0.15]}>
-			{items.map(({ angle, x, z }, i) => (
-				<FloatingText key={i} angle={angle} x={x} z={z} index={i} />
+		<group ref={ringRef} rotation={[0.3, 0, 0.15]}>
+			{baseAngles.map((angle, i) => (
+				<CurvedWord key={i} baseAngle={angle} radius={radius} />
 			))}
 		</group>
 	);

@@ -1,0 +1,738 @@
+/* LifeStoryModal.module.css — Tinder Scrollable Profile UI */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #060914;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.tinderScrollContainer {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  max-height: 100vh;
+  background: #060914;
+  border-radius: 0;
+  overflow-y: auto;
+  box-shadow: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: none; /* Hide scrollbar Firefox */
+}
+
+.tinderScrollContainer::-webkit-scrollbar {
+  display: none; /* Hide scrollbar Chrome/Safari */
+}
+
+/* Header Bar */
+.appHeader {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: linear-gradient(to bottom, rgba(9, 13, 26, 0.9) 0%, transparent 100%);
+  backdrop-filter: blur(8px);
+}
+
+.sauceTag {
+  font-family: var(--font-mono), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ff6b81;
+  background: rgba(255, 107, 129, 0.15);
+  padding: 4px 14px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 107, 129, 0.3);
+}
+
+.closeBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* 1. Hero Photo Cover Card */
+.heroPhotoCard {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  min-height: 520px;
+  flex-shrink: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #111827;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photoDotsWrapper {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 20;
+  display: flex;
+  gap: 5px;
+}
+
+.photoDot {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.activeDot {
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+.photoNavLeft,
+.photoNavRight {
+  position: absolute;
+  top: 40px;
+  bottom: 120px;
+  width: 40%;
+  z-index: 15;
+  cursor: pointer;
+}
+
+.photoNavLeft { left: 0; }
+.photoNavRight { right: 0; }
+
+.photoCaptionBadge {
+  position: absolute;
+  top: 28px;
+  left: 16px;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.heroGradientOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 40%,
+    rgba(9, 13, 26, 0.7) 75%,
+    #090d1a 100%
+  );
+}
+
+.heroInfoContent {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nameRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.profileName {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.profileAge {
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.verifiedCheck {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: #3b82f6;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.badgePill {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  backdrop-filter: blur(10px);
+}
+
+.locationText {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.scrollDownHint {
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* 2. Detailed Profile Info Section (Tinder Light Theme Sheet) */
+.tinderDetailSheet {
+  background: #ffffff;
+  color: #18181b;
+  border-radius: 28px 28px 0 0;
+  margin-top: -24px;
+  position: relative;
+  z-index: 30;
+  padding: 24px 20px 120px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.tinderSheetHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nameAgeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tinderName {
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: #09090b;
+  margin: 0;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.tinderAge {
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: #3f3f46;
+  line-height: 1;
+}
+
+.tinderBlueCheck {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: #2563eb;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.redDownCircleBtn {
+  position: absolute;
+  top: -26px;
+  right: 20px;
+  z-index: 40;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+  color: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(56, 110, 203, 0.4);
+  transition: all 0.25s ease;
+  padding: 0;
+}
+
+.redDownCircleBtn svg {
+  display: block;
+  margin: auto;
+}
+
+.redDownCircleBtn:hover {
+  transform: scale(1.1);
+}
+
+.tinderInfoList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: #52525b;
+}
+
+.tinderInfoItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.minimalSvgIcon {
+  color: #71717a;
+  flex-shrink: 0;
+}
+
+.lookingForBanner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  padding: 14px 18px;
+  border-radius: 18px;
+}
+
+.waveHandEmoji {
+  font-size: 1.8rem;
+}
+
+.bannerTextGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bannerSub {
+  font-size: 0.75rem;
+  color: #0369a1;
+  font-weight: 500;
+}
+
+.bannerMain {
+  font-size: 0.95rem;
+  color: #0284c7;
+  font-weight: 800;
+}
+
+.tinderBioSection,
+.tinderAlbumSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tinderBioTitle {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #09090b;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.tinderBioText {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #3f3f46;
+  margin: 0;
+}
+
+.blockTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+
+.bioParagraph {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.photoStreamGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.streamPhotoCard {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.streamImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.streamCaption {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  color: #ffffff;
+}
+
+/* Tags Flex */
+.tagsFlex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.interestTag {
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 100px;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+}
+
+/* Basics Grid */
+.basicsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.basicItem {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 10px 14px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.basicLabel {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.basicValue {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Fixed Floating Action Dock */
+.fixedActionDock {
+  position: sticky;
+  bottom: 16px;
+  align-self: center;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 24px;
+  background: rgba(10, 15, 30, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 100px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.actionBtn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btnCross {
+  color: #ef4444;
+}
+
+.btnHeart {
+  color: #10b981;
+  font-size: 1.4rem;
+}
+
+.btnHeart.liked {
+  background: #10b981;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
+}
+
+/* Custom Alert Dialog Popups */
+.dialogOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  background: rgba(5, 8, 20, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.dialogBox {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: rgba(12, 18, 36, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(56, 110, 203, 0.25);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dialogBadge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 107, 129, 0.15);
+  border: 1px solid rgba(255, 107, 129, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin: 0 auto;
+}
+
+.dialogBadgeCross {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.dialogTitle {
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-align: center;
+  margin: 0;
+  color: #ffffff;
+}
+
+.dialogSub {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+  text-align: center;
+  margin: -8px 0 4px 0;
+  line-height: 1.5;
+}
+
+.dialogForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inputLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.textInput,
+.textareaInput {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.textInput:focus,
+.textareaInput:focus {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.textareaInput {
+  resize: none;
+  min-height: 80px;
+}
+
+.presetList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.presetBtn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.presetBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.activePreset {
+  background: rgba(56, 110, 203, 0.25);
+  border-color: #3b82f6;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.dialogActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.submitBtn {
+  flex: 1;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+}
+
+.submitBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.6);
+}
+
+.submitBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cancelBtn {
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.cancelBtn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.successNotice {
+  text-align: center;
+  padding: 16px 12px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 16px;
+  color: #34d399;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+}

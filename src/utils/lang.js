@@ -6,20 +6,29 @@ export const translations = {
       projects: "Projects",
       gallery: "Gallery",
       contact: "Contact",
-      talk: "Talk"
+      talk: "Talk",
     },
     hero: {
       hello: "Hello!",
       titlePart1: "I'm",
-      titlePart2: "Creative Developer",
+      titlePart2: "Software Developer",
       desc: "I design and build interactive web experiences that blend elegant typography, rich 3D elements, and clean animations to bring creative stories to life.",
-      portfolioBtn: "Portfolio",
-      hireBtn: "Hire me"
+      workBtn: "Projects 💼",
+      contactBtn: "Contact ✉️",
     },
     about: {
-      status: "STATUS: ACTIVE // CREATIVE TECH",
-      bioIntro: "Hello — I'm Duong, a 21-year-old developer based in Vietnam. I focus on crafting immersive, high-performance web applications, creative coding, and exploring artificial intelligence solutions.",
-      bioText: "I blend technical architecture with visual storytelling to build sites that not only work flawlessly but feel responsive, fluid, and memorable.",
+      status: "AVAILABLE | FREELANCE",
+      techRole: "Software Developer",
+      buildQuote: "Let's build great products together.",
+      cvVN: "CV Vietnamese",
+      cvEN: "CV English",
+      nameFirst: "NGUYEN",
+      nameLast: "HAI DUONG",
+      fullName: "Nguyen Hai Duong",
+      bioIntro:
+        "Hello — I'm Duong, a {age}-year-old developer based in Hanoi, Vietnam. I focus on developing high-performance web applications, creative coding, and exploring artificial intelligence solutions combined with IoT.",
+      bioText:
+        "I blend technical architecture with visual storytelling to build sites that not only work flawlessly but feel responsive, fluid, and memorable.",
       connectLabel: "DIRECT CONTACT:",
       copy: "COPY",
       copied: "COPIED!",
@@ -32,7 +41,7 @@ export const translations = {
       education: "Education & Growth",
       langGroup: "Languages",
       frontendGroup: "Frontend",
-      backendGroup: "Backend & DB",
+      backendGroup: "Backend & Database",
       devopsGroup: "DevOps & Tools",
       aiTestingGroup: "AI & Testing",
       otherGroup: "Other Fields",
@@ -52,64 +61,75 @@ export const translations = {
         badminton: "Badminton",
         pickleball: "Pickleball",
         chess: "Chess",
-        xiangqi: "Chinese Chess"
+        xiangqi: "Chinese Chess",
       },
       periods: {
         present: "Present",
         zenshoPeriod: "Sep 2025 - Dec 2025",
-        mhPeriod: "Jan 2026 - Jun 2026",
-        epuPeriod: "2021 - 2025",
-        selfPeriod: "2023 - Present"
+        mhPeriod: "Jan 2026 - Present",
+        epuPeriod: "2022 - Present",
+        highSchoolPeriod: "2019 - 2022",
+        secondarySchoolPeriod: "2015 - 2019",
+        primarySchoolPeriod: "2010 - 2015",
+        selfPeriod: "2023 - Present",
+      },
+      schools: {
+        epu: "Electric Power University",
+        highSchool: "Lao Cai No. 1 High School",
+        secondarySchool: "Bac Cuong Secondary School",
+        primarySchool: "Le Van Tam Primary School",
       },
       roles: {
-        mhRole: "Full-Stack Developer Intern",
-        zenshoRole: "JavaScript Developer Intern"
+        mhRole: "Full-Stack Developer Intern / Apprentice",
+        zenshoRole: "JavaScript Developer Intern",
+        epuRole: "Major: Software Engineering",
+        student: "Student",
       },
       companies: {
-        zensho: "Zensho HSC"
+        zensho: "Zensho HSC",
       },
       mhSolutionDetails: [
-        "Frontend Architecture & Development: Scaled web applications using Angular, React.js, and Next.js; built responsive components, complex forms, and data tables with Ant Design / NG-ZORRO.",
-        "Backend Integration: Designed and implemented RESTful APIs using Java Spring Boot and Node.js to manage full feature lifecycles and sync real-time data.",
-        "Performance Optimization: Managed application states via Angular Services, optimized client-side filtering/searching, and accelerated build/deployment speeds using pnpm and Turborepo.",
-        "System Logic: Engineered robust business workflows, including Role-Based Access Control (RBAC), KYC verification, digital wallet platforms, and security Audit Logs.",
-        "Workflow & Code Quality: Maintained high code standards using ESLint/Husky, managed repositories via GitLab, and adhered strictly to CI/CD pipelines."
+        "Frontend Architecture & Development: Built and scaled concurrent web applications (Webapp/CMS) using Angular, React.js, and Next.js; optimized component systems, complex forms, and data tables with Ant Design / NG-ZORRO.",
+        "Backend & API Development: Proactively designed RESTful API systems using Java Spring Boot and Node.js, ensuring seamless data synchronization and flow from Frontend to Database.",
+        "In-Depth Business Logic: Engineered complex features including Role-Based Access Control (RBAC), Know Your Customer (KYC) verification workflows, paid personal wallet integration, and system Audit Logs.",
+        "Performance Optimization: Managed state via Angular Services, established Base Monorepo models (pnpm Workspaces, Turborepo) to optimize search filters and accelerate build/deployment speeds.",
+        "Workflow & Code Management: Managed centralized source code via GitLab, applied ESLint/Husky for code quality control, and strictly adhered to CI/CD pipelines.",
       ],
       zenshoDetails: [
-        "Core Business Logic: Developed enterprise workflow engines, established multi-level conditional approval routings, and integrated automated notification triggers.",
-        "Test Automation & AI: Built automated E2E Testing workflows using Playwright; successfully leveraged AI Prompt Engineering to auto-generate test scripts, reducing manual QA overhead."
+        "System Business Logic Development: Participated in building core enterprise Workflow engines, setting up complex multi-level conditional approval routings, and integrating automated notifications.",
+        "Test Automation & AI Integration: Established automated E2E testing workflows using Playwright; applied AI Prompt Engineering to automate test script generation, optimizing manual QA time.",
       ],
       epuDetails: [
-        "Solid foundation in OOP, database design, networking, and data structures.",
-        "Completed research projects on smart energy IoT monitoring systems."
+        "Solid foundation in Object-Oriented Programming (OOP), database design, computer networking, and data structures.",
+        "Completed research projects on smart energy IoT monitoring systems.",
       ],
       selfStudyDetails: [
-        "Specializing in interactive 3D frontend structures (WebGL, Three.js, Canvas).",
-        "Experimenting with state-of-the-art UI/UX micro-interactions using GSAP."
+        "Specializing in interactive 3D frontend architectures (WebGL, Three.js, Canvas).",
       ],
       specs: {
-        focus: "Web & Intelligent Systems",
-        theme: "Modern Dark & Glassmorphic",
+        focus: "Web Systems & AI / IoT",
+        theme: "Modern Minimalist & Glassmorphic",
         origin: "Vietnam",
         role: "Fullstack Developer",
         phone: "+84 985 082 004",
-        email: "duongbill.dev@gmail.com"
+        email: "duongbill.dev@gmail.com",
       },
       specsTitle: "DETAILED PROFILE",
       specName: "Full Name",
       specAge: "Age",
       specOrigin: "Origin",
       specFocus: "Focus",
-      specTheme: "Vibe",
+      specTheme: "Style",
       specPhone: "Phone",
       specEmail: "Email",
-      specRole: "Target"
+      specRole: "Target Role",
     },
     projects: {
-      showcase: "PORTFOLIO Showcase",
-      selected: "Selected",
-      projects: "Projects",
-      subtitle: "A showcase of applications blending clean architectural code with elegant interface design.",
+      showcase: "PORTFOLIO SHOWCASE",
+      selected: "Personal Projects",
+      projects: "Featured",
+      subtitle:
+        "A curated collection of practical applications built with clean architecture, high performance, and modern UI.",
       all: "All Projects",
       web: "Web Apps",
       mobile: "Mobile Apps",
@@ -117,19 +137,24 @@ export const translations = {
       liveDemo: "Live Demo",
       source: "Source",
       haidangCategory: "E-Commerce Platform",
-      haidangDesc: "A premium, modern e-commerce platform for decorative lighting. Developed with robust database structures, search optimizations, cart functions, and an intuitive catalog.",
-      smovieCategory: "Media Streaming",
-      smovieDesc: "A comprehensive online movie streaming platform featuring user reviews, customized ratings, and advanced content discovery searches.",
+      haidangDesc:
+        "A modern e-commerce platform for decorative lighting. Developed with robust database structures, search optimization, shopping cart, and intuitive catalog.",
+      smovieCategory: "Media Streaming Platform",
+      smovieDesc:
+        "A comprehensive online movie streaming platform featuring user reviews, custom ratings, and advanced content discovery search.",
       sbookCategory: "Mobile Application",
-      sbookDesc: "An innovative, user-friendly e-book reader application designed for customized layouts, bookmarking, and local progress storage.",
-      summaryCategory: "AI & Data NLP",
-      summaryDesc: "An advanced web-based text summarization tool utilizing Natural Language Processing (NLP) models to compress articles into dense bullet points."
+      sbookDesc:
+        "A smart, user-friendly mobile e-book reader app designed for layout customization, bookmarking, and local reading progress storage.",
+      summaryCategory: "AI & Natural Language Processing",
+      summaryDesc:
+        "An advanced web-based text summarization tool utilizing Natural Language Processing (NLP) models to condense articles into concise key points.",
     },
     gallery: {
-      label: "Life & Experiments",
-      moments: "Moments",
-      gallery: "Gallery",
-      subtitle: "Each photo tells a story from my life, family, friendship, and personal journey.",
+      label: "Life & Experiences",
+      moments: "Collection",
+      gallery: "Memories",
+      subtitle:
+        "Each photo tells a story about my life, family, friends, and personal journey.",
       all: "All Photos",
       childhood: "Childhood",
       family: "Family",
@@ -148,7 +173,7 @@ export const translations = {
       studioSession1: "Studio Session 1",
       studioSession2: "Studio Session 2",
       seeMore: "See More",
-      seeLess: "Show Less"
+      seeLess: "Show Less",
     },
     contact: {
       getInTouch: "Get in Touch",
@@ -161,17 +186,54 @@ export const translations = {
       yourMessage: "Your Message.",
       messagePlaceholder: "What do you want to say?",
       sending: "Sending...",
-      send: "Send",
-      successMsg: "A humble thanks for reaching me out. I will respond to you as soon as possible.",
+      send: "Send Message",
+      successMsg:
+        "Thank you for reaching out. I will respond to you as soon as possible.",
       errorMsg: "Sorry!! Something went wrong!!",
       coffeeTitle: "Buy Me a Coffee",
-      coffeeDesc: "If my portfolio or work has brought you value, feel free to send me a warm cup of coffee via this Techcombank QR code!",
-      downloadQR: "Download QR Code"
+      coffeeDesc:
+        "If my portfolio or work has brought you value, feel free to send me a warm cup of coffee via this Techcombank QR code!",
+      downloadQR: "Download QR Code",
     },
     footer: {
       workTogether: "Let's work together",
-      top: "Top"
-    }
+      top: "Top",
+    },
+    playground: {
+      label: "PERSONAL PLAYGROUND",
+      titlePart1: "Code &",
+      titlePart2: "Life",
+      subtitle:
+        "An interesting developer balances Code and Life. Here is my small relaxation corner outside of programming.",
+      momentsTitle: "Moments & Memories",
+      momentsDesc: "A visual diary of my life, family, and friends.",
+      bookshelfTitle: "Interactive Bookshelf",
+      bookshelfDesc: "Books I've read that helped shape my self-learning mindset.",
+      readStatus: "Read",
+      readingStatus: "Reading",
+      sportsTitle: "Sports Corner",
+      sportsDesc: "Physical training, reflexes, and recharging energy.",
+      badminton: "Badminton",
+      badmintonDesc: "3 sessions/week // Reflexes & Speed",
+      football: "Football",
+      footballDesc: "1-2 matches/week // Winger & Stamina",
+      pickleball: "Pickleball",
+      pickleballDesc: "Recently // Highly dynamic",
+      petsTitle: "Pets & Aquatics",
+      petsDesc: "A small nature corner to calm the mind and cultivate patience.",
+      aquariumTitle: "Guppy Aquarium",
+      aquariumDesc: "Mini freshwater aquascape, relaxing and detail-oriented.",
+      turtleTitle: "Yellow-bellied Slider",
+      turtleDesc: "A curious, active little turtle. A lesson in patience.",
+    },
+    entryModal: {
+      title: "What would you like to explore?",
+      subtitle: "Please select the content flow you want to experience on this website:",
+      workTitle: "Explore My Work 💼",
+      workDesc: "Web/mobile projects, technical skills & work experience",
+      lifeTitle: "Explore My Life ✦",
+      lifeDesc: "Personal story showcase, hobbies & cherished memories",
+    },
   },
   vi: {
     nav: {
@@ -180,20 +242,29 @@ export const translations = {
       projects: "Dự án",
       gallery: "Kỷ niệm",
       contact: "Liên hệ",
-      talk: "Trò chuyện"
+      talk: "Trò chuyện",
     },
     hero: {
       hello: "Xin chào!",
       titlePart1: "Tôi là",
       titlePart2: "Nhà phát triển phần mềm",
-      desc: "Tôi thiết kế và phát triển các trải nghiệm web tương tác kết hợp nghệ thuật chữ thanh lịch, các yếu tố 3D sống động và hoạt ảnh mượt mà để truyền tải câu chuyện thương hiệu.",
-      portfolioBtn: "Dự án",
-      hireBtn: "Liên hệ"
+      desc: "Tôi thiết kế và phát triển các trải nghiệm web tương tác kết hợp font chữ tinh tế, phần tử 3D phong phú và hiệu ứng mượt mà.",
+      workBtn: "Dự án 💼",
+      contactBtn: "Liên hệ ✉️",
     },
     about: {
-      status: "TRẠNG THÁI: HOẠT ĐỘNG // CÔNG NGHỆ SÁNG TẠO",
-      bioIntro: "Xin chào — Tôi là Dương, lập trình viên 21 tuổi sống tại Việt Nam. Tôi tập trung phát triển các ứng dụng web hiệu năng cao, lập trình sáng tạo và khám phá các giải pháp trí tuệ nhân tạo.",
-      bioText: "Tôi kết hợp kiến trúc kỹ thuật với thiết kế thị giác trực quan để xây dựng những trang web không chỉ chạy hoàn hảo mà còn tạo cảm giác mượt mà và đáng nhớ.",
+      status: "SẴN SÀNG | FREELANCE",
+      techRole: "Lập trình viên",
+      buildQuote: "Cùng nhau xây dựng những sản phẩm tuyệt vời.",
+      cvVN: "CV Tiếng Việt",
+      cvEN: "CV Tiếng Anh",
+      nameFirst: "NGUYỄN",
+      nameLast: "HẢI DƯƠNG",
+      fullName: "Nguyễn Hải Dương",
+      bioIntro:
+        "Xin chào — Tôi là Dương, lập trình viên {age} tuổi sống tại Hà Nội, Việt Nam. Tôi tập trung phát triển các ứng dụng web hiệu năng cao, lập trình sáng tạo và khám phá các giải pháp trí tuệ nhân tạo kết hợp IoT.",
+      bioText:
+        "Tôi kết hợp kiến trúc kỹ thuật với tư duy thiết kế để tạo ra những trang web vừa vận hành mượt mà, vừa mang lại trải nghiệm độc đáo.",
       connectLabel: "LIÊN HỆ TRỰC TIẾP:",
       copy: "SAO CHÉP",
       copied: "ĐÃ SAO CHÉP!",
@@ -226,40 +297,50 @@ export const translations = {
         badminton: "Cầu lông",
         pickleball: "Pickleball",
         chess: "Cờ vua",
-        xiangqi: "Cờ tướng"
+        xiangqi: "Cờ tướng",
       },
       periods: {
         present: "Hiện tại",
         zenshoPeriod: "09/2025 - 12/2025",
         mhPeriod: "01/2026 - Hiện nay",
         epuPeriod: "2022 - Hiện nay",
-        selfPeriod: "2023 - Hiện nay"
+        highSchoolPeriod: "2019 - 2022",
+        secondarySchoolPeriod: "2015 - 2019",
+        primarySchoolPeriod: "2010 - 2015",
+        selfPeriod: "2023 - Hiện nay",
+      },
+      schools: {
+        epu: "Trường Đại học Điện lực",
+        highSchool: "THPT Số 1 Lào Cai",
+        secondarySchool: "THCS Bắc Cường",
+        primarySchool: "TH Lê Văn Tám",
       },
       roles: {
         mhRole: "Thực tập sinh - Học việc Full-Stack",
-        zenshoRole: "Thực tập sinh JavaScript"
+        zenshoRole: "Thực tập sinh JavaScript",
+        epuRole: "Chuyên ngành: Công nghệ phần mềm",
+        student: "Học sinh",
       },
       companies: {
-        zensho: "Zensho HSC"
+        zensho: "Zensho HSC",
       },
       mhSolutionDetails: [
         "Kiến trúc & Phát triển Frontend: Xây dựng và phát triển các ứng dụng web song song (Webapp/CMS) sử dụng Angular, React.js, Next.js; tối ưu hệ thống component, bảng dữ liệu và biểu mẫu phức tạp bằng Ant Design / NG-ZORRO.",
         "Phát triển API & Backend: Chủ động thiết kế hệ thống API RESTful bằng Java Spring Boot và Node.js, đảm bảo xử lý đồng bộ và luân chuyển dữ liệu trọn vẹn từ Frontend đến Cơ sở dữ liệu.",
         "Logic Nghiệp vụ Chuyên sâu: Triển khai các tính năng phức tạp như hệ thống phân quyền tài khoản (RBAC), quy trình xác thực nâng cao (KYC), tích hợp ví cá nhân trả phí và lưu vết hệ thống (Audit Log).",
         "Tối ưu Hiệu năng: Quản lý trạng thái qua Angular Service, thiết lập mô hình Base Monorepo (pnpm Workspaces, Turborepo) nhằm tối ưu hóa bộ lọc tìm kiếm và tăng tốc độ build/triển khai hệ thống.",
-        "Quy trình & Quản trị Mã nguồn: Quản lý source code tập trung qua GitLab, áp dụng ESLint/Husky để kiểm soát chất lượng mã nguồn và tuân thủ quy trình CI/CD."
+        "Quy trình & Quản trị Mã nguồn: Quản lý source code tập trung qua GitLab, áp dụng ESLint/Husky để kiểm soát chất lượng mã nguồn và tuân thủ quy trình CI/CD.",
       ],
       zenshoDetails: [
         "Phát triển Nghiệp vụ Hệ thống: Tham gia xây dựng lõi công cụ Workflow cho doanh nghiệp, thiết lập các luồng phê duyệt đa cấp rẽ nhánh phức tạp và tích hợp thông báo tự động.",
-        "Kiểm thử Tự động & Ứng dụng AI: Thiết lập quy trình kiểm thử tự động E2E bằng Playwright; ứng dụng AI Prompt Engineering vào việc tự động hóa kịch bản test nhằm tối ưu thời gian QA thủ công."
+        "Kiểm thử Tự động & Ứng dụng AI: Thiết lập quy trình kiểm thử tự động E2E bằng Playwright; ứng dụng AI Prompt Engineering vào việc tự động hóa kịch bản test nhằm tối ưu thời gian QA thủ công.",
       ],
       epuDetails: [
         "Nền tảng vững chắc về lập trình hướng đối tượng (OOP), cơ sở dữ liệu, mạng máy tính và cấu trúc dữ liệu.",
-        "Hoàn thành dự án nghiên cứu về hệ thống giám sát IoT năng lượng thông minh."
+        "Hoàn thành dự án nghiên cứu về hệ thống giám sát IoT năng lượng thông minh.",
       ],
       selfStudyDetails: [
         "Chuyên sâu về cấu trúc frontend tương tác 3D (WebGL, Three.js, Canvas).",
-        "Thử nghiệm các vi tương tác UI/UX hiện đại sử dụng GSAP."
       ],
       specs: {
         focus: "Hệ thống Web & Trí tuệ",
@@ -267,7 +348,7 @@ export const translations = {
         origin: "Việt Nam",
         role: "Fullstack Developer",
         phone: "0985.082.004",
-        email: "duongbill.dev@gmail.com"
+        email: "duongbill.dev@gmail.com",
       },
       specsTitle: "THÔNG TIN CHI TIẾT",
       specName: "Họ & Tên",
@@ -277,13 +358,14 @@ export const translations = {
       specTheme: "Phong cách",
       specPhone: "Điện thoại",
       specEmail: "Email",
-      specRole: "Định hướng"
+      specRole: "Định hướng",
     },
     projects: {
       showcase: "DANH MỤC SẢN PHẨM",
-      selected: "Dự án",
-      projects: "Tiêu biểu",
-      subtitle: "Bộ sưu tập các ứng dụng kết hợp mã nguồn sạch sẽ với thiết kế giao diện thanh lịch.",
+      selected: "Dự án cá nhân",
+      projects: "Nổi bật",
+      subtitle:
+        "Tổng hợp các dự án cá nhân thực tế được xây dựng với kiến trúc sạch, tối ưu hiệu năng và giao diện hiện đại.",
       all: "Tất cả",
       web: "Ứng dụng Web",
       mobile: "Ứng dụng Di động",
@@ -291,19 +373,24 @@ export const translations = {
       liveDemo: "Trực tiếp",
       source: "Mã nguồn",
       haidangCategory: "Nền tảng thương mại điện tử",
-      haidangDesc: "Một nền tảng thương mại điện tử cao cấp, hiện đại cho thiết bị chiếu sáng trang trí. Được phát triển với cấu trúc dữ liệu mạnh mẽ, tối ưu hóa tìm kiếm, giỏ hàng và danh mục trực quan.",
+      haidangDesc:
+        "Một nền tảng thương mại điện tử cao cấp, hiện đại cho thiết bị chiếu sáng trang trí. Được phát triển với cấu trúc dữ liệu mạnh mẽ, tối ưu hóa tìm kiếm, giỏ hàng và danh mục trực quan.",
       smovieCategory: "Phát phim trực tuyến",
-      smovieDesc: "Nền tảng phát phim trực tuyến toàn diện tích hợp đánh giá của người dùng, xếp hạng tùy chỉnh và tìm kiếm khám phá nội dung nâng cao.",
+      smovieDesc:
+        "Nền tảng phát phim trực tuyến toàn diện tích hợp đánh giá của người dùng, xếp hạng tùy chỉnh và tìm kiếm khám phá nội dung nâng cao.",
       sbookCategory: "Ứng dụng di động",
-      sbookDesc: "Ứng dụng đọc sách điện tử di động thông minh, thân thiện với người dùng được thiết kế để tùy chỉnh bố cục, đánh dấu trang và lưu trữ tiến trình đọc.",
+      sbookDesc:
+        "Ứng dụng đọc sách điện tử di động thông minh, thân thiện với người dùng được thiết kế để tùy chỉnh bố cục, đánh dấu trang và lưu trữ tiến trình đọc.",
       summaryCategory: "AI & Xử lý ngôn ngữ tự nhiên",
-      summaryDesc: "Công cụ tóm tắt văn bản nâng cao trên nền web sử dụng các mô hình Xử lý ngôn ngữ tự nhiên (NLP) để cô đọng bài viết thành các gạch đầu dòng ngắn gọn."
+      summaryDesc:
+        "Công cụ tóm tắt văn bản nâng cao trên nền web sử dụng các mô hình Xử lý ngôn ngữ tự nhiên (NLP) để cô đọng bài viết thành các gạch đầu dòng ngắn gọn.",
     },
     gallery: {
       label: "Cuộc sống & Trải nghiệm",
       moments: "Bộ sưu tập",
       gallery: "Kỷ niệm",
-      subtitle: "Mỗi bức ảnh kể lại một câu chuyện về cuộc sống, gia đình, bạn bè và hành trình cá nhân của tôi.",
+      subtitle:
+        "Mỗi bức ảnh kể lại một câu chuyện về cuộc sống, gia đình, bạn bè và hành trình cá nhân của tôi.",
       all: "Tất cả ảnh",
       childhood: "Tuổi thơ",
       family: "Gia đình",
@@ -322,7 +409,7 @@ export const translations = {
       studioSession1: "Buổi chụp Studio 1",
       studioSession2: "Buổi chụp Studio 2",
       seeMore: "Xem thêm",
-      seeLess: "Thu gọn"
+      seeLess: "Thu gọn",
     },
     contact: {
       getInTouch: "Kết nối với tôi",
@@ -336,15 +423,52 @@ export const translations = {
       messagePlaceholder: "Bạn muốn nhắn gửi điều gì?",
       sending: "Đang gửi...",
       send: "Gửi tin nhắn",
-      successMsg: "Trân trọng cảm ơn bạn đã liên hệ. Tôi sẽ phản hồi sớm nhất có thể.",
+      successMsg:
+        "Trân trọng cảm ơn bạn đã liên hệ. Tôi sẽ phản hồi sớm nhất có thể.",
       errorMsg: "Xin lỗi!! Có lỗi xảy ra trong quá trình gửi!!",
       coffeeTitle: "Mời tôi cốc cà phê",
-      coffeeDesc: "Nếu trang portfolio hoặc những chia sẻ của tôi giúp ích cho bạn, hãy mời tôi một tách cà phê ấm áp qua mã QR Techcombank này nhé!",
-      downloadQR: "Tải mã QR"
+      coffeeDesc:
+        "Nếu trang portfolio hoặc những chia sẻ của tôi giúp ích cho bạn, hãy mời tôi một tách cà phê ấm áp qua mã QR Techcombank này nhé!",
+      downloadQR: "Tải mã QR",
     },
     footer: {
       workTogether: "Hãy cùng nhau hợp tác",
-      top: "Lên đầu"
-    }
-  }
+      top: "Lên đầu",
+    },
+    playground: {
+      label: "SỞ THÍCH CÁ NHÂN",
+      titlePart1: "Code &",
+      titlePart2: "Cuộc sống",
+      subtitle:
+        "Một lập trình viên thú vị là người biết cân bằng giữa Code và Cuộc sống. Dưới đây là góc nhỏ thư giãn ngoài giờ lập trình của tôi.",
+      momentsTitle: "Khoảnh khắc kỷ niệm",
+      momentsDesc: "Nhật ký hình ảnh về cuộc sống, gia đình và bạn bè.",
+      bookshelfTitle: "Kệ sách tương tác",
+      bookshelfDesc: "Những cuốn sách đã đọc giúp định hình tư duy tự học.",
+      readStatus: "Đã đọc",
+      readingStatus: "Đang đọc",
+      sportsTitle: "Góc thể thao",
+      sportsDesc: "Rèn luyện thể lực, phản xạ và tái tạo năng lượng.",
+      badminton: "Cầu lông",
+      badmintonDesc: "3 buổi / tuần // Phản xạ & Tốc độ",
+      football: "Bóng đá",
+      footballDesc: "1-2 trận / tuần // Tiền vệ cánh & Thể lực",
+      pickleball: "Pickleball",
+      pickleballDesc: "Mới chơi gần đây // Rất năng động",
+      petsTitle: "Sinh vật cảnh",
+      petsDesc: "Góc thiên nhiên giúp tĩnh tâm và rèn sự kiên nhẫn.",
+      aquariumTitle: "Bể cá Guppy",
+      aquariumDesc: "Bể thủy sinh mini, thư giãn và chăm chút từng chi tiết.",
+      turtleTitle: "Rùa tai vàng",
+      turtleDesc: "Chú rùa nhỏ tò mò, hiếu động. Bài học về sự kiên trì.",
+    },
+    entryModal: {
+      title: "Bạn muốn khám phá điều gì?",
+      subtitle: "Vui lòng chọn luồng nội dung bạn muốn trải nghiệm trên website:",
+      workTitle: "Tìm hiểu về công việc 💼",
+      workDesc: "Dự án web/mobile, kỹ năng & kinh nghiệm làm việc",
+      lifeTitle: "Tìm hiểu về cuộc sống ✦",
+      lifeDesc: "Giao diện Story cá nhân, sở thích & kỷ niệm",
+    },
+  },
 };

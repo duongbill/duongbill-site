@@ -12,7 +12,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 import galleryItems from './galleryItems.json';
 
-
 const categories = [
   { code: 'ALL', label: 'All Photos', labelVi: 'Tất cả' },
   { code: 'Childhood', label: 'Childhood', labelVi: 'Hồi bé' },
@@ -26,24 +25,33 @@ export default function GallerySection() {
   const titleRef = useRef(null);
   const gridRef = useRef(null);
 
+  const [allItems, setAllItems] = useState(galleryItems);
   const [filter, setFilter] = useState('ALL');
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [isZoomed, setIsZoomed] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const { t } = useLanguage();
 
-  // Filter items
-  const filteredItems = galleryItems.filter(
-    (item) => filter === 'ALL' || item.category === filter
-  );
-
-  // Reset showAll when filter changes
+  // Fetch live images from API route so new images show dynamically on page load/refresh
   useEffect(() => {
-    setShowAll(false);
-  }, [filter]);
+    fetch('/api/gallery')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setAllItems(data);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
-  const initialLimit = 3;
-  const visibleItems = showAll ? filteredItems : filteredItems.slice(0, initialLimit);
+  // Filter items (exclude the hobby showcase images from the general Moments gallery)
+  const filteredItems = allItems.filter(
+    (item) => 
+      (filter === 'ALL' || item.category === filter) &&
+      !item.image.includes('guppy_aquarium') &&
+      !item.image.includes('yellow_bellied_turtle') &&
+      !item.image.includes('moment-1')
+  );
 
   // Reset zoom state on image change
   useEffect(() => {
@@ -82,18 +90,18 @@ export default function GallerySection() {
         },
       });
 
-      // Initial stagger on grid items
-      const cards = gridRef.current?.querySelectorAll(`.${styles.gridItem}`);
+      // Bento cards animation
+      const cards = sectionRef.current?.querySelectorAll(`.${styles.bentoCard}`);
       if (cards) {
         gsap.from(cards, {
-          y: 40,
+          y: 50,
           opacity: 0,
-          stagger: 0.04,
-          duration: 0.7,
-          ease: 'power2.out',
+          stagger: 0.1,
+          duration: 0.8,
+          ease: 'power3.out',
           scrollTrigger: {
-            trigger: gridRef.current,
-            start: 'top 85%',
+            trigger: sectionRef.current,
+            start: 'top 75%',
           },
         });
       }
@@ -110,8 +118,8 @@ export default function GallerySection() {
     const cards = gridRef.current?.querySelectorAll(`.${styles.gridItem}`);
     if (cards && cards.length > 0) {
       gsap.fromTo(cards, 
-        { opacity: 0, y: 20, scale: 0.95 },
-        { opacity: 1, y: 0, scale: 1, stagger: 0.03, duration: 0.45, ease: 'power2.out', overwrite: 'auto' }
+        { opacity: 0, y: 15, scale: 0.97 },
+        { opacity: 1, y: 0, scale: 1, stagger: 0.03, duration: 0.4, ease: 'power2.out', overwrite: 'auto' }
       );
     }
   }, [filter, showAll]);
@@ -152,9 +160,8 @@ export default function GallerySection() {
     setLightboxIndex((prev) => (prev - 1 + filteredItems.length) % filteredItems.length);
   };
 
-
   return (
-    <section ref={sectionRef} id="portfolio" className={`section ${styles.gallery}`}>
+    <section ref={sectionRef} id="gallery" className={`section ${styles.gallery}`}>
       
       {/* Background Glow */}
       <div className={styles.ambientGlow} />
@@ -163,115 +170,78 @@ export default function GallerySection() {
         
         {/* Section Header */}
         <div className={styles.header}>
-          <span className={styles.sectionLabel}>{t('gallery.label')}</span>
+          <span className={styles.sectionLabel}>{t('playground.label')}</span>
           <h2 ref={titleRef} className={`${styles.heading} split-text`}>
-            {t('gallery.moments')} <span className="text-gradient">{t('gallery.gallery')}</span>
+            {t('playground.titlePart1')} <span className="text-gradient">{t('playground.titlePart2')}</span>
           </h2>
           <p data-animate="gallery-subtitle" className={styles.subtitle}>
-            {t('gallery.subtitle')}
+            {t('playground.subtitle')}
           </p>
         </div>
 
-        {/* Category Filters */}
-        <div className={styles.filterTabs}>
-          {categories.map((cat) => (
-            <button
-              key={cat.code}
-              className={`${styles.filterTab} ${filter === cat.code ? styles.activeTab : ''}`}
-              onClick={() => setFilter(cat.code)}
-            >
-              <span className={styles.tabText}>
-                {cat.code === 'ALL' && t('gallery.all')}
-                {cat.code === 'Childhood' && t('gallery.childhood')}
-                {cat.code === 'Family' && t('gallery.family')}
-                {cat.code === 'Friends' && t('gallery.friends')}
-                {cat.code === 'Dbill' && t('gallery.dbill')}
-              </span>
-            </button>
-          ))}
-        </div>
+        {/* Bento Grid Playground */}
+        <div className={styles.playgroundGrid}>
+          
+          {/* Card 1: Khoảnh khắc (Moments) */}
+          <div className={`${styles.bentoCard} ${styles.cardMoments}`}>
+            <div className={styles.cardHeader}>
+              <h3 className={styles.cardTitle}>{t('playground.momentsTitle')}</h3>
+              <p className={styles.cardDesc}>{t('playground.momentsDesc')}</p>
+            </div>
+            
+            {/* Category Filters */}
+            <div className={styles.filterTabs}>
+              {categories.map((cat) => (
+                <button
+                  key={cat.code}
+                  className={`${styles.filterTab} ${filter === cat.code ? styles.activeTab : ''}`}
+                  onClick={() => setFilter(cat.code)}
+                >
+                  <span className={styles.tabText}>
+                    {cat.code === 'ALL' && t('gallery.all')}
+                    {cat.code === 'Childhood' && t('gallery.childhood')}
+                    {cat.code === 'Family' && t('gallery.family')}
+                    {cat.code === 'Friends' && t('gallery.friends')}
+                    {cat.code === 'Dbill' && t('gallery.dbill')}
+                  </span>
+                </button>
+              ))}
+            </div>
 
-        {/* Gallery Grid */}
-        <div ref={gridRef} className={styles.grid}>
-          {visibleItems.map((item, index) => (
-            <div
-              key={item.image + index}
-              className={styles.gridItem}
-              onClick={() => openLightbox(index)}
-            >
-              <div className={styles.imageCard}>
-                <Image
-                  src={item.image}
-                  alt={item.title || 'Gallery image'}
-                  fill
-                  sizes="(max-width: 576px) 100vw, (max-width: 992px) 50vw, 33vw"
-                  className={styles.image}
-                  unoptimized // Bypasses Next image optimization for raw/large uploads
-                />
-                
-                {/* Modern Hover Info Overlay */}
-                <div className={styles.overlay}>
-                  <div className={styles.overlayContent}>
-                    <span className={styles.cardCategory}>
-                      {item.category === 'Childhood' && t('gallery.childhood')}
-                      {item.category === 'Family' && t('gallery.family')}
-                      {item.category === 'Friends' && t('gallery.friends')}
-                      {item.category === 'Dbill' && t('gallery.dbill')}
-                    </span>
-                    <h4 className={styles.cardTitle}>
-                      {item.title === 'Sweet Memory' && t('gallery.sweetMemory')}
-                      {item.title === 'Family Reunion' && t('gallery.familyReunion')}
-                      {item.title === 'Family Gathering' && t('gallery.familyGathering')}
-                      {item.title === 'Warmth of Home' && t('gallery.warmthOfHome')}
-                      {item.title === 'Friendship Story' && t('gallery.friendshipStory')}
-                      {item.title === 'Joyful Moments' && t('gallery.joyfulMoments')}
-                      {item.title === 'Personal Style' && t('gallery.personalStyle')}
-                      {item.title === 'Casual Look' && t('gallery.casualLook')}
-                      {item.title === 'Profile Shoot' && t('gallery.profileShoot')}
-                      {item.title === 'Candid Shot' && t('gallery.candidShot')}
-                      {item.title === 'Studio Session 1' && t('gallery.studioSession1')}
-                      {item.title === 'Studio Session 2' && t('gallery.studioSession2')}
-                      {!['Sweet Memory', 'Family Reunion', 'Family Gathering', 'Warmth of Home', 'Friendship Story', 'Joyful Moments', 'Personal Style', 'Casual Look', 'Profile Shoot', 'Candid Shot', 'Studio Session 1', 'Studio Session 2'].includes(item.title) && item.title}
-                    </h4>
-                    <span className={styles.zoomIcon}>
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <circle cx="11" cy="11" r="8" />
-                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                        <line x1="11" y1="8" x2="11" y2="14" />
-                        <line x1="8" y1="11" x2="14" y2="11" />
-                      </svg>
-                    </span>
+            {/* Gallery Grid - Render all items for smooth horizontal swiping */}
+            <div ref={gridRef} className={styles.momentsGrid}>
+              {filteredItems.map((item, index) => (
+                <div
+                  key={item.image + index}
+                  className={styles.gridItem}
+                  onClick={() => openLightbox(index)}
+                >
+                  <div className={styles.imageCard}>
+                    <Image
+                      src={item.image}
+                      alt={item.title || 'Gallery image'}
+                      fill
+                      sizes="(max-width: 576px) 100vw, 33vw"
+                      className={styles.image}
+                      unoptimized
+                    />
+                    
+                    <div className={styles.overlay}>
+                      <div className={styles.overlayContent}>
+                        <span className={styles.zoomIcon}>
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                          </svg>
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              ))}
             </div>
-          ))}
-        </div>
-
-        {/* See More / Show Less Button */}
-        {filteredItems.length > initialLimit && (
-          <div className={styles.seeMoreContainer}>
-            <button
-              onClick={() => setShowAll(!showAll)}
-              className={styles.seeMoreBtn}
-            >
-              <span>{showAll ? t('gallery.seeLess') : t('gallery.seeMore')}</span>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className={`${styles.seeMoreIcon} ${showAll ? styles.rotateIcon : ''}`}
-              >
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </button>
           </div>
-        )}
+        </div>
 
       </div>
 
@@ -350,7 +320,6 @@ export default function GallerySection() {
               </div>
             )}
           </div>
-
 
         </div>
       )}

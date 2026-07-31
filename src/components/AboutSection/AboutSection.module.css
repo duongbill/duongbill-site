@@ -81,6 +81,7 @@
 
 .cardTimeline {
   grid-column: span 12;
+  padding-bottom: 50px;
 }
 
 /* Bio Card Styles */
@@ -115,50 +116,172 @@
   100% { transform: scale(0.95); opacity: 0.6; }
 }
 
-.bioHeader {
+/* ===== Mockup Matched Bio Card Styles ===== */
+.statusTagTop {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
-  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 24px;
+  background: rgba(30, 41, 75, 0.4);
+  border: 1px solid rgba(100, 149, 237, 0.25);
+  border-radius: 100px;
+  width: max-content;
+  margin: 0 auto 28px auto;
+  box-shadow: 0 0 20px rgba(56, 110, 203, 0.15), inset 0 0 10px rgba(56, 110, 203, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.statusPulse {
+  width: 8px;
+  height: 8px;
+  background-color: #60a5fa;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #60a5fa;
+  animation: pulseBlue 2s infinite;
+}
+
+@keyframes pulseBlue {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 16px #60a5fa; }
+  100% { transform: scale(0.9); opacity: 0.7; }
+}
+
+.statusText {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #dbeafe;
+  letter-spacing: 1.5px;
+}
+
+.bioProfileHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 16px;
+  margin-bottom: 28px;
+}
+
+.bioProfileInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
   width: 100%;
 }
 
 .bioName {
-  font-size: clamp(1.8rem, 4.2vw, 2.6rem);
-  font-weight: 800;
-  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.05;
   letter-spacing: -0.5px;
-  margin-bottom: 0;
-  color: var(--text-primary);
 }
 
-.bioName span {
-  display: inline;
+.firstName {
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  font-weight: 900;
+  color: #386ecb;
 }
 
-.bioName span:first-child {
-  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-right: 8px;
+.lastName {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 300;
+  color: #e2e8f0;
+}
+
+.cvBioRow {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cvBioBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  text-decoration: none;
+}
+
+.cvBioBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+
+.cvBioBtnOutline {
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+.cvBioBtnOutline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+/* Glassmorphic Bio Card Body */
+.bioTextCard {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 28px 24px 24px 24px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.02), 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.techTag {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3px 12px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .bioIntro {
-  color: var(--text-primary);
-  font-size: 1.15rem;
+  color: #e2e8f0;
+  font-size: 1.05rem;
   line-height: 1.7;
-  margin-bottom: 16px;
-  font-weight: 500;
+  font-weight: 400;
+  margin-top: 12px;
 }
 
-.bioText {
-  color: var(--text-secondary);
-  font-size: 1rem;
-  line-height: 1.75;
-  margin-bottom: 28px;
+/* Social Dock Bar */
+.socialDockBar {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 20px;
+  backdrop-filter: blur(12px);
 }
 
 .socialRow {
@@ -166,66 +289,69 @@
   gap: 16px;
 }
 
-.cvBioRow {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.cvBioBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  background: var(--accent);
-  color: var(--text-inverse);
-  border-radius: 14px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: all 0.3s var(--ease-out-quart);
-  border: 1px solid transparent;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.cvBioBtn:hover {
-  background: var(--accent-secondary);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px var(--accent-glow);
-}
-
-.cvBioBtnOutline {
-  background: transparent;
-  color: var(--text-primary);
-  border: 1px solid var(--border);
-}
-
-.cvBioBtnOutline:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: var(--accent);
-  color: var(--accent);
-  box-shadow: 0 8px 20px var(--accent-glow);
-}
-
 .socialLink {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  color: var(--text-secondary);
-  background: var(--bg-primary);
-  transition: all 0.3s var(--ease-out-quart);
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.04);
+  transition: all 0.3s ease;
 }
 
 .socialLink:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-glow);
-  transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 10px 20px var(--accent-glow);
+  color: #ffffff;
+  border-color: #386ecb;
+  background: rgba(56, 110, 203, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(56, 110, 203, 0.3);
+}
+
+.sparkleIcon {
+  position: absolute;
+  right: 16px;
+  bottom: -6px;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.buildQuoteText {
+  text-align: center;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 576px) {
+  .bioProfileHeader {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .bioProfileInfo {
+    align-items: center;
+  }
+  
+  .cvBioRow {
+    justify-content: center;
+  }
+  
+  .techTag {
+    position: static;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  
+  .bioTextCard {
+    padding: 20px 16px;
+    text-align: center;
+  }
 }
 
 /* Avatar Card Styles (HUD camera theme) */
@@ -629,7 +755,7 @@
 
 .timelineSplitGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 40px;
   position: relative;
   z-index: 1;
@@ -779,12 +905,31 @@
   
   .bentoCard {
     grid-column: span 12 !important;
-    padding: 24px;
+    padding: 24px 20px;
     border-radius: 20px;
   }
-  
+
+  /* Skills grid: auto-fill thay vì 1 col cứng */
   .skillsGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+  }
+
+  /* Reset min-height cứng */
+  .cardSpecs {
+    min-height: auto;
+  }
+
+  /* Copy button — tăng touch target */
+  .copyBtn {
+    min-height: 44px;
+    min-width: 80px;
+  }
+
+  /* Social links — đảm bảo 44x44 */
+  .socialLink {
+    width: 48px;
+    height: 48px;
   }
   
   .timelineSplitGrid {
@@ -796,5 +941,31 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
+  }
+}
+
+/* Disable hover spotlight effect trên touch devices */
+@media (hover: none) {
+  .bentoCard::before {
+    display: none;
+  }
+
+  .bentoCard:hover {
+    transform: none;
+  }
+
+  .bentoCard:active {
+    border-color: var(--accent);
+    box-shadow: 0 8px 24px var(--accent-glow);
+  }
+
+  .skillTag:hover {
+    transform: none;
+  }
+
+  .skillTag:active {
+    background: var(--accent-glow) !important;
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
   }
 }

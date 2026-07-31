@@ -164,38 +164,57 @@ const Contact = () => {
 				initial="hidden"
 				whileInView="show"
 				viewport={{ once: true }}
-				className="w-full bg-black-100/45 backdrop-blur-xl border border-white/10 p-8 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8"
+				className="w-full bg-black-100/45 backdrop-blur-xl border border-white/10 p-8 rounded-2xl flex flex-col items-center justify-center gap-6 text-center"
 			>
-				<div className="flex flex-col md:flex-row items-center gap-8 md:text-left text-center">
-					{/* QR Code and Download Button Container */}
-					<div className="flex flex-col items-center gap-3 flex-shrink-0">
-						<div className="w-40 h-40 relative group overflow-hidden rounded-2xl border border-white/10 shadow-lg bg-white/5 p-2 flex items-center justify-center">
-							<img
-								src="/images/qr_techcombank.jpg"
-								alt="Techcombank QR"
-								className="w-full h-full object-contain rounded-xl transition-all duration-300 group-hover:scale-105"
-							/>
-						</div>
-						<a
-							href="/images/qr_techcombank.jpg"
-							download="Techcombank_QR_DuongBill.jpg"
-							className="flex items-center gap-2 px-4 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 hover:text-white transition-all text-xs font-semibold shadow-md active:scale-95 cursor-pointer"
-						>
-							📥 {t("contact.downloadQR")}
-						</a>
+				{/* Extra Large QR Code Container */}
+				<div className="flex flex-col items-center gap-4 w-full max-w-sm">
+					<div className="w-full aspect-square relative group overflow-hidden rounded-3xl border border-white/20 shadow-2xl bg-white p-3 flex items-center justify-center">
+						<img
+							src="/images/qr_techcombank.jpg"
+							alt="Techcombank QR"
+							className="w-full h-full object-contain rounded-2xl transition-all duration-300 group-hover:scale-105"
+						/>
 					</div>
-					<div className="flex flex-col max-w-xl">
-						<h4 className="text-white font-bold text-xl flex items-center gap-2 justify-center md:justify-start">
-							☕ {t("contact.coffeeTitle")}
-						</h4>
-						<p className="text-white/60 text-sm mt-3 leading-relaxed">
-							{t("contact.coffeeDesc")}
-						</p>
-					</div>
+					<a
+						href="/images/qr_techcombank.jpg"
+						download="Techcombank_QR_DuongBill.jpg"
+						className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-all text-sm font-semibold shadow-md active:scale-95 cursor-pointer mt-1"
+					>
+						📥 {t("contact.downloadQR")}
+					</a>
 				</div>
-				<div className="flex flex-col items-center md:items-end justify-center">
-					<span className="text-white/40 text-xs uppercase tracking-widest font-semibold">Techcombank QR Pay</span>
-					<span className="text-[var(--accent)] font-mono text-lg font-bold mt-1">NGUYEN HAI DUONG</span>
+
+				{/* Account Number & Account Holder Name */}
+				<div className="flex flex-col items-center gap-2 mt-2">
+					<span className="text-white/40 text-xs uppercase tracking-widest font-semibold">
+						TECHCOMBANK QR PAY
+					</span>
+					
+					{/* Copyable Account Number Button */}
+					<button
+						onClick={() => {
+							navigator.clipboard.writeText("9985082004");
+							setNotification({
+								show: true,
+								type: "success",
+								message: "Đã sao chép số tài khoản (9985 0820 04)!",
+							});
+							setTimeout(() => {
+								setNotification((prev) => ({ ...prev, show: false }));
+							}, 3000);
+						}}
+						className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-400 font-mono text-xl font-bold tracking-wider transition-all active:scale-95 cursor-pointer group"
+						title="Bấm để sao chép STK"
+					>
+						<span>9985 0820 04</span>
+						<svg className="w-4 h-4 opacity-70 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 012-2v-8a2 2 0 01-2-2h-8a2 2 0 01-2 2v8a2 2 0 012 2z" />
+						</svg>
+					</button>
+
+					<span className="text-white font-bold text-base tracking-wide mt-1">
+						NGUYEN HAI DUONG
+					</span>
 				</div>
 			</motion.div>
 

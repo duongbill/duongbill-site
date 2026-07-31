@@ -143,6 +143,31 @@
     flex-wrap: wrap;
     justify-content: center;
   }
+
+  /* Social chips: min 44px height */
+  .socialChip {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+  }
+
+  /* CTA email: scale nhỏ hơn */
+  .ctaEmail {
+    font-size: clamp(1.5rem, 7vw, 2.5rem);
+    word-break: break-word;
+    hyphens: auto;
+  }
+
+  .ctaBlock {
+    padding-bottom: 48px;
+  }
+
+  /* Marquee text: nhỏ hơn trên mobile */
+  .marqueeText {
+    font-size: clamp(2rem, 7vw, 4rem);
+  }
 }
 
 /* Infinite text marquee at the bottom */

@@ -18,27 +18,87 @@
     "year": "Early years"
   },
   {
+    "image": "/media/gallery/dating/1785465479480_2075020750654480571_737149659914782538_55964091596b1f9dc842c5c3ff6123f1.jpg",
+    "category": "Dating",
+    "title": "1785465479480 2075020750654480571 737149659914782538 55964091596b1f9dc842c5c3ff6123f1",
+    "year": "Gallery"
+  },
+  {
+    "image": "/media/gallery/dating/1785465479524_2075020750654480571_737149659914782538_1e66a024babd9f2a91f28a2c141abd60.jpg",
+    "category": "Dating",
+    "title": "1785465479524 2075020750654480571 737149659914782538 1e66a024babd9f2a91f28a2c141abd60",
+    "year": "Gallery"
+  },
+  {
+    "image": "/media/gallery/dating/1785465479537_2075020750654480571_737149659914782538_3aa292e4f913c1cf20897bd961ed5aa8.jpg",
+    "category": "Dating",
+    "title": "1785465479537 2075020750654480571 737149659914782538 3aa292e4f913c1cf20897bd961ed5aa8",
+    "year": "Gallery"
+  },
+  {
+    "image": "/media/gallery/dating/1785465479550_2075020750654480571_737149659914782538_47eee748c4be396699e7f8bb83198aaa.jpg",
+    "category": "Dating",
+    "title": "1785465479550 2075020750654480571 737149659914782538 47eee748c4be396699e7f8bb83198aaa",
+    "year": "Gallery"
+  },
+  {
+    "image": "/media/gallery/dating/1785465479560_2075020750654480571_737149659914782538_43aaa9a584d78badd6909899b47e8c06.jpg",
+    "category": "Dating",
+    "title": "1785465479560 2075020750654480571 737149659914782538 43aaa9a584d78badd6909899b47e8c06",
+    "year": "Gallery"
+  },
+  {
+    "image": "/media/gallery/dating/1785465479575_2075020750654480571_737149659914782538_361ea3d2f69ab798d142c6bfea34614b.jpg",
+    "category": "Dating",
+    "title": "1785465479575 2075020750654480571 737149659914782538 361ea3d2f69ab798d142c6bfea34614b",
+    "year": "Gallery"
+  },
+  {
+    "image": "/media/gallery/dating/1785465479590_2075020750654480571_737149659914782538_a8273ba6d05dac0a177c68209ed1e947.jpg",
+    "category": "Dating",
+    "title": "1785465479590 2075020750654480571 737149659914782538 A8273ba6d05dac0a177c68209ed1e947",
+    "year": "Gallery"
+  },
+  {
+    "image": "/media/gallery/dbill/1784193656149_2075020750654480571_737149659914782538_11d22e0f82e0871f19b625bd6afbeb51.jpg",
+    "category": "Dbill",
+    "title": "1784193656149 2075020750654480571 737149659914782538 11d22e0f82e0871f19b625bd6afbeb51",
+    "year": "Personal log"
+  },
+  {
+    "image": "/media/gallery/dbill/1784193656173_2075020750654480571_737149659914782538_adc437cbea580f6a799f61760a4ffc66.jpg",
+    "category": "Dbill",
+    "title": "1784193656173 2075020750654480571 737149659914782538 Adc437cbea580f6a799f61760a4ffc66",
+    "year": "Personal log"
+  },
+  {
+    "image": "/media/gallery/dbill/1784193656190_2075020750654480571_737149659914782538_ab3f89d4d0f52a8c477a1de753a4bc00.jpg",
+    "category": "Dbill",
+    "title": "1784193656190 2075020750654480571 737149659914782538 Ab3f89d4d0f52a8c477a1de753a4bc00",
+    "year": "Personal log"
+  },
+  {
+    "image": "/media/gallery/dbill/1784193656219_2075020750654480571_737149659914782538_0a2f52ffc4b2bf547c7b16b67c81f440.jpg",
+    "category": "Dbill",
+    "title": "1784193656219 2075020750654480571 737149659914782538 0a2f52ffc4b2bf547c7b16b67c81f440",
+    "year": "Personal log"
+  },
+  {
+    "image": "/media/gallery/dbill/1784193656229_2075020750654480571_737149659914782538_596fb8a05dce6892b96753c0f223f52f.jpg",
+    "category": "Dbill",
+    "title": "1784193656229 2075020750654480571 737149659914782538 596fb8a05dce6892b96753c0f223f52f",
+    "year": "Personal log"
+  },
+  {
     "image": "/media/gallery/dbill/dbill-1.jpg",
     "category": "Dbill",
     "title": "Personal Style",
     "year": "Personal log"
   },
   {
-    "image": "/media/gallery/dbill/dbill-2.png",
-    "category": "Dbill",
-    "title": "Casual Look",
-    "year": "Personal log"
-  },
-  {
     "image": "/media/gallery/dbill/dbill-3.png",
     "category": "Dbill",
     "title": "Profile Shoot",
-    "year": "Personal log"
-  },
-  {
-    "image": "/media/gallery/dbill/portrait-1.jpg",
-    "category": "Dbill",
-    "title": "Candid Shot",
     "year": "Personal log"
   },
   {
@@ -54,16 +114,22 @@
     "year": "Memorable days"
   },
   {
-    "image": "/media/gallery/family/family-2.jpg",
-    "category": "Family",
-    "title": "Warmth of Home",
-    "year": "Memorable days"
-  },
-  {
     "image": "/media/gallery/family/family-3.jpg",
     "category": "Family",
     "title": "Family Reunion",
     "year": "Memorable days"
+  },
+  {
+    "image": "/media/gallery/friends/1784193656205_2075020750654480571_737149659914782538_071db5eaa64894a4a57861a423cb8a18.jpg",
+    "category": "Friends",
+    "title": "1784193656205 2075020750654480571 737149659914782538 071db5eaa64894a4a57861a423cb8a18",
+    "year": "School days"
+  },
+  {
+    "image": "/media/gallery/friends/1785460867117_2075020750654480571_737149659914782538_1f50a5c2c54411df28a9f380b9a1e2a0.jpg",
+    "category": "Friends",
+    "title": "1785460867117 2075020750654480571 737149659914782538 1f50a5c2c54411df28a9f380b9a1e2a0",
+    "year": "School days"
   },
   {
     "image": "/media/gallery/friends/friends-1.jpg",
@@ -82,17 +148,5 @@
     "category": "Friends",
     "title": "Friends Hangout 3",
     "year": "School days"
-  },
-  {
-    "image": "/media/gallery/others/moment-1.jpg",
-    "category": "Others",
-    "title": "Visual Diary 1",
-    "year": "Gallery"
-  },
-  {
-    "image": "/media/gallery/others/moment-1.png",
-    "category": "Others",
-    "title": "Visual Diary 1",
-    "year": "Gallery"
   }
 ]

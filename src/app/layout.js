@@ -1,5 +1,6 @@
 import './globals.css';
 import { Be_Vietnam_Pro } from 'next/font/google';
+import DraggableChatbot from '@/components/DraggableChatbot';
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ['vietnamese', 'latin'],
@@ -25,8 +26,12 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={beVietnamPro.variable} suppressHydrationWarning>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        <DraggableChatbot />
+      </body>
     </html>
   );
 }
+
 
