@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from './LifeStoryModal.module.css';
 
 const profileData = {
@@ -29,6 +30,7 @@ const profileData = {
 };
 
 export default function LifeStoryModal({ isOpen, onClose }) {
+  const { lang, t } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const [currentPhotoIdx, setCurrentPhotoIdx] = useState(0);
   const [isLiked, setIsLiked] = useState(false);
@@ -142,6 +144,27 @@ export default function LifeStoryModal({ isOpen, onClose }) {
         
         {/* 1. Main Hero Photo Card (Top 3 Photos Only) */}
         <div className={styles.heroPhotoCard}>
+          {/* Top Bar Navigation to switch back to Work */}
+          <div className={styles.modalTopBar}>
+            <button 
+              type="button" 
+              className={styles.backToWorkBtn} 
+              onClick={onClose}
+              title={lang === 'vi' ? 'Quay lại xem Portfolio công việc' : 'Back to work portfolio'}
+            >
+              <span className={styles.backArrow}>←</span>
+              <span>{lang === 'vi' ? 'Quay lại công việc' : 'Back to Portfolio'}</span>
+            </button>
+            <button 
+              type="button" 
+              className={styles.closeModalBtn} 
+              onClick={onClose}
+              aria-label="Đóng"
+            >
+              ✕
+            </button>
+          </div>
+
           <img 
             src={topCoverPhotos[currentPhotoIdx]?.src} 
             alt="Profile photo" 

@@ -2,6 +2,13 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 
+const QUICK_PROMPTS = [
+  'Tóm tắt kinh nghiệm Full-Stack của Dương',
+  'Kiến trúc dự án sàn BĐS T&Q & hệ thống VHT?',
+  'Dương dùng AI Agents & Playwright như thế nào?',
+  'Thông tin liên hệ & lịch sẵn sàng phỏng vấn?',
+];
+
 export default function DraggableChatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
@@ -9,7 +16,7 @@ export default function DraggableChatbot() {
       id: 'welcome-1',
       role: 'assistant',
       content:
-        'Xin chào! Tôi là Trợ lý AI đại diện cho DuongBill 🚀. Bạn muốn tìm hiểu gì về kỹ năng, kinh nghiệm, dự án hay cuộc sống của DuongBill hôm nay?',
+        'Xin chào! Tôi là Trợ lý AI đại diện cho Nguyễn Hải Dương (Full-Stack Developer). Bạn có thể chọn nhanh câu hỏi bên dưới hoặc nhập thắc mắc về kinh nghiệm, dự án và kỹ năng của Dương.',
     },
   ]);
   const [input, setInput] = useState('');
@@ -138,9 +145,9 @@ export default function DraggableChatbot() {
   };
 
   // Submit Message handler (Supports Server API + Static Web Client-side Fallback)
-  const handleSendMessage = async (e) => {
+  const handleSendMessage = async (e, overrideText = null) => {
     if (e) e.preventDefault();
-    const trimmedInput = input.trim();
+    const trimmedInput = (overrideText !== null ? overrideText : input).trim();
     if (!trimmedInput || isLoading) return;
 
     setErrorMsg('');
@@ -285,9 +292,9 @@ export default function DraggableChatbot() {
           className="group relative w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 p-0.5 shadow-2xl shadow-cyan-500/40 hover:scale-105 active:scale-95 transition-all duration-200 cursor-grab flex items-center justify-center"
           title="Kéo di chuyển hoặc Bấm để mở Chatbot Gemini AI"
         >
-          <div className="w-full h-full bg-slate-950/40 rounded-[14px] flex items-center justify-center backdrop-blur-sm group-hover:bg-transparent transition-colors">
+          <div className="w-full h-full bg-slate-950/50 rounded-[14px] flex items-center justify-center group-hover:bg-transparent transition-colors">
             <svg
-              className="w-7 h-7 text-white animate-pulse"
+              className="w-6 h-6 text-white"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -300,11 +307,11 @@ export default function DraggableChatbot() {
               />
             </svg>
           </div>
-          <span className="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-slate-900 rounded-full animate-bounce"></span>
+          <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-900 rounded-full"></span>
         </button>
       ) : (
         /* Expanded Floating Chat Window */
-        <div className="w-[calc(100vw-32px)] sm:w-[420px] h-[580px] bg-slate-900/95 border border-slate-700/80 rounded-2xl shadow-2xl shadow-cyan-500/10 backdrop-blur-2xl flex flex-col overflow-hidden text-slate-100 font-sans border-cyan-500/30">
+        <div className="w-[calc(100vw-32px)] sm:w-[400px] h-[540px] bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-100 font-sans">
           {/* Drag Handle Header */}
           <div
             ref={dragRef}
@@ -320,12 +327,12 @@ export default function DraggableChatbot() {
               </div>
               <div>
                 <div className="flex items-center space-x-1.5">
-                  <h3 className="font-bold text-sm text-white">DuongBill AI Assistant</h3>
+                  <h3 className="font-bold text-sm text-white">Trợ lý AI DuongBill</h3>
                   <span className="text-[10px] text-cyan-400 bg-cyan-950/80 border border-cyan-800 px-1.5 py-0.2 rounded font-mono">
-                    ❖ Drag me
+                    ❖ Kéo thả
                   </span>
                 </div>
-                <p className="text-[10px] text-slate-400">Streaming real-time response</p>
+                <p className="text-[10px] text-slate-400">Hỗ trợ tra cứu hồ sơ & dự án</p>
               </div>
             </div>
 
@@ -378,7 +385,7 @@ export default function DraggableChatbot() {
                       isUser ? 'bg-blue-600 text-white' : 'bg-indigo-600 text-white'
                     }`}
                   >
-                    {isUser ? 'YOU' : 'AI'}
+                    {isUser ? 'BẠN' : 'AI'}
                   </div>
                   <div
                     className={`max-w-[82%] rounded-xl px-3.5 py-2.5 leading-relaxed whitespace-pre-wrap break-words shadow-sm ${
@@ -400,6 +407,28 @@ export default function DraggableChatbot() {
                 </div>
               );
             })}
+
+            {/* Recruiter Quick Prompts (shown on initial state) */}
+            {messages.length === 1 && !isLoading && (
+              <div className="pt-2 flex flex-col gap-1.5">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                  Gợi ý cho Nhà tuyển dụng:
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {QUICK_PROMPTS.map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      onClick={() => handleSendMessage(null, q)}
+                      className="text-left text-[11px] px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-blue-600/25 border border-slate-700 hover:border-blue-500/50 text-slate-200 transition-colors"
+                    >
+                      {q}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div ref={messagesEndRef} />
           </div>
 

@@ -6,7 +6,7 @@ import { translations } from '@/utils/lang';
 const LanguageContext = createContext();
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState('en');
+  const [lang, setLang] = useState('vi');
 
   // Load language from localStorage on client side
   useEffect(() => {
@@ -14,10 +14,7 @@ export function LanguageProvider({ children }) {
     if (savedLang === 'en' || savedLang === 'vi') {
       setLang(savedLang);
     } else {
-      const browserLang = navigator.language;
-      if (browserLang && browserLang.startsWith('vi')) {
-        setLang('vi');
-      }
+      setLang('vi');
     }
   }, []);
 

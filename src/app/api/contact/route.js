@@ -11,7 +11,7 @@ const escapeHtml = (unsafe) => {
 export async function POST(request) {
   try {
     const body = await request.json();
-    const { name, message, clientInfo } = body;
+    const { name, email, message, clientInfo } = body;
 
     // Validate inputs - only message is strictly required now
     if (!message || !message.trim()) {
@@ -67,10 +67,12 @@ export async function POST(request) {
     };
 
     const displayName = name && name.trim() ? name : 'Ẩn danh';
+    const displayEmail = email && email.trim() ? email : 'Không cung cấp';
 
     // Format the message for Telegram using HTML formatting
     const text = `<b>📬 Tin nhắn liên hệ mới từ Website</b>\n\n` +
                  `👤 <b>Họ tên:</b> ${escapeHtml(displayName)}\n` +
+                 `📧 <b>Liên hệ lại:</b> ${escapeHtml(displayEmail)}\n` +
                  `📝 <b>Nội dung tin nhắn:</b>\n<i>${escapeHtml(message)}</i>\n\n` +
                  `🌐 <b>Thông tin Vị trí & Mạng:</b>\n` +
                  `• <b>IP:</b> <code>${escapeHtml(ip.split(',')[0].trim())}</code>\n` +

@@ -1,125 +1,102 @@
+/* Navbar.module.css — Architectural Luxury Island Navbar */
+
 .nav {
   position: fixed;
-  top: 24px;
+  top: 20px;
   left: 50%;
   transform: translateX(-50%);
-  width: 90%;
-  max-width: 780px;
+  width: 92%;
+  max-width: 860px;
   z-index: 1000;
   pointer-events: none;
-  transition: all 0.4s var(--ease-out-expo);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav.scrolled {
-  top: 12px;
+  top: 14px;
 }
 
 .capsule {
+  position: relative;
   pointer-events: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(15, 23, 42, 0.95); /* Dark slate capsule */
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 15, 30, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 100px;
-  padding: 8px 24px;
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  padding: 6px 20px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   width: 100%;
-  height: 58px;
-  transition: all 0.4s var(--ease-out-expo);
+  height: 54px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav.scrolled .capsule {
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
-  background: rgba(15, 23, 42, 0.98);
+  background: rgba(10, 15, 30, 0.95);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
 }
 
 /* Left & Right Links */
 .leftLinks {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   flex: 1;
+  flex-basis: 0;
   justify-content: flex-start;
 }
 
 .rightLinks {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex: 1;
+  flex-basis: 0;
   justify-content: flex-end;
 }
 
-/* Link */
+/* Nav Link */
 .link {
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
-  padding: 8px 16px;
+  color: rgba(255, 255, 255, 0.65);
+  padding: 8px 14px;
   border-radius: 100px;
-  transition: all 0.3s ease;
-  position: relative;
+  transition: all 0.25s ease;
+  white-space: nowrap !important;
+  text-decoration: none;
 }
 
 .link:hover {
   color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .link.active {
-  background: var(--accent); /* Light blue highlight */
+  background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
-  box-shadow: 0 4px 12px var(--accent-glow);
 }
 
-/* Special Talk Link */
-.talkLink {
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  text-transform: uppercase;
-  color: #ffffff;
-  padding: 8px 16px;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-}
-
-.talkArrow {
-  margin-left: 6px;
-  display: inline-block;
-  transition: transform 0.3s var(--ease-out-expo);
-}
-
-.talkLink:hover {
-  background: #ffffff;
-  color: var(--bg-primary);
-  border-color: #ffffff;
-  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15);
-}
-
-.talkLink:hover .talkArrow {
-  transform: translate(2px, -2px);
-}
-
-/* Logo */
+/* Center Logo - Perfectly Centered */
 .logo {
-  font-size: 1.25rem;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.18rem;
   font-weight: 800;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.4px;
   text-decoration: none;
   display: flex;
   align-items: center;
   gap: 2px;
-  flex-shrink: 0;
-  margin: 0 16px;
+  margin: 0;
+  white-space: nowrap !important;
+  z-index: 2;
 }
 
 .logoText {
@@ -128,11 +105,88 @@
 }
 
 .logoDot {
-  color: var(--accent);
+  color: var(--accent, #386ecb);
 }
 
 .logo:hover .logoText {
-  color: var(--accent);
+  color: var(--accent, #386ecb);
+}
+
+/* Dividers */
+.navDivider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+/* Mode Switcher Button: Cuộc sống */
+.navLifeBtn {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #e9d5ff;
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  padding: 6px 14px;
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap !important;
+  flex-shrink: 0;
+}
+
+.navLifeBtn:hover {
+  background: rgba(168, 85, 247, 0.22);
+  border-color: rgba(168, 85, 247, 0.7);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+  transform: translateY(-1px);
+}
+
+.navStar {
+  font-size: 0.75rem;
+  color: #c084fc;
+}
+
+/* Minimalist Typographic Language Segment */
+.langSegment {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 100px;
+  flex-shrink: 0;
+}
+
+.langBtn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: var(--font-mono, monospace);
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: all 0.2s ease;
+}
+
+.langBtn:hover {
+  color: #ffffff;
+}
+
+.langActive {
+  color: #ffffff !important;
+}
+
+.langSlash {
+  color: rgba(255, 255, 255, 0.18);
+  font-size: 0.68rem;
+  font-family: var(--font-mono, monospace);
 }
 
 /* Hamburger */
@@ -154,8 +208,7 @@
   height: 2px;
   background: #ffffff;
   border-radius: 2px;
-  transition: transform 0.4s var(--ease-out-expo),
-              opacity 0.3s;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
 }
 
 .hamburgerOpen span:nth-child(1) {
@@ -173,40 +226,41 @@
 /* Mobile Overlay */
 .mobileOverlay {
   position: fixed;
-  top: 96px;
-  left: 5%;
-  right: 5%;
-  background: rgba(15, 23, 42, 0.98);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  top: calc(100% + 12px);
+  left: 0;
+  right: 0;
+  background: rgba(10, 15, 30, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 24px;
-  padding: 24px;
+  padding: 20px 16px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-10px);
+  transform: translateY(-10px) scale(0.98);
   pointer-events: none;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  transition: all 0.4s var(--ease-out-expo);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mobileOverlayOpen {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
   pointer-events: auto;
 }
 
 .mobileLink {
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.7);
-  padding: 12px 20px;
+  padding: 12px 18px;
   border-radius: 12px;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
+  text-decoration: none;
 }
 
 .mobileLink:hover, .mobileActive {
@@ -215,137 +269,29 @@
 }
 
 .mobileActive {
-  color: var(--accent) !important;
+  color: var(--accent, #386ecb) !important;
   font-weight: 700;
 }
 
-/* navLangInline — ẩn trên desktop, chỉ hiện trong mobile pill */
-.navLangInline {
-  display: none;
-}
-
-/* ===== MOBILE — ≤960px ===== */
-@media (max-width: 960px) {
-  .leftLinks, .rightLinks {
-    display: none;
-  }
-
-  /* Ẩn floating lang switcher (đã tích hợp trong navbar) */
-  .langSwitchFloating {
-    display: none !important;
-  }
-
-  .hamburger {
-    display: flex;
-  }
-
-  /* Navbar vẫn floating pill — nhỏ hơn nhưng giữ premium look */
-  .nav {
-    top: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: calc(100% - 32px);
-    max-width: 480px;
-  }
-
-  .nav.scrolled {
-    top: 10px;
-  }
-
-  /* Capsule trên mobile — giữ pill shape */
-  .capsule {
-    height: 54px;
-    padding: 0 16px;
-    background: rgba(10, 14, 28, 0.97);
-    border-radius: 100px;
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.04);
-  }
-
-  /* Mobile Menu — compact dropdown (không full-screen) */
-  .mobileOverlay {
-    top: calc(100% + 12px);
-    left: 0;
-    right: 0;
-    bottom: auto;
-    border-radius: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    max-height: 70vh;
-    height: auto;
-    padding: 20px 16px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    background: rgba(10, 14, 28, 0.98);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
-    gap: 6px;
-    align-items: stretch;
-    justify-content: flex-start;
-    transform: translateY(-8px) scale(0.98);
-    transform-origin: top center;
-  }
-
-  .mobileOverlayOpen {
-    transform: translateY(0) scale(1);
-  }
-
-  .mobileLink {
-    font-size: 1rem;
-    text-align: left;
-    width: 100%;
-    padding: 14px 20px;
-    min-height: 52px;
-    display: flex;
-    align-items: center;
-    border-radius: 14px;
-  }
-}
-
-/* Flag Switcher Pill */
-.langSwitchPill {
+.mobileNavLifeBtn {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  padding: 14px 18px;
   display: flex;
   align-items: center;
-  gap: 4px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 3px;
-  border-radius: 100px;
-  height: 32px;
-  transition: all 0.3s ease;
-}
-
-.langSwitchPill:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.15);
-}
-
-.langFlagBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: transparent;
+  gap: 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  background: rgba(168, 85, 247, 0.15);
   cursor: pointer;
-  opacity: 0.45;
-  transition: all 0.3s ease;
-  padding: 0;
-  border: none;
+  transition: all 0.25s ease;
+  width: 100%;
 }
 
-.langFlagBtn:hover {
-  opacity: 0.85;
-  transform: scale(1.05);
-}
-
-.langFlagActive {
-  opacity: 1;
-  background: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+.mobileNavLifeBtn:hover {
+  background: rgba(168, 85, 247, 0.28);
+  border-color: rgba(168, 85, 247, 0.7);
 }
 
 .mobileLangWrapper {
@@ -353,51 +299,38 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 8px;
-  padding: 12px 20px;
+  margin-top: 10px;
+  padding: 14px 18px 4px 18px;
   width: 100%;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .mobileLangLabel {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.5);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
-.langSwitchFloating {
-  position: fixed;
-  top: 37px;
-  right: 24px;
-  z-index: 1001;
-  pointer-events: auto;
-  transition: all 0.4s var(--ease-out-expo);
-}
-
-.langSwitchFloating.scrolled {
-  top: 25px;
-}
-
-/* Lang flag buttons — tăng touch target 44×44 */
-.langFlagBtn {
-  width: 36px !important;
-  height: 36px !important;
-}
-
+/* Responsive breakpoint */
 @media (max-width: 960px) {
-  .langFlagBtn {
-    width: 44px !important;
-    height: 44px !important;
+  .leftLinks, .rightLinks {
+    display: none;
   }
 
-  /* Language switcher trong mobile pill navbar */
-  .navLangInline {
+  .hamburger {
     display: flex;
-    align-items: center;
-    gap: 2px;
-    margin-left: auto;
-    margin-right: 12px;
+  }
+
+  .nav {
+    top: 16px;
+    width: calc(100% - 32px);
+    max-width: 440px;
+  }
+
+  .capsule {
+    height: 50px;
+    padding: 0 16px;
   }
 }

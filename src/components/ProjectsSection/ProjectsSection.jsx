@@ -1,281 +1,548 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { splitText } from '@/utils/textSplit';
 import { useLanguage } from '@/context/LanguageContext';
 import styles from './ProjectsSection.module.css';
 
-gsap.registerPlugin(ScrollTrigger);
+const CASE_STUDIES = {
+  tq: {
+    vi: {
+      problem:
+        'Bài toán kỹ thuật tôi trực tiếp giải quyết: tổ chức codebase dùng chung cho cả Webapp người dùng và trang quản trị CMS, xử lý biểu mẫu đa bước cần giữ trạng thái khi tải lại trang, tối ưu truy vấn tìm kiếm/lọc động nhiều tiêu chí và chống spam tương tác ở Backend.',
+      diagram: `Frontend Monorepo (pnpm + Turborepo — 530+ commits)
+├── Webapp (Next.js)     — Form đa bước có lưu nháp, lọc nâng cao, luồng giao dịch
+├── Admin CMS (React)    — Các màn hình kiểm duyệt, cấu hình & thống kê
+└── Shared Packages      — API routes tập trung, Auth/OTP & UI tái sử dụng
+         │  RESTful API
+         ▼
+Java Spring Boot Backend (110+ commits)
+├── Dynamic Query Layer  — jOOQ + JPA (lọc động, sắp xếp & phân trang)
+├── Anti-Spam Tracking   — Rate Limiting + Deduplication cho sự kiện tương tác
+├── Generic Spec Builder — Tái sử dụng điều kiện truy vấn JPA
+└── Auth & Core APIs     — Xác thực OTP, giao dịch ví & Global Exception Handler`,
+      highlights: [
+        'Thiết kế & vận hành kiến trúc Monorepo (pnpm Workspaces, Turborepo) theo hướng Modular Monolith để chia sẻ types, API client và UI giữa Webapp và CMS.',
+        'Xây dựng cơ chế lưu nháp & khôi phục trạng thái cho biểu mẫu đa bước, bộ lọc tìm kiếm phức tạp và các giao diện quản trị.',
+        'Tối ưu truy vấn tìm kiếm động và phân trang phía Backend bằng jOOQ kết hợp JPA; xây dựng Generic JPA Specification để tái sử dụng bộ lọc.',
+        'Triển khai cơ chế rate limiting và chống trùng lặp (deduplication) cho luồng tracking tương tác, cùng xác thực OTP và xử lý ngoại lệ tập trung.',
+      ],
+    },
+    en: {
+      problem:
+        'Key engineering challenges I owned: structuring a shared codebase for both client Webapp and Admin CMS, preserving state across complex multi-step forms, optimizing dynamic multi-criteria search queries, and preventing spam on interaction tracking endpoints.',
+      diagram: `Frontend Monorepo (pnpm + Turborepo — 530+ commits)
+├── Webapp (Next.js)     — Multi-step forms w/ draft recovery, advanced filters
+├── Admin CMS (React)    — Review workflows, configuration & analytics views
+└── Shared Packages      — Centralized API layer, Auth/OTP & reusable UI
+         │  RESTful API
+         ▼
+Java Spring Boot Backend (110+ commits)
+├── Dynamic Query Layer  — jOOQ + JPA (dynamic filtering, sorting & pagination)
+├── Anti-Spam Tracking   — Rate Limiting + Deduplication for user events
+├── Generic Spec Builder — Reusable JPA Specification query layer
+└── Auth & Core APIs     — OTP auth flows, wallet APIs & global error handling`,
+      highlights: [
+        'Bootstrapped and maintained a pnpm + Turborepo Monorepo (Modular Monolith) sharing types, API definitions, and UI primitives between Webapp and Admin CMS.',
+        'Built multi-step form workflows with draft persistence/recovery, complex filtering UI, and role-based admin screens.',
+        'Engineered high-performance dynamic search and pagination on the backend using jOOQ + JPA alongside a reusable Generic JPA Specification builder.',
+        'Implemented rate limiting and deduplication for tracking APIs, OTP authentication flows, and centralized exception handling.',
+      ],
+    },
+  },
+  vht: {
+    vi: {
+      problem:
+        'Bài toán kỹ thuật tôi trực tiếp giải quyết: xây dựng giao diện quy trình phê duyệt nhiều cấp trên nền tảng Angular lớn, kiểm soát quyền truy cập dữ liệu động theo phạm vi người dùng và ghi nhận nhật ký truy cập toàn hệ thống.',
+      diagram: `Nx / Angular Frontend (350+ commits)
+├── Workflow UI Modules  — Hàng chờ phê duyệt, đối soát ý kiến & biểu mẫu phức tạp
+├── Access Control UI    — Ma trận phân quyền người dùng & vai trò
+└── Audit & Logs UI      — Bảng nhật ký hệ thống có bộ lọc nâng cao
+         │  RESTful API
+         ▼
+Java Spring Boot + Flowable BPMN Backend (115+ commits)
+├── BPMN Integration     — Đồng bộ trạng thái quy trình với Flowable engine
+├── Dynamic RBAC Scoping — Kiểm soát phạm vi truy cập dữ liệu động theo quyền
+├── Strategy Pattern     — Tách biệt xử lý cho các nhánh nghiệp vụ khác nhau
+└── Request Audit Filter — Ghi nhận nhật ký truy cập & thao tác toàn hệ thống`,
+      highlights: [
+        'Phát triển hệ thống giao diện quy trình phê duyệt đa cấp, bảng dữ liệu lớn, ma trận phân quyền và màn hình tra cứu nhật ký hệ thống trên Nx/Angular.',
+        'Tích hợp đồng bộ luồng quy trình với Flowable BPMN trên Backend Java Spring Boot.',
+        'Triển khai cơ chế phân quyền dữ liệu động theo phạm vi (Dynamic RBAC Data Scoping) đảm bảo tách biệt quyền truy cập dữ liệu giữa các vai trò.',
+        'Áp dụng Strategy Pattern để giữ code dễ mở rộng cho nhiều nhánh nghiệp vụ và xây dựng bộ lọc Audit Log theo dõi request toàn hệ thống.',
+      ],
+    },
+    en: {
+      problem:
+        'Key engineering challenges I owned: building complex multi-level approval interfaces on a large Nx/Angular codebase, enforcing dynamic role-based data boundaries on the backend, and implementing system-wide request audit logging.',
+      diagram: `Nx / Angular Frontend (350+ commits)
+├── Workflow UI Modules  — Approval queues, review panels & complex forms
+├── Access Control UI    — User & role permission matrix management
+└── Audit & Logs UI      — Filterable system access & audit log tables
+         │  RESTful API
+         ▼
+Java Spring Boot + Flowable BPMN Backend (115+ commits)
+├── BPMN Integration     — Workflow state synchronization with Flowable engine
+├── Dynamic RBAC Scoping — Role-aware data scoping & access validation
+├── Strategy Pattern     — Modular handlers for multi-branch business flows
+└── Request Audit Filter — Request-level access & audit logging`,
+      highlights: [
+        'Built multi-level approval workflow interfaces, large data tables, permission matrices, and system log dashboards on Nx/Angular.',
+        'Integrated workflow state synchronization with Flowable BPMN on the Java Spring Boot backend.',
+        'Implemented Dynamic RBAC Data Scoping to enforce strict data access boundaries per user role.',
+        'Applied Strategy Pattern for extensible multi-branch business logic and built a request-level Audit Log filter.',
+      ],
+    },
+  },
+  vptw: {
+    vi: {
+      problem:
+        'Bài toán kỹ thuật tôi trực tiếp giải quyết: chuẩn hóa component tái sử dụng cho hệ thống nhiều biểu mẫu đa tầng, tách rõ tầng gọi API với giao diện và tối ưu tốc độ lọc/tìm kiếm phía Client.',
+      diagram: `Angular + NG-ZORRO / Ant Design UI
+ ├── Reusable Form & Data Table Components
+ ├── Client-side Search & Filter Optimization
+ └── Angular Service + API Mapping Layer
+       │  RESTful API
+       ▼
+Java Backend Services (End-to-End Feature Delivery)`,
+      highlights: [
+        'Phát triển hệ thống component tái sử dụng, bảng dữ liệu và biểu mẫu đa tầng bằng Angular & NG-ZORRO / Ant Design.',
+        'Thiết kế tầng Mapping API và quản lý trạng thái tập trung qua Angular Service; tối ưu bộ lọc và tìm kiếm tăng tốc phản hồi Client.',
+        'Triển khai các API RESTful phía Backend (Java) để hoàn thiện trọn vẹn vòng đời tính năng dưới quy trình GitLab CI/CD.',
+      ],
+    },
+    en: {
+      problem:
+        'Key engineering challenges I owned: building reusable components for multi-tier forms, decoupling API data mapping from UI state, and improving client-side filtering and search responsiveness.',
+      diagram: `Angular + NG-ZORRO / Ant Design UI
+ ├── Reusable Form & Data Table Components
+ ├── Client-side Search & Filter Optimization
+ └── Angular Service + API Mapping Layer
+       │  RESTful API
+       ▼
+Java Backend Services (End-to-End Feature Delivery)`,
+      highlights: [
+        'Developed reusable components, data tables, and multi-tier forms using Angular & NG-ZORRO / Ant Design.',
+        'Designed an API Mapping layer and state management via Angular Services; optimized client-side filters and search speed.',
+        'Delivered supporting Java RESTful APIs under GitLab CI/CD workflows.',
+      ],
+    },
+  },
+  zensho: {
+    vi: {
+      problem:
+        'Bài toán kỹ thuật tôi trực tiếp giải quyết: phát triển logic luồng phê duyệt rẽ nhánh nhiều cấp và tự động hóa kiểm thử hồi quy E2E để giảm thời gian kiểm thử thủ công.',
+      diagram: `Workflow Logic Layer (JavaScript)
+ ├── Multi-level Conditional Approval Routing
+ └── Automated Notification Triggers
+       │
+       ▼
+Playwright E2E Automation Pipeline
+ └── AI Prompt Engineering → Auto-Generated Test Scenarios`,
+      highlights: [
+        'Tham gia phát triển logic luồng phê duyệt đa cấp và tích hợp thông báo tự động.',
+        'Xây dựng quy trình kiểm thử tự động E2E bằng Playwright cho các luồng quan trọng.',
+        'Ứng dụng AI Prompt Engineering để tự động hóa việc sinh kịch bản test, nâng cao tốc độ và độ phủ kiểm thử.',
+      ],
+    },
+    en: {
+      problem:
+        'Key engineering challenges I owned: implementing multi-level conditional approval routing and automating E2E regression testing to reduce manual QA overhead.',
+      diagram: `Workflow Logic Layer (JavaScript)
+ ├── Multi-level Conditional Approval Routing
+ └── Automated Notification Triggers
+       │
+       ▼
+Playwright E2E Automation Pipeline
+ └── AI Prompt Engineering → Auto-Generated Test Scenarios`,
+      highlights: [
+        'Contributed to multi-level approval routing logic and automated notification integrations.',
+        'Built automated E2E testing workflows with Playwright for critical user flows.',
+        'Applied AI Prompt Engineering to automate test scenario generation and accelerate QA coverage.',
+      ],
+    },
+  },
+};
 
 const projects = [
   {
+    id: 'tq',
     index: '01',
+    type: 'enterprise',
+    categoryCode: 'ENTERPRISE',
+    categoryKey: 'projects.tqCategory',
+    descKey: 'projects.tqDesc',
+    title: { vi: 'Nền tảng Giao dịch BĐS T&Q', en: 'T&Q Online Real Estate Platform' },
+    team: { vi: '3 thành viên · 640+ commits', en: '3 members · 640+ commits' },
+    role: { vi: 'Lập trình viên Full-Stack (Frontend & Java Backend)', en: 'Full-Stack Developer (Frontend & Java Backend)' },
+    architecture: 'pnpm/Turborepo Monorepo · Spring Boot + jOOQ',
+    tags: ['Next.js', 'React', 'Turborepo', 'Spring Boot', 'jOOQ', 'Rate Limiting'],
+    image: null,
+    link: null,
+    github: null,
+  },
+  {
+    id: 'vht',
+    index: '02',
+    type: 'enterprise',
+    categoryCode: 'ENTERPRISE',
+    categoryKey: 'projects.viitCategory',
+    descKey: 'projects.viitDesc',
+    title: { vi: 'Hệ thống Quản lý Kế hoạch Năm VHT', en: 'VHT Annual Plan Management' },
+    team: { vi: '6 thành viên · 470+ commits', en: '6 members · 470+ commits' },
+    role: { vi: 'Lập trình viên Full-Stack (Angular & Spring Boot)', en: 'Full-Stack Developer (Angular & Spring Boot)' },
+    architecture: 'Nx/Angular · Flowable BPMN · Dynamic RBAC',
+    tags: ['Angular', 'Nx', 'Spring Boot', 'Flowable BPMN', 'RBAC', 'Audit Log'],
+    image: null,
+    link: null,
+    github: null,
+  },
+  {
+    id: 'vptw',
+    index: '03',
+    type: 'enterprise',
+    categoryCode: 'ENTERPRISE',
+    categoryKey: 'projects.vptwCategory',
+    descKey: 'projects.vptwDesc',
+    title: { vi: 'Hệ thống Tham mưu Thẩm định', en: 'Enterprise Advisory & Appraisal System' },
+    team: { vi: '5 thành viên', en: '5 members' },
+    role: { vi: 'Lập trình viên Full-Stack', en: 'Full-Stack Developer' },
+    architecture: 'Angular Service API Mapping · Java RESTful API',
+    tags: ['Angular', 'NG-ZORRO', 'Java', 'RESTful API', 'GitLab CI/CD'],
+    image: null,
+    link: null,
+    github: null,
+  },
+  {
+    id: 'zensho',
+    index: '04',
+    type: 'enterprise',
+    categoryCode: 'ENTERPRISE',
+    categoryKey: 'projects.zenshoCategory',
+    descKey: 'projects.zenshoDesc',
+    title: { vi: 'Hệ thống Workflow Zensho Holding', en: 'Zensho Holding Workflow System' },
+    team: { vi: '9 thành viên', en: '9 members' },
+    role: { vi: 'Thực tập sinh JavaScript', en: 'JavaScript Developer Intern' },
+    architecture: 'Workflow đa cấp · Playwright E2E + AI Prompt',
+    tags: ['JavaScript', 'Workflow Engine', 'Playwright', 'AI Prompt Engineering'],
+    image: null,
+    link: null,
+    github: null,
+  },
+  {
+    id: 'bc_ban_ve',
+    index: '05',
+    type: 'personal',
+    categoryCode: 'MOBILE_AI',
+    categoryKey: 'projects.bcCategory',
+    descKey: 'projects.bcDesc',
+    title: { vi: 'Sàn Vé Sự kiện NFT (Web3)', en: 'Festival Ticket Marketplace (Web3)' },
+    team: { vi: 'Mã nguồn mở', en: 'Open Source' },
+    role: { vi: 'Full-Stack & Smart Contracts', en: 'Full-Stack & Smart Contracts' },
+    architecture: 'Solidity NFT · EIP-712 · Giới hạn bán lại 110%',
+    tags: ['Solidity', 'Hardhat', 'TypeScript', 'React', 'EIP-712', 'Node.js'],
+    image: null,
+    link: null,
+    github: 'https://github.com/duongbill/BC_ban_ve',
+  },
+  {
+    id: 'csrf_lab',
+    index: '06',
+    type: 'personal',
+    categoryCode: 'MOBILE_AI',
+    categoryKey: 'projects.csrfCategory',
+    descKey: 'projects.csrfDesc',
+    title: { vi: 'Mô phỏng Tấn công CSRF & Phòng chống OWASP', en: 'CSRF Attack Simulation & OWASP Lab' },
+    team: { vi: 'Mã nguồn mở', en: 'Open Source' },
+    role: { vi: 'Thiết kế kiến trúc & Nghiên cứu OWASP', en: 'System Architect & OWASP Researcher' },
+    architecture: 'Node.js Dual-Server · CSRF Token + SameSite',
+    tags: ['Node.js', 'Express', 'MongoDB', 'OWASP', 'CSRF Protection', 'EJS'],
+    image: null,
+    link: null,
+    github: 'https://github.com/duongbill/mo_phong_tan_cong_CSRF_va_cach_fix',
+  },
+  {
+    id: 'hotel_be',
+    index: '07',
+    type: 'personal',
     categoryCode: 'WEB',
-    categoryName: 'E-Commerce Platform',
-    title: 'Đèn Hải Đăng LC',
-    description: 'A premium, modern e-commerce platform for decorative lighting. Developed with robust database structures, search optimizations, cart functions, and an intuitive catalog.',
+    categoryKey: 'projects.hotelCategory',
+    descKey: 'projects.hotelDesc',
+    title: { vi: 'Hệ thống Backend Quản lý Khách sạn', en: 'Hotel Management Backend' },
+    team: { vi: 'Mã nguồn mở', en: 'Open Source' },
+    role: { vi: 'Lập trình viên Java Backend', en: 'Java Backend Developer' },
+    architecture: 'Spring Boot · JHipster JDL · JWT + SonarQube',
+    tags: ['Java', 'Spring Boot', 'JHipster', 'JWT', 'MySQL', 'Docker'],
+    image: null,
+    link: null,
+    github: 'https://github.com/duongbill/hotel-project-backend',
+  },
+  {
+    id: 'haidang',
+    index: '08',
+    type: 'personal',
+    categoryCode: 'WEB',
+    categoryKey: 'projects.haidangCategory',
+    descKey: 'projects.haidangDesc',
+    title: { vi: 'Đèn Hải Đăng LC', en: 'Đèn Hải Đăng LC' },
     tags: ['React', 'Node.js', 'MongoDB', 'Tailwind CSS', 'PWA'],
     image: '/media/projects/denhaidang.jpg',
-    imageAlt: 'Den Hai Dang LC project preview',
+    imageAlt: 'Đèn Hải Đăng LC preview',
     link: 'https://denhaidang.com',
     github: null,
-    glowColor: 'rgba(0, 242, 254, 0.25)',
   },
   {
-    index: '02',
+    id: 'smovie',
+    index: '09',
+    type: 'personal',
     categoryCode: 'WEB',
-    categoryName: 'Media Streaming',
-    title: 'Smovie',
-    description: 'A comprehensive online movie streaming platform featuring user reviews, customized ratings, and advanced content discovery searches.',
-    tags: ['ReactJS', 'Django', 'REST API', 'PostgreSQL'],
+    categoryKey: 'projects.smovieCategory',
+    descKey: 'projects.smovieDesc',
+    title: { vi: 'Smovie — Nền tảng Xem phim', en: 'Smovie Streaming Platform' },
+    tags: ['React.js', 'Django', 'Nginx', 'PostgreSQL'],
     image: '/media/projects/smovie.jpg',
-    imageAlt: 'Smovie streaming platform preview',
+    imageAlt: 'Smovie preview',
     link: 'https://smovie.fun/',
     github: 'https://github.com/eja-edo/movie_web',
-    glowColor: 'rgba(127, 0, 255, 0.25)',
   },
   {
-    index: '03',
-    categoryCode: 'MOBILE',
-    categoryName: 'Mobile Application',
-    title: 'Sbook',
-    description: 'An innovative, user-friendly e-book reader application designed for customized layouts, bookmarking, and local progress storage.',
-    tags: ['React Native', 'Node.js', 'Express', 'AsyncStorage'],
-    image: '/media/projects/sbook.jpg',
-    imageAlt: 'Sbook mobile app preview',
-    link: null,
-    github: 'https://github.com/duongbill/sbook_app',
-    glowColor: 'rgba(16, 185, 129, 0.25)',
-  },
-  {
-    index: '04',
-    categoryCode: 'ML',
-    categoryName: 'AI & Data NLP',
-    title: 'Text Summarization',
-    description: 'An advanced web-based text summarization tool utilizing Natural Language Processing (NLP) models to compress articles into dense bullet points.',
-    tags: ['Python', 'NLTK', 'Transformers', 'Flask'],
+    id: 'summary',
+    index: '10',
+    type: 'personal',
+    categoryCode: 'MOBILE_AI',
+    categoryKey: 'projects.summaryCategory',
+    descKey: 'projects.summaryDesc',
+    title: { vi: 'Công cụ Tóm tắt Văn bản AI', en: 'AI Text Summarization' },
+    tags: ['Python', 'NLP', 'Transformers', 'Git LFS'],
     image: '/media/projects/textsummary.jpg',
-    imageAlt: 'Text summarization tool preview',
+    imageAlt: 'AI Text Summarization preview',
     link: null,
     github: 'https://github.com/duongbill/text_summary',
-    glowColor: 'rgba(239, 68, 68, 0.25)',
   },
 ];
 
 export default function ProjectsSection() {
-  const sectionRef = useRef(null);
-  const titleRef = useRef(null);
-  const gridRef = useRef(null);
   const [filter, setFilter] = useState('ALL');
-  const { t } = useLanguage();
+  const [selectedProject, setSelectedProject] = useState(null);
+  const { lang, t } = useLanguage();
 
   useEffect(() => {
-    let revertSplit = () => {};
-
-    const ctx = gsap.context(() => {
-      const titleEl = titleRef.current;
-      if (titleEl) {
-        revertSplit = splitText(titleEl);
-        gsap.from(titleEl.querySelectorAll('.split-word'), {
-          y: 60,
-          opacity: 0,
-          duration: 0.9,
-          stagger: 0.04,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 80%',
-          },
-        });
-      }
-
-      gsap.from('[data-animate="projects-subtitle"]', {
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-        },
-      });
-
-      // Stagger entrance for grid elements
-      const cards = gridRef.current?.querySelectorAll('[data-animate="project-card"]');
-      if (cards) {
-        gsap.from(cards, {
-          y: 60,
-          opacity: 0,
-          stagger: 0.1,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: gridRef.current,
-            start: 'top 85%',
-          },
-        });
-      }
-    }, sectionRef);
-
-    return () => {
-      ctx.revert();
-      revertSplit();
+    if (!selectedProject) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedProject(null);
     };
-  }, []);
-
-  // Animate grid cards when filter changes
-  useEffect(() => {
-    const cards = gridRef.current?.querySelectorAll(`.${styles.card}`);
-    if (cards && cards.length > 0) {
-      gsap.fromTo(cards, 
-        { opacity: 0, y: 20, scale: 0.98 },
-        { opacity: 1, y: 0, scale: 1, stagger: 0.06, duration: 0.4, ease: 'power2.out', overwrite: 'auto' }
-      );
-    }
-  }, [filter]);
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedProject]);
 
   const filteredProjects = projects.filter(
     (p) => filter === 'ALL' || p.categoryCode === filter
   );
 
-  return (
-    <section ref={sectionRef} id="projects" className={`section ${styles.projects}`}>
-      
-      {/* Background ambient lighting */}
-      <div className={styles.ambientGlowTop} />
-      <div className={styles.ambientGlowBottom} />
+  const curLang = lang === 'en' ? 'en' : 'vi';
 
+  const activeCaseStudy =
+    selectedProject && CASE_STUDIES[selectedProject.id]
+      ? CASE_STUDIES[selectedProject.id][curLang]
+      : null;
+
+  return (
+    <section id="projects" className={`section ${styles.projects}`}>
       <div className="container">
-        
-        {/* Section Header */}
         <div className={styles.header}>
           <span className={styles.sectionLabel}>{t('projects.showcase')}</span>
-          <h2 ref={titleRef} className={`${styles.heading} split-text`}>
-            {t('projects.selected')} <span className="text-gradient">{t('projects.projects')}</span>
+          <h2 className={styles.heading}>
+            {t('projects.selected')}{' '}
+            <span className="text-gradient">{t('projects.projects')}</span>
           </h2>
-          <p data-animate="projects-subtitle" className={styles.subtitle}>
-            {t('projects.subtitle')}
-          </p>
+          <p className={styles.subtitle}>{t('projects.subtitle')}</p>
         </div>
 
-        {/* Category Filters */}
         <div className={styles.filterTabs}>
-          {['ALL', 'WEB', 'MOBILE', 'ML'].map((cat) => (
+          {[
+            { code: 'ALL', label: t('projects.all') },
+            { code: 'ENTERPRISE', label: t('projects.enterprise') },
+            { code: 'WEB', label: t('projects.web') },
+            { code: 'MOBILE_AI', label: t('projects.mobile') },
+          ].map((tab) => (
             <button
-              key={cat}
-              className={`${styles.filterTab} ${filter === cat ? styles.activeTab : ''}`}
-              onClick={() => setFilter(cat)}
+              key={tab.code}
+              type="button"
+              className={`${styles.filterTab} ${filter === tab.code ? styles.activeTab : ''}`}
+              onClick={() => setFilter(tab.code)}
             >
-              <span className={styles.tabText}>
-                {cat === 'ALL' && t('projects.all')}
-                {cat === 'WEB' && t('projects.web')}
-                {cat === 'MOBILE' && t('projects.mobile')}
-                {cat === 'ML' && t('projects.ml')}
-              </span>
+              {tab.label}
             </button>
           ))}
         </div>
 
-        {/* Staggered 2-Column Grid */}
-        <div ref={gridRef} className={styles.grid}>
-          {filteredProjects.map((project) => {
-            // Resolve localized text keys dynamically
-            let localizedDesc = project.description;
-            let localizedCat = project.categoryName;
-            if (project.index === '01') {
-              localizedDesc = t('projects.haidangDesc');
-              localizedCat = t('projects.haidangCategory');
-            } else if (project.index === '02') {
-              localizedDesc = t('projects.smovieDesc');
-              localizedCat = t('projects.smovieCategory');
-            } else if (project.index === '03') {
-              localizedDesc = t('projects.sbookDesc');
-              localizedCat = t('projects.sbookCategory');
-            } else if (project.index === '04') {
-              localizedDesc = t('projects.summaryDesc');
-              localizedCat = t('projects.summaryCategory');
-            }
+        <div className={styles.grid}>
+          {filteredProjects.map((project) => (
+            <article key={project.id} className={styles.card}>
+              {project.image ? (
+                <div className={styles.imageWrapper}>
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt || project.title[curLang]}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 900px) 100vw, 50vw"
+                    className={styles.projectImage}
+                  />
+                  <span className={styles.personalBadge}>{t('projects.personalBadge')}</span>
+                </div>
+              ) : (
+                <div className={styles.enterpriseBanner}>
+                  <div className={styles.bannerTop}>
+                    <span className={styles.enterpriseBadge}>
+                      {project.type === 'enterprise'
+                        ? t('projects.enterpriseBadge')
+                        : t('projects.personalBadge')}
+                    </span>
+                    <span className={styles.teamMeta}>
+                      {project.type === 'enterprise'
+                        ? `${t('projects.teamLabel')}: ${project.team[curLang]}`
+                        : project.team[curLang]}
+                    </span>
+                  </div>
+                  <div className={styles.archText}>{project.architecture}</div>
+                  <div className={styles.roleText}>{project.role[curLang]}</div>
+                </div>
+              )}
 
-            return (
-              <div 
-                key={project.title} 
-                data-animate="project-card" 
-                className={styles.card}
-                style={{ '--project-glow': project.glowColor }}
-              >
-                
-                {/* Mock Browser Window */}
-                <div className={styles.browserWindow}>
-                  <div className={styles.browserHeader}>
-                    <span className={styles.browserDot} style={{ background: '#ff5f56' }} />
-                    <span className={styles.browserDot} style={{ background: '#ffbd2e' }} />
-                    <span className={styles.browserDot} style={{ background: '#27c93f' }} />
-                    <div className={styles.browserAddressBar}>
-                      {project.link ? project.link.replace('https://', '') : 'localhost:3000'}
-                    </div>
-                    <span className={styles.browserTitleCompact}>{project.title.toLowerCase()}.dev</span>
-                  </div>
-                  <div className={styles.imageWrapper}>
-                    <Image
-                      src={project.image}
-                      alt={project.imageAlt || project.title || 'Project preview'}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 45vw"
-                      className={styles.projectImage}
-                    />
-                    <div className={styles.imageOverlay} />
-                  </div>
+              <div className={styles.cardContent}>
+                <div className={styles.projectHeaderRow}>
+                  <span className={styles.projectCategory}>{t(project.categoryKey)}</span>
+                  <span className={styles.projectIndex}>#{project.index}</span>
                 </div>
 
-                {/* Card Details */}
-                <div className={styles.cardContent}>
-                  
-                  <div className={styles.projectHeaderRow}>
-                    <span className={styles.projectCategory}>{localizedCat}</span>
-                    <span className={styles.projectIndex}>// WORK_{project.index}</span>
-                  </div>
+                <h3 className={styles.cardTitle}>{project.title[curLang]}</h3>
+                <p className={styles.cardDesc}>{t(project.descKey)}</p>
 
-                  <h3 className={styles.cardTitle}>
-                    {project.title}
-                    <span className={styles.arrowIcon}>↗</span>
-                  </h3>
-
-                  <p className={styles.cardDesc}>{localizedDesc}</p>
-                  
-                  <div className={styles.tags}>
-                    {project.tags.map((tag) => (
-                      <span key={tag} className={styles.tag}>
-                        <span className={styles.tagDot} />
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className={styles.cardLinks}>
-                    {project.link && (
-                      <a href={project.link} target="_blank" rel="noopener noreferrer" className={styles.linkBtnPrimary}>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                        {t('projects.liveDemo')}
-                      </a>
-                    )}
-                    {project.github && (
-                      <a href={project.github} target="_blank" rel="noopener noreferrer" className={styles.linkBtnSecondary}>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-                        {t('projects.source')}
-                      </a>
-                    )}
-                  </div>
+                <div className={styles.tags}>
+                  {project.tags.map((tag) => (
+                    <span key={tag} className={styles.tag}>
+                      {tag}
+                    </span>
+                  ))}
                 </div>
 
+                <div className={styles.cardLinks}>
+                  {CASE_STUDIES[project.id] && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className={styles.linkBtnPrimary}
+                    >
+                      {curLang === 'en' ? 'View Architecture & Case Study →' : 'Xem Kiến trúc & Chi tiết →'}
+                    </button>
+                  )}
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.linkBtnPrimary}
+                    >
+                      {t('projects.liveDemo')} ↗
+                    </a>
+                  )}
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.linkBtnSecondary}
+                    >
+                      {t('projects.source')} ↗
+                    </a>
+                  )}
+                </div>
               </div>
-            );
-          })}
+            </article>
+          ))}
         </div>
-
       </div>
+
+      {/* Case Study / Architecture Modal */}
+      {selectedProject && activeCaseStudy && (
+        <div
+          className={styles.modalBackdrop}
+          onClick={() => setSelectedProject(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="case-study-title"
+        >
+          <div className={styles.modalPanel} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeader}>
+              <div>
+                <div className={styles.modalMetaRow}>
+                  <span className={styles.enterpriseBadge}>{t('projects.enterpriseBadge')}</span>
+                  <span className={styles.teamMeta}>
+                    {t(selectedProject.categoryKey)} · {t('projects.teamLabel')}: {selectedProject.team[curLang]}
+                  </span>
+                </div>
+                <h3 id="case-study-title" className={styles.modalTitle}>
+                  {selectedProject.title[curLang]}
+                </h3>
+                <div className={styles.roleText}>{selectedProject.role[curLang]}</div>
+              </div>
+              <button
+                type="button"
+                className={styles.modalCloseBtn}
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close modal"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className={styles.modalBody}>
+              <div className={styles.modalSection}>
+                <h4 className={styles.modalSectionTitle}>
+                  {lang === 'en' ? '01. Problem & Context' : '01. Bài toán & Bối cảnh'}
+                </h4>
+                <p className={styles.modalText}>{activeCaseStudy.problem}</p>
+              </div>
+
+              <div className={styles.modalSection}>
+                <h4 className={styles.modalSectionTitle}>
+                  {lang === 'en' ? '02. System Architecture' : '02. Sơ đồ Kiến trúc'}
+                </h4>
+                <pre className={styles.archDiagram}>{activeCaseStudy.diagram}</pre>
+              </div>
+
+              <div className={styles.modalSection}>
+                <h4 className={styles.modalSectionTitle}>
+                  {lang === 'en' ? '03. Engineering Contributions' : '03. Đóng góp Kỹ thuật Chính'}
+                </h4>
+                <ul className={styles.modalList}>
+                  {activeCaseStudy.highlights.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className={styles.modalSection}>
+                <h4 className={styles.modalSectionTitle}>
+                  {curLang === 'en' ? 'Tech Stack' : 'Công nghệ sử dụng'}
+                </h4>
+                <div className={styles.tags}>
+                  {selectedProject.tags.map((tag) => (
+                    <span key={tag} className={styles.tag}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -95,12 +95,84 @@
 
 .photoDotsWrapper {
   position: absolute;
-  top: 14px;
+  top: 12px;
   left: 14px;
   right: 14px;
   z-index: 20;
   display: flex;
   gap: 5px;
+}
+
+/* Modal Top Bar Navigation */
+.modalTopBar {
+  position: absolute;
+  top: 26px;
+  left: 14px;
+  right: 14px;
+  z-index: 25;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.backToWorkBtn {
+  pointer-events: auto;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.backToWorkBtn:hover {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.backArrow {
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+.backToWorkBtn:hover .backArrow {
+  transform: translateX(-2px);
+}
+
+.closeModalBtn {
+  pointer-events: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.closeModalBtn:hover {
+  background: rgba(239, 68, 68, 0.85);
+  border-color: transparent;
+  transform: scale(1.08);
 }
 
 .photoDot {
