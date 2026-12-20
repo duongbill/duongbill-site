@@ -72,23 +72,33 @@ export default function HeroRoomPreview({ isVi = true }) {
   return (
     <div
       style={{
-        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
         width: '100%',
-        height: '500px',
+        gap: 6,
       }}
     >
-      {/* Frameless 3D canvas floating directly over the hero background */}
-      <div ref={hostRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
-
-      {/* Minimal bottom floating controls */}
+      {/* Frameless 3D canvas */}
       <div
         style={{
-          position: 'absolute',
-          bottom: 4,
-          left: '50%',
-          transform: 'translateX(-50%)',
+          position: 'relative',
+          width: '100%',
+          height: 'clamp(255px, 37vh, 460px)',
+        }}
+      >
+        <div
+          ref={hostRef}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', touchAction: 'pan-y' }}
+        />
+      </div>
+
+      {/* Clean single-row controls positioned cleanly BELOW the 3D room (zero overlap!) */}
+      <div
+        style={{
           display: 'flex',
           alignItems: 'center',
+          justifyContent: 'center',
           gap: 8,
           whiteSpace: 'nowrap',
         }}
@@ -151,7 +161,7 @@ export default function HeroRoomPreview({ isVi = true }) {
           }}
         >
           <PortfolioIcon name="expand" size={13} />
-          <span>{isVi ? 'Khám phá 3D toàn màn hình' : 'Fullscreen 3D Room'}</span>
+          <span>{isVi ? 'Toàn màn hình' : 'Fullscreen'}</span>
         </Link>
       </div>
     </div>

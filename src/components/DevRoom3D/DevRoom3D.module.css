@@ -12,6 +12,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  touch-action: none;
 }
 
 /* 3D Projected Hotspots */
@@ -225,7 +226,7 @@
 /* Bottom Dock */
 .bottomDock {
   position: absolute;
-  bottom: 18px;
+  bottom: max(16px, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   z-index: 20;
@@ -239,6 +240,12 @@
   backdrop-filter: blur(12px);
   max-width: calc(100vw - 24px);
   overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bottomDock::-webkit-scrollbar {
+  display: none;
 }
 
 .dockBtn {
@@ -733,12 +740,76 @@
   .hintDesktop {
     display: none;
   }
+  .topHud {
+    top: max(12px, env(safe-area-inset-top));
+    left: 12px;
+    right: 12px;
+    gap: 8px;
+  }
+  .hudActions {
+    gap: 6px;
+  }
   .panel {
     top: auto;
     left: 12px;
     right: 12px;
-    bottom: 72px;
+    bottom: calc(68px + env(safe-area-inset-bottom));
     width: auto;
     max-height: 60dvh;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .badge3d {
+    display: none;
+  }
+  .brandLogo {
+    padding: 7px 11px;
+    font-size: 0.84rem;
+  }
+  .hudBtn {
+    padding: 7px 10px;
+    font-size: 0.72rem;
+  }
+  .musicControl {
+    padding: 0 10px;
+    height: 32px;
+    gap: 6px;
+  }
+  .musicToggleBtn span {
+    display: none;
+  }
+  .volumeSlider {
+    width: 48px;
+  }
+  .cvModeBtn {
+    padding: 7px 11px;
+    font-size: 0.72rem;
+  }
+  /* Compact circular icon-only hotspots on narrow phones so they don't overlap */
+  .hotspot {
+    padding: 7px;
+    gap: 0;
+  }
+  .hotspotDot,
+  .hotspotPulse {
+    display: none;
+  }
+  .hotspotLabel span {
+    display: none;
+  }
+  .dockBtn {
+    padding: 9px 12px;
+    font-size: 0.74rem;
+  }
+  .panelHeader {
+    padding: 15px 16px 12px;
+  }
+  .panelBody {
+    padding: 14px 16px 18px;
+  }
+  .panelTitle {
+    font-size: 1.12rem;
   }
 }

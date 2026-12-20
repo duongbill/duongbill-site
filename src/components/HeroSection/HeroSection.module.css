@@ -184,12 +184,17 @@
 @media (max-width: 960px) {
   .heroContent {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 18px;
+  }
+
+  .roomCol {
+    order: -1;
   }
 
   .proofStrip {
-    flex-wrap: wrap;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .proofDivider {
@@ -197,9 +202,70 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 540px) {
   .hero {
-    padding: 88px 0 28px;
+    padding: 66px 0 24px;
     min-height: auto;
+  }
+
+  .heroContent {
+    gap: 14px;
+  }
+
+  .textContent {
+    align-items: center;
+    text-align: center;
+  }
+
+  .eyebrow {
+    margin-bottom: 10px;
+    font-size: 0.65rem;
+  }
+
+  .heroTitle {
+    font-size: 2.05rem;
+    margin-bottom: 6px;
+  }
+
+  .heroRole {
+    font-size: 0.96rem;
+    margin-bottom: 12px;
+  }
+
+  .heroDesc {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .proofStrip {
+    padding: 12px 0;
+    margin-bottom: 18px;
+    gap: 8px;
+  }
+
+  .proofItem {
+    align-items: center;
+  }
+
+  .proofItem strong {
+    font-size: 0.86rem;
+  }
+
+  .proofItem span {
+    font-size: 0.62rem;
+  }
+
+  .heroActions {
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btnPrimary,
+  .btnSecondary {
+    min-height: 40px;
+    padding: 9px 15px;
+    font-size: 0.8rem;
   }
 }

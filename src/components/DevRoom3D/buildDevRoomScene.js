@@ -953,10 +953,14 @@ export function initDevRoomScene(container, callbacks = {}) {
 
   const width = container.clientWidth || window.innerWidth;
   const height = container.clientHeight || window.innerHeight;
+  const isPortrait = width / height < 0.85;
 
-  const camera = new THREE.PerspectiveCamera(35, width / height, 0.05, 60);
+  const baseFov = embedded ? 35 : 36;
+  const camera = new THREE.PerspectiveCamera(isPortrait ? 48 : baseFov, width / height, 0.05, 60);
   if (embedded) {
-    camera.position.set(7.1, 5.35, 7.3);
+    camera.position.set(isPortrait ? 8.2 : 7.1, isPortrait ? 6.1 : 5.35, isPortrait ? 8.4 : 7.3);
+  } else if (isPortrait) {
+    camera.position.set(7.6, 5.8, 8.0);
   } else {
     camera.position.set(...CAMERA_PRESETS.overview.pos);
   }
@@ -982,8 +986,10 @@ export function initDevRoomScene(container, callbacks = {}) {
 
   const controls = new OrbitControls(camera, renderer.domElement);
   if (embedded) {
-    controls.target.set(0.05, 1.05, -0.15);
+    controls.target.set(0.05, 0.92, -0.15);
     controls.enableZoom = false;
+  } else if (isPortrait) {
+    controls.target.set(0.05, 1.05, -0.15);
   } else {
     controls.target.set(...CAMERA_PRESETS.overview.target);
   }
@@ -2178,6 +2184,15 @@ export function initDevRoomScene(container, callbacks = {}) {
   let isFlying = false;
 
   function flyTo(zoneId) {
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || window.innerHeight;
+    const portrait = w / h < 0.85;
+    if (zoneId === 'overview' && portrait && !embedded) {
+      targetCamPos.set(7.6, 5.8, 8.0);
+      targetLookAt.set(0.05, 1.05, -0.15);
+      isFlying = true;
+      return;
+    }
     const preset = CAMERA_PRESETS[zoneId] || CAMERA_PRESETS.overview;
     targetCamPos.set(...preset.pos);
     targetLookAt.set(...preset.target);
@@ -2290,6 +2305,8 @@ export function initDevRoomScene(container, callbacks = {}) {
   function onResize() {
     const w = container.clientWidth || window.innerWidth;
     const h = container.clientHeight || window.innerHeight;
+    const portrait = w / h < 0.85;
+    camera.fov = portrait ? 48 : baseFov;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
