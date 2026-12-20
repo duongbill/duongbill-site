@@ -2,18 +2,18 @@
 
 .nav {
   position: fixed;
-  top: 20px;
+  top: 18px;
   left: 50%;
   transform: translateX(-50%);
   width: 92%;
-  max-width: 860px;
+  max-width: 780px;
   z-index: 1000;
   pointer-events: none;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav.scrolled {
-  top: 14px;
+  top: 12px;
 }
 
 .capsule {
@@ -22,81 +22,91 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(10, 15, 30, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 12px;
+  background: rgba(14, 17, 25, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   border-radius: 100px;
-  padding: 6px 20px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  padding: 6px 12px 6px 20px;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
   width: 100%;
-  height: 54px;
+  height: 52px;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav.scrolled .capsule {
-  background: rgba(10, 15, 30, 0.95);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+  background: rgba(12, 15, 22, 0.92);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
 }
 
-/* Left & Right Links */
-.leftLinks {
+/* Balanced Center Links & Right Controls */
+.centerLinks {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
-  flex: 1;
-  flex-basis: 0;
-  justify-content: flex-start;
 }
 
 .rightLinks {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex: 1;
-  flex-basis: 0;
+  gap: 8px;
   justify-content: flex-end;
 }
 
 /* Nav Link */
 .link {
-  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.65);
-  padding: 8px 14px;
+  letter-spacing: 0.02em;
+  color: rgba(226, 232, 240, 0.72);
+  padding: 7px 13px;
   border-radius: 100px;
-  transition: all 0.25s ease;
+  transition: all 0.22s ease;
   white-space: nowrap !important;
   text-decoration: none;
 }
 
 .link:hover {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .link.active {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.11);
   color: #ffffff;
 }
 
-/* Center Logo - Perfectly Centered */
+.roomLink {
+  color: #fde68a;
+  background: rgba(253, 230, 138, 0.08);
+  border: 1px solid rgba(253, 230, 138, 0.22);
+  padding: 6px 12px;
+}
+
+.roomLink:hover {
+  color: #fef3c7;
+  background: rgba(253, 230, 138, 0.16);
+  border-color: rgba(253, 230, 138, 0.45);
+}
+
+/* Left Brand Logo */
 .logo {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 1.18rem;
+  font-size: 1.08rem;
   font-weight: 800;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.03em;
   text-decoration: none;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 1px;
   margin: 0;
   white-space: nowrap !important;
-  z-index: 2;
 }
 
 .logoText {
@@ -315,7 +325,7 @@
 
 /* Responsive breakpoint */
 @media (max-width: 960px) {
-  .leftLinks, .rightLinks {
+  .centerLinks, .rightLinks {
     display: none;
   }
 

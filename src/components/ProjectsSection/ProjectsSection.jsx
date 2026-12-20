@@ -162,6 +162,60 @@ Playwright E2E Automation Pipeline
       ],
     },
   },
+  laocaiverse: {
+    vi: {
+      metrics: [
+        { value: '2.480+ / 24h', label: 'Người dùng sau 1 ngày đầu (822 Google · 1.659 Khách)' },
+        { value: '251 CCU', label: 'Đỉnh online cùng lúc (89 Google · 162 Khách)' },
+      ],
+      problem:
+        'Bài toán kỹ thuật & vận hành thực tế: xây dựng không gian trường học 3D trực tuyến cho cộng đồng học sinh & cựu học sinh THPT Số 1 Lào Cai (hướng tới mở rộng nhiều trường), đón lượng truy cập bùng nổ 2.480+ người dùng chỉ trong 24 giờ đầu ra mắt và đỉnh 251 người online cùng lúc mà vẫn giữ chi phí hạ tầng tối ưu, trải nghiệm mượt trên cả điện thoại lẫn máy tính.',
+      diagram: `Zero-Build 3D Web App & PWA (Three.js + Vanilla JS)
+├── 3D Campus Engine     — view3d, avatar, pets, day/night, emotes, photobooth
+├── Multi-School Packs   — Lazy-load bản đồ riêng từng trường (School.registerPack)
+└── Multiplayer Games    — Cờ tỷ phú, Sâm, Tiến lên, Ma sói, trò chơi lớp học
+         │                                    │
+         │ WebSocket (vị trí & phòng)         │ SDK / HTTPS
+         ▼                                    ▼
+Node.js Realtime Relay (VPS)          Firebase Cloud Platform
+├── Tách phòng theo mã trường         ├── Auth (Google + Khách ẩn danh)
+├── Đồng bộ tọa độ độ trễ thấp        ├── Realtime DB (Multi-school Rules)
+└── Giảm tải băng thông RTDB          ├── Cloud Functions (SePay Webhook)
+                                      └── Analytics Pipeline (Report & Peak CCU)`,
+      highlights: [
+        'Tăng trưởng bùng nổ từ báo cáo hệ thống: đạt 2.481 người dùng chỉ trong 24 giờ đầu ra mắt (822 Google + 1.659 khách).',
+        'Chịu tải lưu lượng tức thời: đạt đỉnh 251 người online đồng thời (89 Google + 162 khách) ngay đêm đầu mở cửa.',
+        'Thiết kế kiến trúc Hybrid Realtime: kết hợp Firebase (Hosting, Auth, RTDB, Cloud Functions SePay) với máy chủ Node.js WebSocket riêng trên VPS để đồng bộ vị trí 3D độ trễ thấp và tối ưu chi phí băng thông.',
+        'Xây dựng kiến trúc đa trường (Multi-school) với script tự sinh database rules theo tiền tố trường (`build-rules.py`) và bộ công cụ phân tích báo cáo (`build-report.js`, `peak.js`) ước lượng Peak CCU & chuẩn hóa dữ liệu lớp/khóa.',
+      ],
+    },
+    en: {
+      metrics: [
+        { value: '2,480+ / 24h', label: 'Users in First 24h (822 Google · 1,659 Guest)' },
+        { value: '251 CCU', label: 'Peak Concurrent Online Users (89 Google · 162 Guest)' },
+      ],
+      problem:
+        'Real-world engineering & scaling challenge: building an interactive 3D virtual school metaverse for Lao Cai High School No. 1 students & alumni (with multi-school extensibility), sustaining a viral surge of 2,480+ users in the first 24 hours and 251 peak concurrent users while keeping infrastructure costs low and performance smooth across mobile & desktop.',
+      diagram: `Zero-Build 3D Web App & PWA (Three.js + Vanilla JS)
+├── 3D Campus Engine     — view3d, avatar, pets, day/night, emotes, photobooth
+├── Multi-School Packs   — Lazy-loaded per-school map packs (School.registerPack)
+└── Multiplayer Games    — Monopoly, Sam, Tien Len, Werewolf, classroom games
+         │                                    │
+         │ WebSocket (positions & rooms)      │ SDK / HTTPS
+         ▼                                    ▼
+Node.js Realtime Relay (VPS)          Firebase Cloud Platform
+├── School-scoped room sharding       ├── Auth (Google + Anonymous Guest)
+├── Low-latency position sync         ├── Realtime DB (Auto-generated Rules)
+└── Offloads RTDB bandwidth cost      ├── Cloud Functions (SePay Webhook)
+                                      └── Analytics Pipeline (Report & Peak CCU)`,
+      highlights: [
+        'Viral launch traction from system reports: 2,481 users within the first 24 hours (822 Google + 1,659 guests).',
+        'Sustained launch-night traffic spike: 251 peak concurrent online users (89 Google + 162 guests) right on launch night.',
+        'Engineered a Hybrid Realtime architecture pairing Firebase (Hosting, Auth, RTDB, SePay Cloud Functions) with a dedicated Node.js WebSocket VPS relay for low-latency 3D movement sync and bandwidth cost control.',
+        'Built multi-school data scoping with automated RTDB rule generation (`build-rules.py`) and an internal reporting pipeline (`build-report.js`, `peak.js`) for class normalization and Peak CCU estimation.',
+      ],
+    },
+  },
 };
 
 const projects = [
@@ -177,7 +231,8 @@ const projects = [
     role: { vi: 'Lập trình viên Full-Stack (Frontend & Java Backend)', en: 'Full-Stack Developer (Frontend & Java Backend)' },
     architecture: 'pnpm/Turborepo Monorepo · Spring Boot + jOOQ',
     tags: ['Next.js', 'React', 'Turborepo', 'Spring Boot', 'jOOQ', 'Rate Limiting'],
-    image: null,
+    image: '/media/projects/t&q.jpg',
+    imageAlt: 'Nền tảng Giao dịch BĐS T&Q preview',
     link: null,
     github: null,
   },
@@ -230,56 +285,38 @@ const projects = [
     github: null,
   },
   {
-    id: 'bc_ban_ve',
+    id: 'laocaiverse',
     index: '05',
-    type: 'personal',
-    categoryCode: 'MOBILE_AI',
-    categoryKey: 'projects.bcCategory',
-    descKey: 'projects.bcDesc',
-    title: { vi: 'Sàn Vé Sự kiện NFT (Web3)', en: 'Festival Ticket Marketplace (Web3)' },
-    team: { vi: 'Mã nguồn mở', en: 'Open Source' },
-    role: { vi: 'Full-Stack & Smart Contracts', en: 'Full-Stack & Smart Contracts' },
-    architecture: 'Solidity NFT · EIP-712 · Giới hạn bán lại 110%',
-    tags: ['Solidity', 'Hardhat', 'TypeScript', 'React', 'EIP-712', 'Node.js'],
-    image: null,
-    link: null,
-    github: 'https://github.com/duongbill/BC_ban_ve',
-  },
-  {
-    id: 'csrf_lab',
-    index: '06',
-    type: 'personal',
-    categoryCode: 'MOBILE_AI',
-    categoryKey: 'projects.csrfCategory',
-    descKey: 'projects.csrfDesc',
-    title: { vi: 'Mô phỏng Tấn công CSRF & Phòng chống OWASP', en: 'CSRF Attack Simulation & OWASP Lab' },
-    team: { vi: 'Mã nguồn mở', en: 'Open Source' },
-    role: { vi: 'Thiết kế kiến trúc & Nghiên cứu OWASP', en: 'System Architect & OWASP Researcher' },
-    architecture: 'Node.js Dual-Server · CSRF Token + SameSite',
-    tags: ['Node.js', 'Express', 'MongoDB', 'OWASP', 'CSRF Protection', 'EJS'],
-    image: null,
-    link: null,
-    github: 'https://github.com/duongbill/mo_phong_tan_cong_CSRF_va_cach_fix',
-  },
-  {
-    id: 'hotel_be',
-    index: '07',
-    type: 'personal',
+    type: 'product',
     categoryCode: 'WEB',
-    categoryKey: 'projects.hotelCategory',
-    descKey: 'projects.hotelDesc',
-    title: { vi: 'Hệ thống Backend Quản lý Khách sạn', en: 'Hotel Management Backend' },
-    team: { vi: 'Mã nguồn mở', en: 'Open Source' },
-    role: { vi: 'Lập trình viên Java Backend', en: 'Java Backend Developer' },
-    architecture: 'Spring Boot · JHipster JDL · JWT + SonarQube',
-    tags: ['Java', 'Spring Boot', 'JHipster', 'JWT', 'MySQL', 'Docker'],
-    image: null,
-    link: null,
-    github: 'https://github.com/duongbill/hotel-project-backend',
+    categoryKey: 'projects.laocaiverseCategory',
+    descKey: 'projects.laocaiverseDesc',
+    title: {
+      vi: 'Lào Cai Verse (LC1 Verse) — Trường học 3D',
+      en: 'Lao Cai Verse (LC1 Verse) — 3D Virtual Campus',
+    },
+    team: {
+      vi: '2.480+ users / 24h · 251 CCU',
+      en: '2,480+ users / 24h · 251 Peak CCU',
+    },
+    role: {
+      vi: 'Creator & Full-Stack / 3D Realtime Engineer',
+      en: 'Creator & Full-Stack / 3D Realtime Engineer',
+    },
+    architecture: 'Three.js 3D PWA · Firebase · Node.js WebSocket VPS',
+    metrics: {
+      vi: ['2.480+ Users / 24h', '251 Peak CCU'],
+      en: ['2,480+ Users / 24h', '251 Peak CCU'],
+    },
+    tags: ['Three.js', 'WebSocket', 'Firebase', 'Node.js', 'Cloud Functions', 'PWA'],
+    image: '/media/projects/laocaiverse.jpg',
+    imageAlt: 'Lào Cai Verse 3D Virtual Campus preview',
+    link: 'https://thptlaocai.web.app',
+    github: null,
   },
   {
     id: 'haidang',
-    index: '08',
+    index: '06',
     type: 'personal',
     categoryCode: 'WEB',
     categoryKey: 'projects.haidangCategory',
@@ -293,7 +330,7 @@ const projects = [
   },
   {
     id: 'smovie',
-    index: '09',
+    index: '07',
     type: 'personal',
     categoryCode: 'WEB',
     categoryKey: 'projects.smovieCategory',
@@ -307,7 +344,7 @@ const projects = [
   },
   {
     id: 'summary',
-    index: '10',
+    index: '08',
     type: 'personal',
     categoryCode: 'MOBILE_AI',
     categoryKey: 'projects.summaryCategory',
@@ -393,7 +430,19 @@ export default function ProjectsSection() {
                     sizes="(max-width: 900px) 100vw, 50vw"
                     className={styles.projectImage}
                   />
-                  <span className={styles.personalBadge}>{t('projects.personalBadge')}</span>
+                  <span
+                    className={
+                      project.type === 'product' || project.type === 'enterprise'
+                        ? styles.liveProductBadge
+                        : styles.personalBadge
+                    }
+                  >
+                    {project.type === 'product'
+                      ? t('projects.liveProductBadge')
+                      : project.type === 'enterprise'
+                        ? t('projects.enterpriseBadge')
+                        : t('projects.personalBadge')}
+                  </span>
                 </div>
               ) : (
                 <div className={styles.enterpriseBanner}>
@@ -423,6 +472,16 @@ export default function ProjectsSection() {
                 <h3 className={styles.cardTitle}>{project.title[curLang]}</h3>
                 <p className={styles.cardDesc}>{t(project.descKey)}</p>
 
+                {project.metrics && (
+                  <div className={styles.metricPills}>
+                    {project.metrics[curLang].map((m) => (
+                      <span key={m} className={styles.metricPill}>
+                        {m}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
                 <div className={styles.tags}>
                   {project.tags.map((tag) => (
                     <span key={tag} className={styles.tag}>
@@ -446,7 +505,11 @@ export default function ProjectsSection() {
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={styles.linkBtnPrimary}
+                      className={
+                        CASE_STUDIES[project.id]
+                          ? styles.linkBtnSecondary
+                          : styles.linkBtnPrimary
+                      }
                     >
                       {t('projects.liveDemo')} ↗
                     </a>
@@ -481,9 +544,16 @@ export default function ProjectsSection() {
             <div className={styles.modalHeader}>
               <div>
                 <div className={styles.modalMetaRow}>
-                  <span className={styles.enterpriseBadge}>{t('projects.enterpriseBadge')}</span>
+                  <span className={styles.enterpriseBadge}>
+                    {selectedProject.type === 'product'
+                      ? t('projects.liveProductBadge')
+                      : t('projects.enterpriseBadge')}
+                  </span>
                   <span className={styles.teamMeta}>
-                    {t(selectedProject.categoryKey)} · {t('projects.teamLabel')}: {selectedProject.team[curLang]}
+                    {t(selectedProject.categoryKey)} ·{' '}
+                    {selectedProject.type === 'enterprise'
+                      ? `${t('projects.teamLabel')}: ${selectedProject.team[curLang]}`
+                      : selectedProject.team[curLang]}
                   </span>
                 </div>
                 <h3 id="case-study-title" className={styles.modalTitle}>
@@ -502,6 +572,17 @@ export default function ProjectsSection() {
             </div>
 
             <div className={styles.modalBody}>
+              {activeCaseStudy.metrics && (
+                <div className={styles.modalMetricsGrid}>
+                  {activeCaseStudy.metrics.map((metric, idx) => (
+                    <div key={idx} className={styles.modalMetricCard}>
+                      <div className={styles.modalMetricValue}>{metric.value}</div>
+                      <div className={styles.modalMetricLabel}>{metric.label}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
               <div className={styles.modalSection}>
                 <h4 className={styles.modalSectionTitle}>
                   {lang === 'en' ? '01. Problem & Context' : '01. Bài toán & Bối cảnh'}

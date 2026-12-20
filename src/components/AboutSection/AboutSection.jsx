@@ -10,31 +10,32 @@ export default function AboutSection() {
   const { t } = useLanguage();
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('duongbill.dev@gmail.com');
+    navigator.clipboard.writeText('duongbill.ba@gmail.com');
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const technicalSkillGroups = [
     {
-      title: t('about.langGroup'),
-      items: ['JavaScript', 'TypeScript', 'Java', 'Solidity'],
-    },
-    {
-      title: t('about.frontendGroup'),
-      items: ['React.js', 'Next.js', 'Angular', 'Nx / Turborepo', 'Tailwind CSS', 'Ant Design / NG-ZORRO'],
-    },
-    {
-      title: t('about.backendGroup'),
-      items: ['Java Spring Boot', 'jOOQ / JPA', 'Flowable BPMN', 'Node.js', 'RESTful API'],
-    },
-    {
-      title: t('about.databaseGroup'),
-      items: ['PostgreSQL', 'MySQL / MariaDB', 'MongoDB'],
+      title: t('about.baGroup'),
+      items: [
+        t('about.skills.reqAnalysis'),
+        t('about.skills.workflowDesign'),
+        t('about.skills.processOpt'),
+        t('about.skills.uatTesting'),
+      ],
     },
     {
       title: t('about.devopsGroup'),
-      items: ['Git / GitHub / GitLab CI/CD', 'pnpm / Turborepo', 'Docker', 'Figma'],
+      items: ['Figma', 'Jira', 'SQL (PostgreSQL / MariaDB / MongoDB)', 'Git / GitHub / GitLab'],
+    },
+    {
+      title: t('about.langGroup'),
+      items: ['JavaScript', 'TypeScript', 'Java (Core)', 'Docker'],
+    },
+    {
+      title: t('about.frontendGroup'),
+      items: ['React.js', 'Next.js', 'Angular', 'Ant Design / NG-ZORRO', 'Three.js'],
     },
     {
       title: t('about.aiTestingGroup'),
@@ -80,9 +81,27 @@ export default function AboutSection() {
     <section id="about" className={styles.about}>
       <div className="container">
         <div className={styles.bentoGrid}>
-          {/* Card 1: Executive Bio & Proof Points */}
+          {/* Card 1: Executive Bio with Portrait & Proof Strip */}
           <div className={`${styles.bentoCard} ${styles.cardBio}`}>
             <div className={styles.bioSplitGrid}>
+              {/* Left: Studio Portrait */}
+              <div className={styles.bioPortraitBox}>
+                <div className={styles.bioPortraitGlow} />
+                <img
+                  src="/media/profile/anhbia.png"
+                  alt="Nguyễn Hải Dương"
+                  className={styles.bioPortraitImg}
+                  width={260}
+                  height={320}
+                />
+                <div className={styles.bioPortraitFade} />
+                <div className={styles.bioPortraitTag}>
+                  <span className={styles.statusPulseDot} />
+                  <span>{t('about.techRole')} · EPU &apos;27</span>
+                </div>
+              </div>
+
+              {/* Right: Editorial Bio & Actions */}
               <div className={styles.bioLeftCol}>
                 <div className={styles.bioHeadingGroup}>
                   <h2 className={styles.bioMainTitle}>{t('about.fullName')}</h2>
@@ -93,7 +112,7 @@ export default function AboutSection() {
 
                 <div className={styles.cvActionsGroup}>
                   <a
-                    href="/cv-nguyenhaiduong0985082004.pdf"
+                    href="/uploads/cv_nguyenhaiduong_BA_0985082004.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.cvBtnPrimary}
@@ -119,26 +138,25 @@ export default function AboutSection() {
                   </a>
                 </div>
               </div>
+            </div>
 
-              <div className={styles.bioRightCol}>
-                <div className={styles.statCardsGrid}>
-                  <div className={styles.statCard}>
-                    <span className={styles.statNumber}>{t('about.stats.gpa')}</span>
-                    <span className={styles.statLabel}>{t('about.stats.gpaDesc')}</span>
-                  </div>
-                  <div className={styles.statCard}>
-                    <span className={styles.statNumber}>{t('about.stats.projects')}</span>
-                    <span className={styles.statLabel}>{t('about.stats.projectsDesc')}</span>
-                  </div>
-                  <div className={styles.statCard}>
-                    <span className={styles.statNumber}>{t('about.stats.stack')}</span>
-                    <span className={styles.statLabel}>{t('about.stats.stackDesc')}</span>
-                  </div>
-                  <div className={styles.statCard}>
-                    <span className={styles.statNumber}>{t('about.stats.productivity')}</span>
-                    <span className={styles.statLabel}>{t('about.stats.productivityDesc')}</span>
-                  </div>
-                </div>
+            {/* Bottom 4-Column Proof Bar */}
+            <div className={styles.statCardsGrid}>
+              <div className={styles.statCard}>
+                <span className={styles.statNumber}>{t('about.stats.gpa')}</span>
+                <span className={styles.statLabel}>{t('about.stats.gpaDesc')}</span>
+              </div>
+              <div className={styles.statCard}>
+                <span className={styles.statNumber}>{t('about.stats.projects')}</span>
+                <span className={styles.statLabel}>{t('about.stats.projectsDesc')}</span>
+              </div>
+              <div className={styles.statCard}>
+                <span className={styles.statNumber}>{t('about.stats.stack')}</span>
+                <span className={styles.statLabel}>{t('about.stats.stackDesc')}</span>
+              </div>
+              <div className={styles.statCard}>
+                <span className={styles.statNumber}>{t('about.stats.productivity')}</span>
+                <span className={styles.statLabel}>{t('about.stats.productivityDesc')}</span>
               </div>
             </div>
 
@@ -209,7 +227,7 @@ export default function AboutSection() {
             <div className={styles.quickConnect}>
               <div className={styles.connectLabel}>{t('about.connectLabel')}</div>
               <div className={styles.copyContainer}>
-                <span className={styles.emailText}>duongbill.dev@gmail.com</span>
+                <span className={styles.emailText}>duongbill.ba@gmail.com</span>
                 <button
                   type="button"
                   onClick={handleCopyEmail}

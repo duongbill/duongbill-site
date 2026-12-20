@@ -4,14 +4,15 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { splitText } from '@/utils/textSplit';
+import PortfolioIcon from '@/components/Icons/PortfolioIcons';
 import styles from './ContactSection.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const contactMethods = [
-  { icon: '📞', label: 'Phone', value: '+84 985 082 004', href: 'tel:+84985082004' },
-  { icon: '✉️', label: 'Email', value: 'duongbill.dev@gmail.com', href: 'mailto:duongbill.dev@gmail.com' },
-  { icon: '💬', label: 'Telegram', value: '@duonggbill', href: 'https://t.me/duonggbill' },
+  { icon: 'phone', label: 'Phone', value: '+84 985 082 004', href: 'tel:+84985082004' },
+  { icon: 'mail', label: 'Email', value: 'duongbill.ba@gmail.com', href: 'mailto:duongbill.ba@gmail.com' },
+  { icon: 'message', label: 'Telegram', value: '@duonggbill', href: 'https://t.me/duonggbill' },
 ];
 
 export default function ContactSection() {
@@ -76,7 +77,9 @@ export default function ContactSection() {
               data-animate="contact-card"
               className={styles.card}
             >
-              <span className={styles.cardIcon}>{method.icon}</span>
+              <span className={styles.cardIcon}>
+                <PortfolioIcon name={method.icon} size={24} />
+              </span>
               <h4 className={styles.cardLabel}>{method.label}</h4>
               <span className={styles.cardValue}>{method.value}</span>
               <div className={styles.cardGlow} />
@@ -86,8 +89,8 @@ export default function ContactSection() {
 
         <div data-animate="contact-card" className={styles.cta}>
           <p>Or drop me a line anytime at</p>
-          <a href="mailto:duongbill.dev@gmail.com" className={styles.ctaEmail}>
-            duongbill.dev@gmail.com
+          <a href="mailto:duongbill.ba@gmail.com" className={styles.ctaEmail}>
+            duongbill.ba@gmail.com
           </a>
         </div>
       </div>

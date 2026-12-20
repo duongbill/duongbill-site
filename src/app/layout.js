@@ -11,26 +11,26 @@ const beVietnamPro = Be_Vietnam_Pro({
 
 export const metadata = {
   metadataBase: new URL('https://duongbill.fun'),
-  title: 'Nguyễn Hải Dương (DuongBill) — Full-Stack Developer Portfolio',
+  title: 'Nguyễn Hải Dương (DuongBill) — Business Analyst Portfolio',
   description:
-    'Portfolio của Nguyễn Hải Dương — Lập trình viên Full-Stack (Next.js, React, Angular, Java Spring Boot, Node.js, AI Agents). GPA 3.67/4.0, kinh nghiệm phát triển hệ thống doanh nghiệp tại MII Solution & Zensho HSC.',
+    'Portfolio của Nguyễn Hải Dương — Business Analyst với nền tảng kỹ thuật Full-Stack (Requirement Analysis, Workflow Design, Figma, SQL, Jira, Next.js, Angular, Java Spring Boot). GPA 3.68/4.0, kinh nghiệm làm việc tại MH Solution & Zensho HSC.',
   keywords: [
     'Nguyen Hai Duong',
     'DuongBill',
+    'Business Analyst',
+    'Technical BA',
+    'Workflow Design',
+    'Figma',
+    'SQL',
+    'Jira',
     'Full-Stack Developer',
-    'Next.js',
-    'React',
-    'Angular',
-    'Java Spring Boot',
-    'Node.js',
-    'TypeScript',
     'Portfolio',
   ],
   authors: [{ name: 'Nguyễn Hải Dương', url: 'https://duongbill.fun' }],
   openGraph: {
-    title: 'Nguyễn Hải Dương — Full-Stack Developer Portfolio',
+    title: 'Nguyễn Hải Dương — Business Analyst Portfolio',
     description:
-      'Full-Stack Developer specializing in Next.js, Angular, Java Spring Boot, Node.js & AI-assisted engineering.',
+      'Business Analyst with hands-on Full-Stack engineering background — Requirement Analysis, Workflow Design, Figma, SQL, Jira & AI-assisted delivery.',
     type: 'website',
     locale: 'vi_VN',
   },

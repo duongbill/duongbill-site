@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
+import PortfolioIcon from '@/components/Icons/PortfolioIcons';
 import styles from './Navbar.module.css';
 
 export default function Navbar() {
@@ -64,7 +65,16 @@ export default function Navbar() {
   return (
     <nav className={`${styles.nav} ${isScrolled ? styles.scrolled : ''}`}>
       <div className={styles.capsule}>
-        <div className={styles.leftLinks}>
+        <Link
+          href="/"
+          className={styles.logo}
+          onClick={(e) => handleNavClick(e, '#home')}
+        >
+          <span className={styles.logoText}>Duong</span>
+          <span className={styles.logoDot}>Bill</span>
+        </Link>
+
+        <div className={styles.centerLinks}>
           <a
             href="#about"
             className={`${styles.link} ${activeHash === '#about' ? styles.active : ''}`}
@@ -79,18 +89,6 @@ export default function Navbar() {
           >
             {t('nav.projects')}
           </a>
-        </div>
-
-        <Link
-          href="/"
-          className={styles.logo}
-          onClick={(e) => handleNavClick(e, '#home')}
-        >
-          <span className={styles.logoText}>Duong</span>
-          <span className={styles.logoDot}>Bill</span>
-        </Link>
-
-        <div className={styles.rightLinks}>
           <a
             href="#contact"
             className={`${styles.link} ${activeHash === '#contact' ? styles.active : ''}`}
@@ -98,9 +96,13 @@ export default function Navbar() {
           >
             {t('nav.contact')}
           </a>
+          <Link href="/room" className={`${styles.link} ${styles.roomLink}`}>
+            <PortfolioIcon name="cube" size={13} />
+            <span>{lang === 'vi' ? 'Phòng 3D' : '3D Room'}</span>
+          </Link>
+        </div>
 
-          <div className={styles.navDivider} />
-
+        <div className={styles.rightLinks}>
           <div className={styles.langSegment}>
             <button
               type="button"
@@ -163,6 +165,15 @@ export default function Navbar() {
         >
           {t('nav.contact')}
         </a>
+        <Link
+          href="/room"
+          className={styles.mobileLink}
+          style={{ color: '#6ee7b7', display: 'inline-flex', alignItems: 'center', gap: 8 }}
+          onClick={() => setMobileOpen(false)}
+        >
+          <PortfolioIcon name="cube" size={18} />
+          <span>{lang === 'vi' ? 'Khám phá Phòng 3D' : 'Explore 3D Room'}</span>
+        </Link>
 
         <div className={styles.mobileLangWrapper}>
           <span className={styles.mobileLangLabel}>

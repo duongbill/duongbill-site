@@ -23,8 +23,8 @@ export default function Footer() {
       <div className="container">
         <div className={styles.ctaBlock}>
           <p className={styles.ctaLabel}>{t('footer.workTogether')}</p>
-          <a href="mailto:duongbill.dev@gmail.com" className={styles.ctaEmail}>
-            duongbill.dev@gmail.com
+          <a href="mailto:duongbill.ba@gmail.com" className={styles.ctaEmail}>
+            duongbill.ba@gmail.com
           </a>
         </div>
 

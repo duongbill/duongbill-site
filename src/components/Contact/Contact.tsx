@@ -45,7 +45,7 @@ const Contact = () => {
 	};
 
 	const handleCopyEmail = () => {
-		navigator.clipboard.writeText("duongbill.dev@gmail.com");
+		navigator.clipboard.writeText("duongbill.ba@gmail.com");
 		setCopied(true);
 		setTimeout(() => setCopied(false), 2000);
 	};
@@ -190,7 +190,7 @@ const Contact = () => {
 									onClick={handleCopyEmail}
 									className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-mono transition-colors"
 								>
-									duongbill.dev@gmail.com ·{" "}
+									duongbill.ba@gmail.com ·{" "}
 									<span className="text-zinc-400">
 										{copied ? t("about.copied") : t("about.copy")}
 									</span>
@@ -204,7 +204,7 @@ const Contact = () => {
 							</div>
 							<div className="flex items-center gap-3">
 								<a
-									href="/cv-nguyenhaiduong0985082004.pdf"
+									href="/uploads/cv_nguyenhaiduong_BA_0985082004.pdf"
 									target="_blank"
 									rel="noopener noreferrer"
 									className="text-zinc-300 hover:text-white underline underline-offset-4"

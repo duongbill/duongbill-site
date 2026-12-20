@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Nguyễn Hải Dương — Full-Stack Developer Portfolio';
+export const alt = 'Nguyễn Hải Dương — Business Analyst Portfolio';
 export const size = {
   width: 1200,
   height: 630,
@@ -52,10 +52,10 @@ export default function OpenGraphImage() {
             Nguyễn Hải Dương
           </div>
           <div style={{ fontSize: '36px', fontWeight: 700, color: '#38bdf8' }}>
-            Full-Stack Developer
+            Business Analyst · Technical BA
           </div>
           <div style={{ fontSize: '22px', color: '#94a3b8', maxWidth: '920px', lineHeight: 1.5 }}>
-            Angular · Next.js · React · Java Spring Boot · Node.js · AI Agents · GPA 3.67/4.0 (4x Scholarship)
+            Requirement Analysis · Workflow Design · Figma · SQL · Jira · Full-Stack Background · GPA 3.68/4.0
           </div>
         </div>
 
@@ -74,7 +74,7 @@ export default function OpenGraphImage() {
           <span>•</span>
           <span>1,100+ Production Commits</span>
           <span>•</span>
-          <span>duongbill.dev@gmail.com</span>
+          <span>duongbill.ba@gmail.com</span>
         </div>
       </div>
     ),

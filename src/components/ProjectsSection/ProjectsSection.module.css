@@ -166,6 +166,39 @@
   border-radius: 6px;
 }
 
+.liveProductBadge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6ee7b7;
+  background: rgba(6, 20, 18, 0.88);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.metricPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.metricPill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
 /* Card Body */
 .cardContent {
   padding: 22px;
@@ -387,4 +420,38 @@
   color: var(--text-secondary);
   font-size: 0.88rem;
   line-height: 1.6;
+}
+
+.modalMetricsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.modalMetricCard {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(16, 185, 129, 0.24);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.modalMetricValue {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #6ee7b7;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.modalMetricLabel {
+  font-size: 0.76rem;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+@media (max-width: 540px) {
+  .modalMetricsGrid {
+    grid-template-columns: 1fr;
+  }
 }
