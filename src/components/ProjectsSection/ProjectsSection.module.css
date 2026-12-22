@@ -13,7 +13,7 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
-  color: #60a5fa;
+  color: var(--accent);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   margin-bottom: 10px;
@@ -42,7 +42,7 @@
 }
 
 .filterTab {
-  background: rgba(15, 23, 42, 0.75);
+  background: rgba(24, 19, 26, 0.75);
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 8px 18px;
@@ -117,19 +117,19 @@
 .teamMeta {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: var(--text-secondary);
 }
 
 .archText {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #e2e8f0;
+  color: #efe7dd;
 }
 
 .roleText {
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  color: #60a5fa;
+  color: var(--accent);
 }
 
 /* Personal Project Image */
@@ -137,7 +137,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #0f172a;
+  background: #17131b;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
 }
@@ -159,8 +159,8 @@
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #cbd5e1;
-  background: rgba(6, 9, 19, 0.85);
+  color: #ddd3c7;
+  background: rgba(14, 11, 16, 0.85);
   border: 1px solid var(--border);
   padding: 3px 9px;
   border-radius: 6px;
@@ -219,7 +219,7 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
-  color: #38bdf8;
+  color: var(--accent-strong);
 }
 
 .projectIndex {
@@ -254,9 +254,9 @@
 .tag {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: #cbd5e1;
-  background: rgba(30, 41, 59, 0.8);
-  border: 1px solid rgba(148, 163, 184, 0.14);
+  color: #ddd3c7;
+  background: rgba(34, 28, 36, 0.8);
+  border: 1px solid rgba(214, 196, 176, 0.14);
   padding: 4px 9px;
   border-radius: 6px;
 }
@@ -265,7 +265,7 @@
   display: flex;
   gap: 10px;
   padding-top: 12px;
-  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  border-top: 1px solid rgba(214, 196, 176, 0.1);
 }
 
 .linkBtnPrimary {
@@ -285,9 +285,9 @@
 .linkBtnSecondary {
   padding: 7px 14px;
   border-radius: 8px;
-  background: rgba(30, 41, 59, 0.85);
+  background: rgba(34, 28, 36, 0.85);
   border: 1px solid var(--border);
-  color: #e2e8f0;
+  color: #efe7dd;
   font-size: 0.8rem;
   font-weight: 600;
   transition: border-color 0.2s ease;
@@ -308,7 +308,7 @@
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: rgba(2, 6, 23, 0.82);
+  background: rgba(10, 8, 12, 0.82);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -320,7 +320,7 @@
   max-width: 720px;
   max-height: 88vh;
   background: #0d1324;
-  border: 1px solid rgba(59, 130, 246, 0.35);
+  border: 1px solid rgba(246, 185, 94, 0.35);
   border-radius: 20px;
   display: flex;
   flex-direction: column;
@@ -335,7 +335,7 @@
   gap: 16px;
   padding: 22px 24px;
   border-bottom: 1px solid var(--border);
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(24, 19, 26, 0.85);
 }
 
 .modalMetaRow {
@@ -358,8 +358,8 @@
   height: 34px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: rgba(30, 41, 59, 0.8);
-  color: #cbd5e1;
+  background: rgba(34, 28, 36, 0.8);
+  color: #ddd3c7;
   font-size: 0.9rem;
   flex-shrink: 0;
   transition: border-color 0.2s ease, color 0.2s ease;
@@ -390,7 +390,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #60a5fa;
+  color: var(--accent);
 }
 
 .modalText {
@@ -403,9 +403,9 @@
   font-family: var(--font-mono);
   font-size: 0.78rem;
   line-height: 1.6;
-  color: #e2e8f0;
+  color: #efe7dd;
   background: #060913;
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  border: 1px solid rgba(214, 196, 176, 0.16);
   border-radius: 12px;
   padding: 16px;
   overflow-x: auto;
@@ -429,7 +429,7 @@
 }
 
 .modalMetricCard {
-  background: rgba(15, 23, 42, 0.8);
+  background: rgba(24, 19, 26, 0.8);
   border: 1px solid rgba(16, 185, 129, 0.24);
   border-radius: 12px;
   padding: 12px 14px;
@@ -446,7 +446,7 @@
 
 .modalMetricLabel {
   font-size: 0.76rem;
-  color: #94a3b8;
+  color: var(--text-secondary);
   line-height: 1.4;
 }
 
@@ -454,4 +454,144 @@
   .modalMetricsGrid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Vietnamese labels: main font instead of monospace caps */
+.sectionLabel,
+.filterTab,
+.enterpriseBadge,
+.personalBadge,
+.liveProductBadge,
+.teamMeta,
+.roleText,
+.projectCategory,
+.modalSectionTitle {
+  font-family: var(--font-primary);
+  letter-spacing: 0.03em;
+}
+
+/* ================= warm redesign ================= */
+.sectionLabel {
+  color: var(--accent);
+}
+
+.card {
+  border-radius: 24px;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  border-color: rgba(246, 185, 94, 0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 30px 60px -36px rgba(246, 185, 94, 0.25);
+}
+
+/* image-less enterprise projects get a cover the same size as screenshots */
+.enterpriseBanner {
+  aspect-ratio: 16 / 9;
+  justify-content: space-between;
+  padding: 22px 24px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(246, 185, 94, 0.22), transparent 55%),
+    radial-gradient(circle at 10% 100%, rgba(157, 181, 150, 0.16), transparent 55%),
+    linear-gradient(160deg, #1d171f, #120f14);
+}
+
+.enterpriseBanner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 236, 214, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 236, 214, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, transparent, #000 40%, #000);
+  pointer-events: none;
+}
+
+.bannerTop,
+.bannerBody {
+  position: relative;
+  z-index: 1;
+}
+
+.bannerBody {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.bannerIndex {
+  font-size: clamp(3.2rem, 7vw, 4.6rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  background: linear-gradient(180deg, rgba(255, 207, 135, 0.9), rgba(246, 185, 94, 0.15));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.archText {
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.roleText {
+  color: var(--accent-strong);
+  margin-top: 4px;
+}
+
+.enterpriseBadge,
+.liveProductBadge {
+  background: rgba(246, 185, 94, 0.16);
+  color: var(--accent-strong);
+  border-color: rgba(246, 185, 94, 0.35);
+}
+
+.personalBadge {
+  background: rgba(157, 181, 150, 0.18);
+  color: #cfe0c9;
+  border-color: rgba(157, 181, 150, 0.4);
+}
+
+.filterTab {
+  border-radius: 999px;
+}
+
+.activeTab {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.tag {
+  border-radius: 999px;
+}
+
+.metricPill {
+  background: rgba(157, 181, 150, 0.14);
+  color: #d4e5ce;
+  border-color: rgba(157, 181, 150, 0.35);
+}
+
+/* badges sitting on screenshots need a solid backing to stay readable on white UIs */
+.imageWrapper .liveProductBadge,
+.imageWrapper .personalBadge {
+  background: rgba(18, 14, 20, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.6);
+}
+
+.imageWrapper .liveProductBadge {
+  color: var(--accent-strong);
+  border-color: rgba(246, 185, 94, 0.55);
+}
+
+.imageWrapper .personalBadge {
+  color: #d4e5ce;
+  border-color: rgba(157, 181, 150, 0.55);
 }

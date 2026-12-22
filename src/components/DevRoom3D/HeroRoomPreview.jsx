@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import PortfolioIcon from '@/components/Icons/PortfolioIcons';
 import { initDevRoomScene } from './buildDevRoomScene';
+import { LIFE_THUMBS, PORTRAIT_THUMB, FAMILY_THUMB } from './lifePhotos';
 
 export default function HeroRoomPreview({ isVi = true }) {
   const hostRef = useRef(null);
@@ -50,6 +51,9 @@ export default function HeroRoomPreview({ isVi = true }) {
     if (!hostRef.current) return;
     const api = initDevRoomScene(hostRef.current, {
       embedded: true,
+      lifePhotos: LIFE_THUMBS,
+      portraitPhoto: PORTRAIT_THUMB,
+      familyPhoto: FAMILY_THUMB,
       onSelectZone: (zone) => {
         if (zone === 'music') {
           toggleMusic();

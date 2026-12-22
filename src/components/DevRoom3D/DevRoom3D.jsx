@@ -6,66 +6,13 @@ import { useLanguage } from '@/context/LanguageContext';
 import PortfolioIcon from '@/components/Icons/PortfolioIcons';
 import { initDevRoomScene } from './buildDevRoomScene';
 import styles from './DevRoom3D.module.css';
+import { LIFE_PHOTOS, LIFE_THUMBS, PORTRAIT_PHOTO, PORTRAIT_THUMB, FAMILY_THUMB, thumbOf } from './lifePhotos';
+import { ROOM_PROJECTS } from './roomProjects';
+import { collectClientInfo } from '@/utils/visitorInfo';
 
-const ROOM_PROJECTS = [
-  {
-    id: 'laocaiverse',
-    accent: '#34d399',
-    image: '/media/projects/laocaiverse.jpg',
-    url: 'thptlaocai.web.app',
-    badge: { vi: 'SẢN PHẨM THỰC TẾ', en: 'LIVE PRODUCT' },
-    title: { vi: 'Lào Cai Verse (LC1 Verse) — Trường học 3D', en: 'Lao Cai Verse (LC1 Verse) — 3D Virtual Campus' },
-    metrics: { vi: ['2.480+ Users / 24h', '251 Peak CCU'], en: ['2,480+ Users / 24h', '251 Peak CCU'] },
-    desc: {
-      vi: 'Không gian trường học 3D trực tuyến cho học sinh & cựu học sinh THPT Số 1 Lào Cai (Three.js PWA + Firebase + Node.js WebSocket VPS).',
-      en: 'Interactive 3D school metaverse for Lao Cai High School No. 1 (Three.js PWA + Firebase + Node.js WebSocket VPS).',
-    },
-    tags: ['Three.js', 'WebSocket', 'Firebase', 'Node.js', 'PWA'],
-    link: 'https://thptlaocai.web.app',
-  },
-  {
-    id: 'tq',
-    accent: '#60a5fa',
-    image: '/media/projects/t&q.jpg',
-    url: 'mhsolution · T&Q Platform',
-    badge: { vi: 'DOANH NGHIỆP', en: 'PRODUCTION' },
-    title: { vi: 'Nền tảng Giao dịch BĐS T&Q', en: 'T&Q Online Real Estate Platform' },
-    metrics: { vi: ['640+ Commits', '3 Thành viên'], en: ['640+ Commits', '3 Members'] },
-    desc: {
-      vi: 'Monorepo pnpm/Turborepo (Next.js + React CMS) & Java Spring Boot Backend với jOOQ tìm kiếm động, form đa bước lưu nháp và rate limiting.',
-      en: 'pnpm/Turborepo Monorepo (Next.js + React CMS) & Java Spring Boot backend with jOOQ dynamic search, draft-recovery forms & rate limiting.',
-    },
-    tags: ['Next.js', 'Turborepo', 'Spring Boot', 'jOOQ'],
-  },
-  {
-    id: 'vht',
-    accent: '#818cf8',
-    image: null,
-    url: 'mhsolution · VHT BPMN',
-    badge: { vi: 'DOANH NGHIỆP', en: 'PRODUCTION' },
-    title: { vi: 'Hệ thống Kế hoạch Năm VHT', en: 'VHT Annual Plan Management' },
-    metrics: { vi: ['470+ Commits', '6 Thành viên'], en: ['470+ Commits', '6 Members'] },
-    desc: {
-      vi: 'Nx/Angular kết hợp Java Spring Boot + Flowable BPMN, phân quyền dữ liệu động (Dynamic RBAC) và Audit Log toàn hệ thống.',
-      en: 'Nx/Angular + Java Spring Boot + Flowable BPMN with Dynamic RBAC Data Scoping and system-wide Audit Logging.',
-    },
-    tags: ['Angular', 'Nx', 'Spring Boot', 'Flowable BPMN'],
-  },
-  {
-    id: 'vptw',
-    accent: '#fbbf24',
-    image: null,
-    url: 'mhsolution · VP Trung ương',
-    badge: { vi: 'DOANH NGHIỆP', en: 'PRODUCTION' },
-    title: { vi: 'Hệ thống Tham mưu Thẩm định VP Trung ương', en: 'Central Office Advisory & Appraisal' },
-    metrics: { vi: ['Phê duyệt đa cấp', '5 Thành viên'], en: ['Multi-level Approval', '5 Members'] },
-    desc: {
-      vi: 'Phát triển quy trình thẩm định & phê duyệt đa cấp (hàng chờ phê duyệt, phân công cơ quan thẩm định, xử lý hồ sơ bị từ chối) trên Angular & Spring Boot.',
-      en: 'Multi-level appraisal & approval workflows (approval queues, agency assignment, rejection handling) on Angular & Spring Boot.',
-    },
-    tags: ['Workflow', 'Angular', 'Spring Boot', 'MariaDB'],
-  },
-];
+export { LIFE_PHOTOS, PORTRAIT_PHOTO, ROOM_PROJECTS };
+
+
 
 export default function DevRoom3D() {
   const containerRef = useRef(null);
@@ -81,7 +28,10 @@ export default function DevRoom3D() {
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [volume, setVolume] = useState(0.45);
   const [mood, setMood] = useState('cozy');
-  const [hotspots, setHotspots] = useState({});
+  const [sceneReady, setSceneReady] = useState(false);
+  const [showHint, setShowHint] = useState(true);
+  // Hotspot buttons are positioned straight in the DOM each frame (no React re-render at 60fps).
+  const hotspotRefs = useRef({});
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   // Contact mini-form state
@@ -173,7 +123,18 @@ export default function DevRoom3D() {
         }
       },
       onHoverZone: (zone) => setHoveredZone(zone),
-      onHotspotsUpdate: (positions) => setHotspots(positions),
+      onHotspotsUpdate: (positions) => {
+        for (const [id, pos] of Object.entries(positions)) {
+          const el = hotspotRefs.current[id];
+          if (!el) continue;
+          el.style.transform = `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+          el.style.visibility = pos.visible ? 'visible' : 'hidden';
+        }
+      },
+      onReady: () => setSceneReady(true),
+      lifePhotos: LIFE_THUMBS,
+      portraitPhoto: PORTRAIT_THUMB,
+      familyPhoto: FAMILY_THUMB,
     });
     sceneApiRef.current = api;
     return () => {
@@ -192,7 +153,34 @@ export default function DevRoom3D() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeZone]);
 
+  // Keep the room in the free part of the screen: right of the hero card in overview,
+  // left of the detail panel when a zone is open. Phones stack UI vertically, so no shift.
+  useEffect(() => {
+    const updateFraming = () => {
+      const w = window.innerWidth;
+      let px = 0;
+      if (w > 820) px = activeZone ? -Math.min(410, w - 36) / 2 : Math.min(330, w - 36) / 2 - 40;
+      sceneApiRef.current?.setFraming(px);
+    };
+    updateFraming();
+    window.addEventListener('resize', updateFraming);
+    return () => window.removeEventListener('resize', updateFraming);
+  }, [activeZone]);
+
+  // Auto-hide the onboarding hint after a few seconds.
+  useEffect(() => {
+    if (!sceneReady) return;
+    const t = setTimeout(() => setShowHint(false), 7000);
+    return () => clearTimeout(t);
+  }, [sceneReady]);
+
+  const highlightZone = (zone) => {
+    setHoveredZone(zone);
+    sceneApiRef.current?.setHighlight(zone);
+  };
+
   const handleSelectZone = (zone) => {
+    setShowHint(false);
     if (zone === 'music') {
       toggleMusic();
       return;
@@ -230,6 +218,12 @@ export default function DevRoom3D() {
     setTimeout(() => setCopiedEmail(false), 1800);
   };
 
+  const honeypotRef = useRef(null);
+  const formStartedAt = useRef(0);
+  useEffect(() => {
+    formStartedAt.current = Date.now();
+  }, []);
+
   const handleContactSubmit = async (e) => {
     e.preventDefault();
     if (!form.message.trim()) return;
@@ -239,7 +233,12 @@ export default function DevRoom3D() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          website: honeypotRef.current?.value || '',
+          filledMs: Date.now() - formStartedAt.current,
+          clientInfo: collectClientInfo(),
+        }),
       });
       if (!res.ok) throw new Error('Failed');
       setSendStatus('ok');
@@ -254,9 +253,10 @@ export default function DevRoom3D() {
   const hotspotMeta = [
     { id: 'experience', label: isVi ? 'Kệ tường · Kinh nghiệm & Kỹ năng' : 'Wall Shelf · Experience & Stack', icon: 'briefcase' },
     { id: 'projects', label: isVi ? 'Màn hình · Dự án' : 'Monitor · Projects', icon: 'monitor' },
-    { id: 'about', label: isVi ? 'Góc #Duong · Hồ sơ' : '#Duong · About', icon: 'award' },
+    { id: 'about', label: isVi ? 'Góc áo CR7 · Hồ sơ' : 'CR7 corner · About', icon: 'award' },
     { id: 'cv', label: isVi ? 'Laptop · Tải CV' : 'Laptop · Resume', icon: 'fileText' },
     { id: 'contact', label: isVi ? 'Bể cá · Liên hệ' : 'Aquarium · Contact', icon: 'mail' },
+    { id: 'life', label: isVi ? 'Dây ảnh · Về mình' : 'Photo string · About me', icon: 'camera' },
     {
       id: 'music',
       label: isMusicPlaying
@@ -271,31 +271,44 @@ export default function DevRoom3D() {
   ];
 
   return (
-    <div className={styles.wrapper}>
+    <div className={`${styles.wrapper} ${mood === 'neon' ? styles.moodNeon : ''}`}>
       {/* Fullscreen Three.js Canvas */}
       <div ref={containerRef} className={styles.canvasHost} />
 
-      {/* 3D-Projected Interactive Hotspots */}
-      <div className={styles.hotspotsLayer} aria-hidden={!!activeZone}>
+      {/* Loading veil — fades out after the first frame is drawn */}
+      <div className={`${styles.loader} ${sceneReady ? styles.loaderHidden : ''}`} aria-hidden={sceneReady}>
+        <div className={styles.loaderRing} />
+        <span>{isVi ? 'Đang dọn phòng...' : 'Tidying up the room...'}</span>
+      </div>
+
+      {/* 3D-Projected Interactive Hotspots: compact icon, label expands on hover */}
+      <div className={`${styles.hotspotsLayer} ${activeZone ? styles.hotspotsDimmed : ''}`} aria-hidden={!!activeZone}>
         {hotspotMeta.map((h) => {
-          const pos = hotspots[h.id];
-          if (!pos || !pos.visible) return null;
           const isHovered = hoveredZone === h.id;
           const isActive = activeZone === h.id;
           return (
             <button
               key={h.id}
+              ref={(el) => {
+                hotspotRefs.current[h.id] = el;
+              }}
               type="button"
+              tabIndex={activeZone ? -1 : 0}
               onClick={() => handleSelectZone(h.id)}
-              className={`${styles.hotspot} ${isHovered || isActive ? styles.hotspotActive : ''}`}
-              style={{ transform: `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -100%)` }}
+              onMouseEnter={() => highlightZone(h.id)}
+              onMouseLeave={() => highlightZone(null)}
+              onFocus={() => highlightZone(h.id)}
+              onBlur={() => highlightZone(null)}
+              aria-label={h.label}
+              className={`${styles.hotspot} ${isHovered || isActive ? styles.hotspotActive : ''} ${
+                h.id === 'music' && isMusicPlaying ? styles.hotspotPlaying : ''
+              }`}
+              style={{ visibility: 'hidden' }}
             >
-              <span className={styles.hotspotPulse} />
-              <span className={styles.hotspotDot} />
-              <span className={styles.hotspotLabel} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                <PortfolioIcon name={h.icon} size={13} />
-                <span>{h.label}</span>
+              <span className={styles.hotspotIcon}>
+                <PortfolioIcon name={h.icon} size={14} />
               </span>
+              <span className={styles.hotspotLabel}>{h.label}</span>
             </button>
           );
         })}
@@ -303,66 +316,79 @@ export default function DevRoom3D() {
 
       {/* Top HUD */}
       <header className={styles.topHud}>
-        <div className={styles.brandGroup}>
-          <Link href="/" className={styles.brandLogo}>
-            <span>Duong</span>
-            <span className={styles.brandAccent}>Bill</span>
-            <span className={styles.badge3d}>3D ROOM</span>
-          </Link>
-          <span className={styles.hintDesktop}>
-            {isVi
-              ? 'Kéo để xoay · Cuộn để zoom · Bấm vào đồ vật để khám phá'
-              : 'Drag to orbit · Scroll to zoom · Click objects to explore'}
+        <Link href="/" className={styles.brandLogo}>
+          <span className={styles.brandText}>
+            Duong<span className={styles.brandAccent}>Bill</span>
           </span>
-        </div>
+          <span className={styles.badge3d}>3D</span>
+        </Link>
 
         <div className={styles.hudActions}>
-          <div
-            className={`${styles.musicControl} ${isMusicPlaying ? styles.musicControlActive : ''}`}
-          >
+          <div className={styles.toolbar}>
+            <div className={`${styles.musicControl} ${isMusicPlaying ? styles.musicControlActive : ''}`}>
+              <button
+                type="button"
+                onClick={toggleMusic}
+                className={styles.toolBtn}
+                aria-label={isMusicPlaying ? (isVi ? 'Tắt nhạc' : 'Pause music') : isVi ? 'Bật nhạc' : 'Play music'}
+                title={isMusicPlaying ? 'Không Thể Say' : isVi ? 'Bật nhạc' : 'Play music'}
+              >
+                <span className={isMusicPlaying ? styles.eqBars : styles.hiddenEq} aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                {!isMusicPlaying && <PortfolioIcon name="disc" size={15} />}
+                <span className={styles.toolLabel}>
+                  {isMusicPlaying ? 'Không Thể Say' : isVi ? 'Nhạc' : 'Music'}
+                </span>
+              </button>
+              {isMusicPlaying && (
+                <input
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.05"
+                  value={volume}
+                  onChange={handleVolumeChange}
+                  className={styles.volumeSlider}
+                  style={{ '--vol': `${Math.round(volume * 100)}%` }}
+                  aria-label={isVi ? 'Âm lượng' : 'Volume'}
+                  title={`${Math.round(volume * 100)}%`}
+                />
+              )}
+            </div>
+
+            <span className={styles.toolDivider} />
+
             <button
               type="button"
-              onClick={toggleMusic}
-              className={styles.musicToggleBtn}
+              onClick={toggleMood}
+              className={styles.toolBtn}
+              aria-label={isVi ? 'Đổi ánh sáng' : 'Switch lighting'}
+              title={mood === 'cozy' ? (isVi ? 'Chuyển sang đèn Neon' : 'Switch to Neon') : isVi ? 'Chuyển sang đèn Ấm' : 'Switch to Cozy'}
             >
-              <PortfolioIcon name={isMusicPlaying ? 'volume' : 'disc'} size={14} />
-              <span>{isMusicPlaying ? 'Không Thể Say' : isVi ? 'Bật nhạc' : 'Play Music'}</span>
+              <PortfolioIcon name={mood === 'cozy' ? 'moon' : 'sun'} size={15} />
+              <span className={styles.toolLabel}>
+                {mood === 'cozy' ? (isVi ? 'Neon' : 'Neon') : isVi ? 'Ấm' : 'Cozy'}
+              </span>
             </button>
-            {isMusicPlaying && (
-              <input
-                type="range"
-                min="0"
-                max="1"
-                step="0.05"
-                value={volume}
-                onChange={handleVolumeChange}
-                className={styles.volumeSlider}
-                aria-label={isVi ? 'Âm lượng' : 'Volume'}
-                title={`${Math.round(volume * 100)}%`}
-              />
-            )}
+
+            <span className={styles.toolDivider} />
+
+            <button
+              type="button"
+              onClick={() => changeLanguage(isVi ? 'en' : 'vi')}
+              className={`${styles.toolBtn} ${styles.langBtn}`}
+              aria-label={isVi ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
+            >
+              {isVi ? 'EN' : 'VI'}
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={toggleMood}
-            className={styles.hudBtn}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
-          >
-            <PortfolioIcon name={mood === 'cozy' ? 'moon' : 'sun'} size={14} />
-            <span>{mood === 'cozy' ? (isVi ? 'Đèn Neon' : 'Neon') : isVi ? 'Đèn Ấm' : 'Cozy'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => changeLanguage(isVi ? 'en' : 'vi')}
-            className={styles.hudBtn}
-          >
-            {isVi ? 'EN' : 'VI'}
-          </button>
-
-          <Link href="/" className={styles.cvModeBtn}>
-            {isVi ? 'Chế độ CV 2D ↗' : 'Classic CV 2D ↗'}
+          <Link href="/cv" className={styles.cvModeBtn}>
+            <span>{isVi ? 'CV 2D' : 'Classic CV'}</span>
+            <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </header>
@@ -372,16 +398,12 @@ export default function DevRoom3D() {
         <section className={styles.heroCard} aria-label="Profile Overview">
           <div className={styles.heroStatus}>
             <span className={styles.heroLiveDot} />
-            <span>
-              {isVi ? 'ĐỊNH HƯỚNG BUSINESS ANALYST · HÀ NỘI' : 'BUSINESS ANALYST · TECHNICAL BA · HANOI'}
-            </span>
+            <span>{isVi ? 'Định hướng Business Analyst · Hà Nội' : 'Business Analyst · Technical BA · Hanoi'}</span>
           </div>
-          <h1 className={styles.heroName}>
-            {isVi ? 'Nguyễn Hải Dương' : 'Nguyen Hai Duong'}
-          </h1>
-          <p className={styles.heroRole}>
-            Business Analyst · Full-Stack Background
-          </p>
+          <div>
+            <h1 className={styles.heroName}>{isVi ? 'Nguyễn Hải Dương' : 'Nguyen Hai Duong'}</h1>
+            <p className={styles.heroRole}>Business Analyst · Full-Stack Background</p>
+          </div>
           <p className={styles.heroBio}>
             {isVi
               ? 'Sinh viên năm cuối CNTT ĐH Điện Lực (tốt nghiệp 03/2027) với kinh nghiệm Full-Stack thực chiến & làm việc trực tiếp khách hàng Onsite — cầu nối giữa nghiệp vụ và đội ngũ phát triển.'
@@ -412,12 +434,9 @@ export default function DevRoom3D() {
           </div>
 
           <div className={styles.heroActions}>
-            <button
-              type="button"
-              onClick={() => handleSelectZone('projects')}
-              className={styles.primaryAction}
-            >
-              {isVi ? 'Xem Dự án →' : 'View Projects →'}
+            <button type="button" onClick={() => handleSelectZone('projects')} className={styles.primaryAction}>
+              {isVi ? 'Xem dự án' : 'View projects'}
+              <span aria-hidden="true">→</span>
             </button>
             <a
               href="/uploads/cv_nguyenhaiduong_BA_0985082004.pdf"
@@ -425,11 +444,19 @@ export default function DevRoom3D() {
               rel="noopener noreferrer"
               className={styles.secondaryAction}
             >
-              {isVi ? 'Tải CV BA ↗' : 'BA Resume ↗'}
+              {isVi ? 'Tải CV BA' : 'BA Resume'}
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </section>
       )}
+
+      {/* Onboarding hint, fades after a few seconds or on first interaction */}
+      <div className={`${styles.hint} ${showHint && sceneReady && !activeZone ? styles.hintVisible : ''}`} aria-hidden="true">
+        {isVi
+          ? 'Kéo để xoay · Cuộn để zoom · Bấm vào đồ vật phát sáng để khám phá'
+          : 'Drag to orbit · Scroll to zoom · Click glowing objects to explore'}
+      </div>
 
       {/* Bottom Quick-Jump Navigation Dock */}
       <nav className={styles.bottomDock} aria-label="3D Room Navigation">
@@ -437,11 +464,11 @@ export default function DevRoom3D() {
           type="button"
           onClick={handleResetView}
           className={`${styles.dockBtn} ${!activeZone ? styles.dockBtnActive : ''}`}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
         >
-          <PortfolioIcon name="home" size={14} />
-          <span>{isVi ? 'Tổng quan' : 'Overview'}</span>
+          <PortfolioIcon name="home" size={15} />
+          <span className={styles.dockLabel}>{isVi ? 'Tổng quan' : 'Overview'}</span>
         </button>
+        <span className={styles.dockDivider} />
         {hotspotMeta
           .filter((item) => item.id !== 'music')
           .map((item) => (
@@ -449,11 +476,12 @@ export default function DevRoom3D() {
               key={item.id}
               type="button"
               onClick={() => handleSelectZone(item.id)}
+              onMouseEnter={() => highlightZone(item.id)}
+              onMouseLeave={() => highlightZone(null)}
               className={`${styles.dockBtn} ${activeZone === item.id ? styles.dockBtnActive : ''}`}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
             >
-              <PortfolioIcon name={item.icon} size={14} />
-              <span>{item.label.split(' · ')[1] || item.label}</span>
+              <PortfolioIcon name={item.icon} size={15} />
+              <span className={styles.dockLabel}>{item.label.split(' · ')[1] || item.label}</span>
             </button>
           ))}
       </nav>
@@ -466,9 +494,10 @@ export default function DevRoom3D() {
               <span className={styles.panelEyebrow}>
                 {activeZone === 'experience' && (isVi ? 'KỆ TƯỜNG · KINH NGHIỆM & CÔNG NGHỆ' : 'WALL SHELF · EXPERIENCE & STACK')}
                 {activeZone === 'projects' && (isVi ? 'MÀN HÌNH CHÍNH · DỰ ÁN' : 'MAIN MONITOR · PROJECTS')}
-                {activeZone === 'about' && (isVi ? 'GÓC #DUONG · HỒ SƠ & THÀNH TÍCH' : '#DUONG CORNER · PROFILE & AWARDS')}
+                {activeZone === 'about' && (isVi ? 'GÓC ÁO CR7 · HỒ SƠ & THÀNH TÍCH' : 'CR7 CORNER · PROFILE & AWARDS')}
                 {activeZone === 'cv' && (isVi ? 'LAPTOP · HỒ SƠ ỨNG TUYỂN' : 'LAPTOP · RESUME & SPECS')}
                 {activeZone === 'contact' && (isVi ? 'BỂ THỦY SINH · KẾT NỐI TRỰC TIẾP' : 'AQUARIUM CORNER · CONTACT')}
+                {activeZone === 'life' && (isVi ? 'DÂY ẢNH · NGOÀI CÔNG VIỆC' : 'PHOTO STRING · OFF THE CLOCK')}
               </span>
               <h2 className={styles.panelTitle}>
                 {activeZone === 'experience' && (isVi ? 'Kinh nghiệm & Kỹ năng' : 'Work Experience & Stack')}
@@ -476,6 +505,7 @@ export default function DevRoom3D() {
                 {activeZone === 'about' && (isVi ? 'Nguyễn Hải Dương' : 'Nguyen Hai Duong')}
                 {activeZone === 'cv' && (isVi ? 'Tải CV & Thông tin nhanh' : 'Download CV & Quick Info')}
                 {activeZone === 'contact' && (isVi ? 'Liên hệ hợp tác' : 'Let’s Connect')}
+                {activeZone === 'life' && (isVi ? 'Về mình' : 'About me')}
               </h2>
             </div>
 
@@ -490,6 +520,26 @@ export default function DevRoom3D() {
           </div>
 
           <div className={styles.panelBody}>
+            {activeZone === 'life' && (
+              <div className={styles.stack}>
+                <p className={styles.itemDesc} style={{ marginBottom: 0 }}>
+                  {isVi
+                    ? 'Vài khoảnh khắc của mình ngoài giờ làm việc.'
+                    : 'A few moments of me outside of work.'}
+                </p>
+                <div className={styles.photoGrid}>
+                  {LIFE_PHOTOS.map((src) => (
+                    <a key={src} href={src} target="_blank" rel="noopener noreferrer" className={styles.photoCell}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={thumbOf(src)} alt="" loading="lazy" decoding="async" />
+                    </a>
+                  ))}
+                </div>
+                <Link href="/gallery" className={styles.fullLinkBtn}>
+                  {isVi ? 'Xem toàn bộ thư viện ảnh ↗' : 'Open the full gallery ↗'}
+                </Link>
+              </div>
+            )}
             {activeZone === 'experience' && (
               <div className={styles.stack}>
                 <div className={styles.itemCard}>
@@ -562,7 +612,7 @@ export default function DevRoom3D() {
             {activeZone === 'projects' && (
               <div className={styles.stack}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                  <span style={{ fontSize: '0.74rem', color: '#94a3b8' }}>
+                  <span style={{ fontSize: '0.74rem', color: 'var(--muted)' }}>
                     {isVi ? 'Bấm chọn dự án để hiển thị lên màn hình 3D:' : 'Select a project to show on the 3D monitor:'}
                   </span>
                   {selectedProjectId && (
@@ -587,8 +637,8 @@ export default function DevRoom3D() {
                       className={styles.itemCard}
                       style={{
                         cursor: 'pointer',
-                        borderColor: isSelected ? '#38bdf8' : undefined,
-                        boxShadow: isSelected ? '0 0 0 1px rgba(56, 189, 248, 0.45)' : undefined,
+                        borderColor: isSelected ? 'var(--accent)' : undefined,
+                        boxShadow: isSelected ? '0 0 0 1px var(--accent-soft), 0 10px 30px -12px var(--accent-soft)' : undefined,
                       }}
                     >
                       <div className={styles.itemTop}>
@@ -630,7 +680,7 @@ export default function DevRoom3D() {
                   );
                 })}
 
-                <Link href="/#projects" className={styles.fullLinkBtn}>
+                <Link href="/cv#projects" className={styles.fullLinkBtn}>
                   {isVi ? 'Xem toàn bộ 8 dự án & Sơ đồ kiến trúc →' : 'View All 8 Projects & Architecture →'}
                 </Link>
               </div>
@@ -671,7 +721,7 @@ export default function DevRoom3D() {
                   <span className={styles.itemBadge}>{isVi ? 'GIẢI THƯỞNG (TRÊN KỆ)' : 'AWARDS ON SHELF'}</span>
                   <ul className={styles.awardsList}>
                     <li style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
-                      <PortfolioIcon name="award" size={14} style={{ marginTop: 3, color: '#fde68a' }} />
+                      <PortfolioIcon name="award" size={14} style={{ marginTop: 3, color: 'var(--accent)' }} />
                       <span>
                         {isVi
                           ? 'Huy chương Đồng Ba Lan (2021) & Giải Nhì Tỉnh Lào Cai (2020) — Robot cứu hộ Arduino'
@@ -679,7 +729,7 @@ export default function DevRoom3D() {
                       </span>
                     </li>
                     <li style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
-                      <PortfolioIcon name="award" size={14} style={{ marginTop: 3, color: '#fde68a' }} />
+                      <PortfolioIcon name="award" size={14} style={{ marginTop: 3, color: 'var(--accent)' }} />
                       <span>
                         {isVi
                           ? 'Học bổng Khuyến khích học tập 4 kỳ liên tiếp — ĐH Điện Lực'
@@ -687,7 +737,7 @@ export default function DevRoom3D() {
                       </span>
                     </li>
                     <li style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
-                      <PortfolioIcon name="award" size={14} style={{ marginTop: 3, color: '#fde68a' }} />
+                      <PortfolioIcon name="award" size={14} style={{ marginTop: 3, color: 'var(--accent)' }} />
                       <span>
                         {isVi
                           ? 'Giải Ba Thành phố (2019) — Game Hướng dẫn Sơ cứu'
@@ -771,7 +821,18 @@ export default function DevRoom3D() {
                   </a>
                 </div>
 
-                <form onSubmit={handleContactSubmit} className={styles.contactForm}>
+                <form onSubmit={handleContactSubmit} className={styles.contactForm} style={{ position: 'relative' }}>
+                  {/* honeypot: hidden from people, bots fill it */}
+                  <input
+                    ref={honeypotRef}
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    defaultValue=""
+                    style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+                  />
                   <input
                     type="text"
                     placeholder={isVi ? 'Tên của bạn / Công ty' : 'Your Name / Company'}

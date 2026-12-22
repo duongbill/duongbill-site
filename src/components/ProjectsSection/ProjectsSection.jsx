@@ -391,7 +391,7 @@ export default function ProjectsSection() {
     <section id="projects" className={`section ${styles.projects}`}>
       <div className="container">
         <div className={styles.header}>
-          <span className={styles.sectionLabel}>{t('projects.showcase')}</span>
+          <span className={styles.sectionLabel}>02 · {t('projects.showcase')}</span>
           <h2 className={styles.heading}>
             {t('projects.selected')}{' '}
             <span className="text-gradient">{t('projects.projects')}</span>
@@ -458,8 +458,15 @@ export default function ProjectsSection() {
                         : project.team[curLang]}
                     </span>
                   </div>
-                  <div className={styles.archText}>{project.architecture}</div>
-                  <div className={styles.roleText}>{project.role[curLang]}</div>
+                  <div className={styles.bannerBody}>
+                    <span className={styles.bannerIndex} aria-hidden="true">
+                      {project.index}
+                    </span>
+                    <div>
+                      <div className={styles.archText}>{project.architecture}</div>
+                      <div className={styles.roleText}>{project.role[curLang]}</div>
+                    </div>
+                  </div>
                 </div>
               )}
 

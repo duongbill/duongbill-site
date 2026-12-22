@@ -46,13 +46,13 @@ export default function HeroSection() {
           <h1 className={styles.heroTitle}>{t('hero.titlePart1')}</h1>
 
           <p className={styles.heroRole}>
-            {isVi ? 'Business Analyst · Nền tảng Full-Stack' : 'Business Analyst · Full-Stack Background'}
+            {isVi ? 'Full-Stack Developer · Định hướng Business Analyst' : 'Full-Stack Developer · Moving into Business Analysis'}
           </p>
 
           <p className={styles.heroDesc}>
             {isVi
-              ? 'Sinh viên năm cuối CNTT ĐH Điện Lực (tốt nghiệp 03/2027) với kinh nghiệm thực chiến xây dựng hệ thống doanh nghiệp & làm việc trực tiếp khách hàng Onsite — cầu nối giữa bài toán nghiệp vụ và đội ngũ kỹ thuật.'
-              : 'Final-year IT Engineering student (graduating 03/2027) with hands-on enterprise delivery & Onsite client experience — bridging business requirements and engineering teams.'}
+              ? 'Sinh viên năm cuối CNTT ĐH Điện Lực (tốt nghiệp 03/2027). Hơn 1 năm làm Full-Stack Developer cho các hệ thống doanh nghiệp, từng onsite làm việc trực tiếp với khách hàng — và đang học thêm để theo hướng Business Analyst.'
+              : 'Final-year IT student at EPU (graduating 03/2027). 1+ year as a Full-Stack Developer on enterprise systems, including onsite work with clients — now learning to move into Business Analysis.'}
           </p>
 
           <div className={styles.proofStrip}>
@@ -62,13 +62,13 @@ export default function HeroSection() {
             </div>
             <div className={styles.proofDivider} />
             <div className={styles.proofItem}>
-              <strong>{isVi ? '4+ Dự án' : '4+ Systems'}</strong>
+              <strong>{isVi ? '4 dự án DN' : '4 enterprise projects'}</strong>
               <span>VHT · T&amp;Q · Zensho</span>
             </div>
             <div className={styles.proofDivider} />
             <div className={styles.proofItem}>
-              <strong>BA + Tech</strong>
-              <span>Figma · SQL · Jira</span>
+              <strong>2.480+</strong>
+              <span>{isVi ? 'Người dùng LC1 Verse / 24h' : 'LC1 Verse users / 24h'}</span>
             </div>
           </div>
 

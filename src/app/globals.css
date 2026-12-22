@@ -4,22 +4,27 @@
 
 /* ===== Editorial Obsidian Design System ===== */
 :root {
-  --bg-primary: #07080d;
+  /* Warm "night room" palette — matches the 3D room & scroll story */
+  --bg-primary: #0d0b10;
   --bg-secondary: transparent;
-  --bg-surface: #0d0f17;
-  --bg-card: rgba(12, 14, 22, 0.78);
-  --bg-card-hover: rgba(17, 20, 31, 0.9);
-  --bg-navbar: rgba(9, 11, 18, 0.85);
+  --bg-surface: #16121a;
+  --bg-card: rgba(26, 21, 28, 0.72);
+  --bg-card-hover: rgba(34, 27, 35, 0.86);
+  --bg-inset: rgba(255, 240, 220, 0.035);
+  --bg-navbar: rgba(16, 13, 18, 0.82);
 
-  --text-primary: #f5f5f7;
-  --text-secondary: #9a9fb2;
-  --text-muted: #676c80;
+  --text-primary: #f7f1ea;
+  --text-secondary: #b6ab9f;
+  --text-muted: #7f766c;
 
-  --accent: #5b8cff;
-  --accent-soft: rgba(91, 140, 255, 0.14);
-  --accent-secondary: #93b4ff;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.2);
+  --accent: #f6b95e;
+  --accent-strong: #ffcf87;
+  --accent-ink: #1d1407;
+  --accent-soft: rgba(246, 185, 94, 0.13);
+  --accent-secondary: #ffcf87;
+  --sage: #9db596;
+  --border: rgba(255, 236, 214, 0.09);
+  --border-hover: rgba(255, 220, 180, 0.24);
 
   --font-primary: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', 'Fira Code', Menlo, monospace;
@@ -52,7 +57,8 @@ body {
   font-family: var(--font-primary);
   background-color: var(--bg-primary);
   background-image:
-    radial-gradient(ellipse 70% 45% at 50% -15%, rgba(91, 140, 255, 0.1), transparent 70%);
+    radial-gradient(ellipse 70% 45% at 50% -15%, rgba(246, 185, 94, 0.09), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 100% 60%, rgba(157, 181, 150, 0.05), transparent 70%);
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
@@ -117,11 +123,14 @@ button {
 }
 
 .text-gradient {
-  color: var(--text-primary);
+  background: linear-gradient(100deg, var(--accent-strong), var(--accent) 60%, #e9935a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 ::selection {
-  background: rgba(91, 140, 255, 0.35);
+  background: rgba(246, 185, 94, 0.35);
   color: #ffffff;
 }
 
@@ -205,4 +214,11 @@ button {
       -2.6em 0em 0 0em rgba(255, 255, 255, 0.2),
       -1.8em -1.8em 0 0em rgba(255, 255, 255, 0.2);
   }
+}
+
+/* Section labels in the main font (Vietnamese diacritics) + numbered chapter style */
+.heroSubText {
+  font-family: var(--font-primary);
+  color: var(--accent);
+  letter-spacing: 0.12em;
 }

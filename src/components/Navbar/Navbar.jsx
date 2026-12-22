@@ -21,7 +21,7 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (pathname !== '/') return;
+    if (pathname !== '/cv') return;
     const sections = ['home', 'about', 'projects', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
@@ -53,11 +53,18 @@ export default function Navbar() {
     };
   }, [mobileOpen]);
 
+  // Section anchors live on the CV page (/cv). Elsewhere (gallery, about…) they navigate to /cv#section.
+  const onCv = pathname === '/cv';
+  const sectionHref = (hash) => (onCv ? hash : `/cv${hash}`);
   const handleNavClick = (e, href) => {
     if (!href.startsWith('#')) return;
-    e.preventDefault();
     const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (!onCv || !el) {
+      setMobileOpen(false);
+      return; // let the link navigate to /cv#section
+    }
+    e.preventDefault();
+    el.scrollIntoView({ behavior: 'smooth' });
     setMobileOpen(false);
     setActiveHash(href);
   };
@@ -66,7 +73,7 @@ export default function Navbar() {
     <nav className={`${styles.nav} ${isScrolled ? styles.scrolled : ''}`}>
       <div className={styles.capsule}>
         <Link
-          href="/"
+          href="/cv"
           className={styles.logo}
           onClick={(e) => handleNavClick(e, '#home')}
         >
@@ -76,21 +83,21 @@ export default function Navbar() {
 
         <div className={styles.centerLinks}>
           <a
-            href="#about"
+            href={sectionHref('#about')}
             className={`${styles.link} ${activeHash === '#about' ? styles.active : ''}`}
             onClick={(e) => handleNavClick(e, '#about')}
           >
             {t('nav.about')}
           </a>
           <a
-            href="#projects"
+            href={sectionHref('#projects')}
             className={`${styles.link} ${activeHash === '#projects' ? styles.active : ''}`}
             onClick={(e) => handleNavClick(e, '#projects')}
           >
             {t('nav.projects')}
           </a>
           <a
-            href="#contact"
+            href={sectionHref('#contact')}
             className={`${styles.link} ${activeHash === '#contact' ? styles.active : ''}`}
             onClick={(e) => handleNavClick(e, '#contact')}
           >
@@ -138,28 +145,28 @@ export default function Navbar() {
 
       <div className={`${styles.mobileOverlay} ${mobileOpen ? styles.mobileOverlayOpen : ''}`}>
         <a
-          href="#home"
+          href={sectionHref('#home')}
           className={`${styles.mobileLink} ${activeHash === '#home' ? styles.mobileActive : ''}`}
           onClick={(e) => handleNavClick(e, '#home')}
         >
           {t('nav.home')}
         </a>
         <a
-          href="#about"
+          href={sectionHref('#about')}
           className={`${styles.mobileLink} ${activeHash === '#about' ? styles.mobileActive : ''}`}
           onClick={(e) => handleNavClick(e, '#about')}
         >
           {t('nav.about')}
         </a>
         <a
-          href="#projects"
+          href={sectionHref('#projects')}
           className={`${styles.mobileLink} ${activeHash === '#projects' ? styles.mobileActive : ''}`}
           onClick={(e) => handleNavClick(e, '#projects')}
         >
           {t('nav.projects')}
         </a>
         <a
-          href="#contact"
+          href={sectionHref('#contact')}
           className={`${styles.mobileLink} ${activeHash === '#contact' ? styles.mobileActive : ''}`}
           onClick={(e) => handleNavClick(e, '#contact')}
         >

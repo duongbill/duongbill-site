@@ -1,6 +1,7 @@
 'use client';
 
 import { useLanguage } from '@/context/LanguageContext';
+import PortfolioIcon from '@/components/Icons/PortfolioIcons';
 import styles from './EntryChoiceOverlay.module.css';
 
 export default function EntryChoiceOverlay({ onSelectWork, onSelectLife }) {
@@ -10,7 +11,9 @@ export default function EntryChoiceOverlay({ onSelectWork, onSelectLife }) {
     <div className={styles.alertOverlay}>
       <div className={styles.alertModal}>
         {/* Top Header Badge */}
-        <div className={styles.alertIconBadge}>✨</div>
+        <div className={styles.alertIconBadge}>
+          <PortfolioIcon name="sparkles" size={20} />
+        </div>
 
         <h2 className={styles.alertTitle}>{t('entryModal.title')}</h2>
         <p className={styles.alertDesc}>
@@ -25,7 +28,9 @@ export default function EntryChoiceOverlay({ onSelectWork, onSelectLife }) {
             onClick={onSelectWork}
           >
             <div className={styles.optionHeader}>
-              <span className={styles.optionIcon}>💼</span>
+              <span className={styles.optionIcon}>
+                <PortfolioIcon name="briefcase" size={18} />
+              </span>
               <span className={styles.optionTitle}>{t('entryModal.workTitle')}</span>
             </div>
             <p className={styles.optionSubtitle}>{t('entryModal.workDesc')}</p>
@@ -37,7 +42,9 @@ export default function EntryChoiceOverlay({ onSelectWork, onSelectLife }) {
             onClick={onSelectLife}
           >
             <div className={styles.optionHeader}>
-              <span className={styles.optionIcon}>🔥</span>
+              <span className={styles.optionIcon}>
+                <PortfolioIcon name="flame" size={18} />
+              </span>
               <span className={styles.optionTitle}>{t('entryModal.lifeTitle')}</span>
             </div>
             <p className={styles.optionSubtitle}>{t('entryModal.lifeDesc')}</p>

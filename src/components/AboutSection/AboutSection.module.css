@@ -81,7 +81,7 @@
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #cbd5e1;
+  color: #ddd3c7;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--border);
   padding: 3px 8px;
@@ -111,7 +111,7 @@
 .domainStack {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: #93b4ff;
+  color: var(--accent-strong);
   padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -157,9 +157,9 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
-  color: #93c5fd;
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  color: var(--accent-strong);
+  background: rgba(246, 185, 94, 0.12);
+  border: 1px solid rgba(246, 185, 94, 0.25);
   padding: 4px 12px;
   border-radius: 8px;
 }
@@ -190,7 +190,7 @@
   width: 190px;
   height: 190px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(253, 230, 138, 0.18) 0%, rgba(56, 189, 248, 0.1) 45%, transparent 72%);
+  background: radial-gradient(circle, rgba(253, 230, 138, 0.18) 0%, rgba(255, 207, 135, 0.1) 45%, transparent 72%);
   pointer-events: none;
 }
 
@@ -229,7 +229,7 @@
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
-  color: #e2e8f0;
+  color: #efe7dd;
 }
 
 .bioHeadingGroup {
@@ -359,7 +359,7 @@
 }
 
 .quoteSparkle {
-  color: #60a5fa;
+  color: var(--accent);
 }
 
 /* Specs & Skills Headers */
@@ -368,7 +368,7 @@
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: #60a5fa;
+  color: var(--accent);
   text-transform: uppercase;
   margin-bottom: 18px;
 }
@@ -397,7 +397,7 @@
   align-items: baseline;
   gap: 12px;
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+  border-bottom: 1px solid rgba(214, 196, 176, 0.08);
   font-size: 0.88rem;
 }
 
@@ -413,7 +413,7 @@
 }
 
 .specLink {
-  color: #60a5fa;
+  color: var(--accent);
   font-weight: 600;
   text-align: right;
 }
@@ -423,7 +423,7 @@
 }
 
 .quickConnect {
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(24, 19, 26, 0.85);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 14px;
@@ -455,9 +455,9 @@
 .copyBtn {
   padding: 6px 12px;
   border-radius: 8px;
-  background: rgba(59, 130, 246, 0.16);
-  border: 1px solid rgba(59, 130, 246, 0.35);
-  color: #93c5fd;
+  background: rgba(246, 185, 94, 0.16);
+  border: 1px solid rgba(246, 185, 94, 0.35);
+  color: var(--accent-strong);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 700;
@@ -466,7 +466,7 @@
 }
 
 .copyBtn:hover {
-  background: rgba(59, 130, 246, 0.28);
+  background: rgba(246, 185, 94, 0.28);
 }
 
 .copied {
@@ -503,31 +503,31 @@
 .skillPill {
   font-size: 0.8rem;
   font-weight: 500;
-  color: #e2e8f0;
-  background: rgba(30, 41, 59, 0.85);
+  color: #efe7dd;
+  background: rgba(34, 28, 36, 0.85);
   border: 1px solid var(--border);
   padding: 5px 11px;
   border-radius: 8px;
 }
 
 .skillPillSoft {
-  background: rgba(15, 23, 42, 0.7);
-  color: #cbd5e1;
+  background: rgba(24, 19, 26, 0.7);
+  color: #ddd3c7;
 }
 
 .toggleSkillsBtn {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #93c5fd;
+  color: var(--accent-strong);
   padding: 5px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(59, 130, 246, 0.28);
-  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(246, 185, 94, 0.28);
+  background: rgba(246, 185, 94, 0.08);
   transition: background-color 0.2s ease;
 }
 
 .toggleSkillsBtn:hover {
-  background: rgba(59, 130, 246, 0.18);
+  background: rgba(246, 185, 94, 0.18);
 }
 
 /* Timeline / Experience & Education */
@@ -552,10 +552,17 @@
 }
 
 .timelineColHeading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 1rem;
   font-weight: 700;
   color: #ffffff;
   margin-bottom: 16px;
+}
+
+.timelineColIcon {
+  color: var(--accent);
 }
 
 .achievementsHeading {
@@ -569,7 +576,7 @@
 }
 
 .companyBlock {
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(24, 19, 26, 0.7);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 20px;
@@ -593,7 +600,7 @@
 .companyRole {
   font-size: 0.86rem;
   font-weight: 600;
-  color: #60a5fa;
+  color: var(--accent);
   margin-top: 2px;
 }
 
@@ -601,8 +608,8 @@
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 600;
-  color: #cbd5e1;
-  background: rgba(30, 41, 59, 0.9);
+  color: #ddd3c7;
+  background: rgba(34, 28, 36, 0.9);
   border: 1px solid var(--border);
   padding: 4px 10px;
   border-radius: 8px;
@@ -616,8 +623,8 @@
 }
 
 .projectSubCard {
-  background: rgba(6, 9, 19, 0.55);
-  border: 1px solid rgba(148, 163, 184, 0.1);
+  background: rgba(14, 11, 16, 0.55);
+  border: 1px solid rgba(214, 196, 176, 0.1);
   border-radius: 12px;
   padding: 14px 16px;
 }
@@ -640,8 +647,8 @@
 .teamBadge {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: #94a3b8;
-  background: rgba(30, 41, 59, 0.8);
+  color: var(--text-secondary);
+  background: rgba(34, 28, 36, 0.8);
   padding: 2px 8px;
   border-radius: 6px;
 }
@@ -649,7 +656,7 @@
 .projectSubTech {
   font-family: var(--font-mono);
   font-size: 0.73rem;
-  color: #38bdf8;
+  color: var(--accent-strong);
   margin-bottom: 10px;
 }
 
@@ -665,7 +672,7 @@
 
 /* Education & Achievements */
 .eduCard {
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(24, 19, 26, 0.7);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 18px;
@@ -682,7 +689,7 @@
 }
 
 .achievementCard {
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(24, 19, 26, 0.7);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 16px;
@@ -758,4 +765,255 @@
   .statCardsGrid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Vietnamese labels read badly in a monospace caps face (diacritics collide): use the main font */
+.cardTitle,
+.domainBadge,
+.periodBadge,
+.teamBadge,
+.projectSubTech,
+.achievementBadge,
+.connectLabel {
+  font-family: var(--font-primary);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Outside work ---------- */
+.cardLife {
+  grid-column: span 12;
+}
+
+.lifeGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  margin-top: 18px;
+  align-items: start;
+}
+
+.lifePhotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.lifePhoto {
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.lifePhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.lifePhoto:hover img {
+  transform: scale(1.05);
+}
+
+.hobbyList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.hobbyItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.95rem;
+  color: var(--text-primary, #f1f5f9);
+}
+
+.hobbyIcon {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(246, 185, 94, 0.12);
+}
+
+@media (max-width: 900px) {
+  .lifeGrid {
+    grid-template-columns: 1fr;
+  }
+  .hobbyList {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .hobbyList {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= warm redesign ================= */
+.chapterHeader {
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chapterLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.chapterTitle {
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.bentoCard {
+  background: var(--bg-card);
+  border-color: var(--border);
+  border-radius: 24px;
+  box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 240, 220, 0.04);
+}
+
+.cardTitle {
+  color: var(--accent);
+}
+
+.bioMainTitle {
+  letter-spacing: -0.03em;
+}
+
+.bioTagline {
+  color: var(--accent-strong);
+}
+
+.bioPortraitBox {
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 35%, rgba(246, 185, 94, 0.18), transparent 65%), #141016;
+}
+
+/* experience: a single timeline rail instead of boxes inside boxes */
+.companyBlock {
+  background: none;
+  border: none;
+  border-left: 2px solid rgba(246, 185, 94, 0.35);
+  border-radius: 0;
+  padding: 2px 0 4px 22px;
+  position: relative;
+}
+
+.companyBlock::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(246, 185, 94, 0.18);
+}
+
+.projectSubCard {
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.eduCard,
+.achievementCard {
+  background: var(--bg-inset);
+  border-color: var(--border);
+}
+
+.achievementBadge {
+  background: rgba(246, 185, 94, 0.14);
+  color: var(--accent-strong);
+  border-color: rgba(246, 185, 94, 0.3);
+}
+
+.skillPill {
+  background: var(--bg-inset);
+  border-color: var(--border);
+  border-radius: 999px;
+}
+
+.skillPill:hover {
+  border-color: rgba(246, 185, 94, 0.45);
+  color: var(--accent-strong);
+}
+
+.domainCard {
+  background: var(--bg-inset);
+  border-color: var(--border);
+  border-radius: 18px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.domainCard:hover {
+  border-color: rgba(246, 185, 94, 0.35);
+  transform: translateY(-2px);
+}
+
+.domainIndex {
+  color: rgba(246, 185, 94, 0.55);
+}
+
+.toggleSkillsBtn {
+  border-radius: 999px;
+}
+
+.cvBtnPrimary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.cvBtnPrimary:hover {
+  background: var(--accent-strong);
+}
+
+.hobbyIcon {
+  background: rgba(246, 185, 94, 0.12);
+  color: var(--accent);
+}
+
+.lifePhoto {
+  border-radius: 18px;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.35s ease;
+}
+
+.lifePhoto:nth-child(3n + 1) {
+  --tilt: -1.2deg;
+}
+
+.lifePhoto:nth-child(3n + 2) {
+  --tilt: 0.8deg;
+}
+
+.lifePhoto:nth-child(3n) {
+  --tilt: -0.5deg;
+}
+
+.lifePhoto:hover {
+  transform: rotate(0deg) translateY(-3px);
 }

@@ -1,0 +1,60 @@
+// Projects shown on the room's monitor (shared by /room and the home scroll story).
+export const ROOM_PROJECTS = [
+  {
+    id: 'laocaiverse',
+    accent: '#34d399',
+    image: '/media/projects/laocaiverse.jpg',
+    url: 'thptlaocai.web.app',
+    badge: { vi: 'SẢN PHẨM THỰC TẾ', en: 'LIVE PRODUCT' },
+    title: { vi: 'Lào Cai Verse (LC1 Verse) — Trường học 3D', en: 'Lao Cai Verse (LC1 Verse) — 3D Virtual Campus' },
+    metrics: { vi: ['2.480+ Users / 24h', '251 Peak CCU'], en: ['2,480+ Users / 24h', '251 Peak CCU'] },
+    desc: {
+      vi: 'Không gian trường học 3D trực tuyến cho học sinh & cựu học sinh THPT Số 1 Lào Cai (Three.js PWA + Firebase + Node.js WebSocket VPS).',
+      en: 'Interactive 3D school metaverse for Lao Cai High School No. 1 (Three.js PWA + Firebase + Node.js WebSocket VPS).',
+    },
+    tags: ['Three.js', 'WebSocket', 'Firebase', 'Node.js', 'PWA'],
+    link: 'https://thptlaocai.web.app',
+  },
+  {
+    id: 'tq',
+    accent: '#60a5fa',
+    image: '/media/projects/t&q.jpg',
+    url: 'mhsolution · T&Q Platform',
+    badge: { vi: 'DOANH NGHIỆP', en: 'PRODUCTION' },
+    title: { vi: 'Nền tảng Giao dịch BĐS T&Q', en: 'T&Q Online Real Estate Platform' },
+    metrics: { vi: ['640+ Commits', '3 Thành viên'], en: ['640+ Commits', '3 Members'] },
+    desc: {
+      vi: 'Monorepo pnpm/Turborepo (Next.js + React CMS) & Java Spring Boot Backend với jOOQ tìm kiếm động, form đa bước lưu nháp và rate limiting.',
+      en: 'pnpm/Turborepo Monorepo (Next.js + React CMS) & Java Spring Boot backend with jOOQ dynamic search, draft-recovery forms & rate limiting.',
+    },
+    tags: ['Next.js', 'Turborepo', 'Spring Boot', 'jOOQ'],
+  },
+  {
+    id: 'vht',
+    accent: '#818cf8',
+    image: null,
+    url: 'mhsolution · VHT BPMN',
+    badge: { vi: 'DOANH NGHIỆP', en: 'PRODUCTION' },
+    title: { vi: 'Hệ thống Kế hoạch Năm VHT', en: 'VHT Annual Plan Management' },
+    metrics: { vi: ['470+ Commits', '6 Thành viên'], en: ['470+ Commits', '6 Members'] },
+    desc: {
+      vi: 'Nx/Angular kết hợp Java Spring Boot + Flowable BPMN, phân quyền dữ liệu động (Dynamic RBAC) và Audit Log toàn hệ thống.',
+      en: 'Nx/Angular + Java Spring Boot + Flowable BPMN with Dynamic RBAC Data Scoping and system-wide Audit Logging.',
+    },
+    tags: ['Angular', 'Nx', 'Spring Boot', 'Flowable BPMN'],
+  },
+  {
+    id: 'vptw',
+    accent: '#fbbf24',
+    image: null,
+    url: 'mhsolution · VP Trung ương',
+    badge: { vi: 'DOANH NGHIỆP', en: 'PRODUCTION' },
+    title: { vi: 'Hệ thống Tham mưu Thẩm định VP Trung ương', en: 'Central Office Advisory & Appraisal' },
+    metrics: { vi: ['Phê duyệt đa cấp', '5 Thành viên'], en: ['Multi-level Approval', '5 Members'] },
+    desc: {
+      vi: 'Phát triển quy trình thẩm định & phê duyệt đa cấp (hàng chờ phê duyệt, phân công cơ quan thẩm định, xử lý hồ sơ bị từ chối) trên Angular & Spring Boot.',
+      en: 'Multi-level appraisal & approval workflows (approval queues, agency assignment, rejection handling) on Angular & Spring Boot.',
+    },
+    tags: ['Workflow', 'Angular', 'Spring Boot', 'MariaDB'],
+  },
+];

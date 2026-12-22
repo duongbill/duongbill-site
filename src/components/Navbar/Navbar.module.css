@@ -115,11 +115,11 @@
 }
 
 .logoDot {
-  color: var(--accent, #386ecb);
+  color: var(--accent, var(--accent));
 }
 
 .logo:hover .logoText {
-  color: var(--accent, #386ecb);
+  color: var(--accent, var(--accent));
 }
 
 /* Dividers */
@@ -279,7 +279,7 @@
 }
 
 .mobileActive {
-  color: var(--accent, #386ecb) !important;
+  color: var(--accent, var(--accent)) !important;
   font-weight: 700;
 }
 
@@ -343,4 +343,11 @@
     height: 50px;
     padding: 0 16px;
   }
+}
+
+
+/* warm redesign */
+.capsule {
+  background: var(--bg-navbar);
+  border-color: var(--border);
 }

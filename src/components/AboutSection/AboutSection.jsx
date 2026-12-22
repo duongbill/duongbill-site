@@ -1,13 +1,29 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
+import { LIFE_PHOTOS, thumbOf } from '@/components/DevRoom3D/lifePhotos';
+import PortfolioIcon from '@/components/Icons/PortfolioIcons';
 import styles from './AboutSection.module.css';
+
+// "Outside work" (merged from the old dating profile): [iconName, vi, en]
+const HOBBIES = [
+  ['trophy', 'Fan Cristiano Ronaldo', 'Cristiano Ronaldo fan'],
+  ['mic', 'Nghe HIEUTHUHAI', 'HIEUTHUHAI on repeat'],
+  ['heart', 'BLACKPINK', 'BLACKPINK'],
+  ['fish', 'Nuôi cá thuỷ sinh', 'Planted aquariums'],
+  ['utensils', 'Nấu ăn', 'Cooking'],
+  ['racket', 'Cầu lông · Pickleball', 'Badminton · Pickleball'],
+  ['football', 'Đá bóng', 'Football'],
+  ['chess', 'Cờ vua · Cờ tướng', 'Chess · Xiangqi'],
+];
 
 export default function AboutSection() {
   const [copied, setCopied] = useState(false);
   const [showSoftSkills, setShowSoftSkills] = useState(false);
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const isVi = lang === 'vi';
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText('duongbill.ba@gmail.com');
@@ -49,25 +65,11 @@ export default function AboutSection() {
 
   const softSkillGroups = [
     {
-      title: t('about.languagesSpokenGroup'),
-      items: [t('about.skills.englishB1')],
-    },
-    {
       title: t('about.softSkillsGroup'),
       items: [
         t('about.skills.typingSpeed'),
         t('about.skills.teamWork'),
         t('about.skills.workPressure'),
-      ],
-    },
-    {
-      title: t('about.sportsGroup'),
-      items: [
-        t('about.skills.football'),
-        t('about.skills.badminton'),
-        t('about.skills.pickleball'),
-        t('about.skills.chess'),
-        t('about.skills.xiangqi'),
       ],
     },
   ];
@@ -80,6 +82,13 @@ export default function AboutSection() {
   return (
     <section id="about" className={styles.about}>
       <div className="container">
+        <header className={styles.chapterHeader}>
+          <span className={styles.chapterLabel}>01 · {isVi ? 'Hồ sơ' : 'Profile'}</span>
+          <h2 className={styles.chapterTitle}>
+            {isVi ? 'Đôi điều ' : 'A little '}
+            <span className="text-gradient">{isVi ? 'về mình' : 'about me'}</span>
+          </h2>
+        </header>
         <div className={styles.bentoGrid}>
           {/* Card 1: Executive Bio with Portrait & Proof Strip */}
           <div className={`${styles.bentoCard} ${styles.cardBio}`}>
@@ -140,30 +149,6 @@ export default function AboutSection() {
               </div>
             </div>
 
-            {/* Bottom 4-Column Proof Bar */}
-            <div className={styles.statCardsGrid}>
-              <div className={styles.statCard}>
-                <span className={styles.statNumber}>{t('about.stats.gpa')}</span>
-                <span className={styles.statLabel}>{t('about.stats.gpaDesc')}</span>
-              </div>
-              <div className={styles.statCard}>
-                <span className={styles.statNumber}>{t('about.stats.projects')}</span>
-                <span className={styles.statLabel}>{t('about.stats.projectsDesc')}</span>
-              </div>
-              <div className={styles.statCard}>
-                <span className={styles.statNumber}>{t('about.stats.stack')}</span>
-                <span className={styles.statLabel}>{t('about.stats.stackDesc')}</span>
-              </div>
-              <div className={styles.statCard}>
-                <span className={styles.statNumber}>{t('about.stats.productivity')}</span>
-                <span className={styles.statLabel}>{t('about.stats.productivityDesc')}</span>
-              </div>
-            </div>
-
-            <div className={styles.buildQuoteText}>
-              <span className={styles.quoteSparkle}>✦</span>
-              <span>{t('about.buildQuote')}</span>
-            </div>
           </div>
 
           {/* Card 1.5: Core Engineering Domains */}
@@ -195,6 +180,18 @@ export default function AboutSection() {
                 <div className={styles.specItem}>
                   <span className={styles.specLabel}>{t('about.specName')}</span>
                   <span className={styles.specValue}>{t('about.fullName')}</span>
+                </div>
+                <div className={styles.specItem}>
+                  <span className={styles.specLabel}>{t('about.specBirthday')}</span>
+                  <span className={styles.specValue}>{t('about.specs.birthday')}</span>
+                </div>
+                <div className={styles.specItem}>
+                  <span className={styles.specLabel}>{t('about.specEducation')}</span>
+                  <span className={styles.specValue}>{t('about.specs.education')}</span>
+                </div>
+                <div className={styles.specItem}>
+                  <span className={styles.specLabel}>{t('about.specLanguage')}</span>
+                  <span className={styles.specValue}>{t('about.specs.language')}</span>
                 </div>
                 <div className={styles.specItem}>
                   <span className={styles.specLabel}>{t('about.specRole')}</span>
@@ -249,7 +246,7 @@ export default function AboutSection() {
                 onClick={() => setShowSoftSkills((prev) => !prev)}
                 className={styles.toggleSkillsBtn}
               >
-                {showSoftSkills ? t('about.showLess') : t('about.showMore')}
+                {showSoftSkills ? t('about.showLess') : t('about.showMoreSoft')}
               </button>
             </div>
 
@@ -293,7 +290,10 @@ export default function AboutSection() {
             <div className={styles.timelineSplitGrid}>
               {/* Column 1: Work Experience */}
               <div className={styles.timelineColumn}>
-                <h4 className={styles.timelineColHeading}>💼 {t('about.workExperience')}</h4>
+                <h4 className={styles.timelineColHeading}>
+                  <PortfolioIcon name="briefcase" size={16} className={styles.timelineColIcon} />
+                  {t('about.workExperience')}
+                </h4>
 
                 <div className={styles.experienceList}>
                   {/* MII Solution */}
@@ -356,7 +356,10 @@ export default function AboutSection() {
 
               {/* Column 2: Education & Achievements */}
               <div className={styles.timelineColumn}>
-                <h4 className={styles.timelineColHeading}>🎓 {t('about.education')}</h4>
+                <h4 className={styles.timelineColHeading}>
+                  <PortfolioIcon name="graduationCap" size={16} className={styles.timelineColIcon} />
+                  {t('about.education')}
+                </h4>
 
                 <div className={styles.eduCard}>
                   <div className={styles.companyHeader}>
@@ -369,7 +372,8 @@ export default function AboutSection() {
                 </div>
 
                 <h4 className={`${styles.timelineColHeading} ${styles.achievementsHeading}`}>
-                  🏆 {t('about.achievementsHeading')}
+                  <PortfolioIcon name="trophy" size={16} className={styles.timelineColIcon} />
+                  {t('about.achievementsHeading')}
                 </h4>
 
                 <div className={styles.achievementsList}>
@@ -382,6 +386,39 @@ export default function AboutSection() {
                   ))}
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* Card 5: Outside work (photos + hobbies) */}
+          <div className={`${styles.bentoCard} ${styles.cardLife}`}>
+            <div className={styles.cardHeaderRow}>
+              <div className={styles.timelineBentoHeader}>
+                <h3 className={styles.cardTitle}>{t('about.lifeTitle')}</h3>
+                <span className={styles.cardSub}>{t('about.lifeSub')}</span>
+              </div>
+              <Link href="/gallery" className={styles.toggleSkillsBtn}>
+                {t('about.lifeMore')} →
+              </Link>
+            </div>
+            <div className={styles.lifeGrid}>
+              <div className={styles.lifePhotos}>
+                {LIFE_PHOTOS.slice(0, 6).map((src) => (
+                  <a key={src} href={src} target="_blank" rel="noopener noreferrer" className={styles.lifePhoto}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={thumbOf(src)} alt="" loading="lazy" decoding="async" />
+                  </a>
+                ))}
+              </div>
+              <ul className={styles.hobbyList}>
+                {HOBBIES.map(([icon, vi, en]) => (
+                  <li key={vi} className={styles.hobbyItem}>
+                    <span className={styles.hobbyIcon} aria-hidden="true">
+                      <PortfolioIcon name={icon} size={16} />
+                    </span>
+                    {isVi ? vi : en}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

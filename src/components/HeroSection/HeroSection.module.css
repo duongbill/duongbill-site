@@ -101,7 +101,7 @@
 .proofItem span {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: rgba(148, 163, 184, 0.85);
+  color: rgba(214, 196, 176, 0.85);
 }
 
 .proofDivider {
@@ -268,4 +268,39 @@
     padding: 9px 15px;
     font-size: 0.8rem;
   }
+}
+
+/* Vietnamese labels: main font instead of monospace caps */
+.eyebrow,
+.proofItem span {
+  font-family: var(--font-primary);
+  letter-spacing: 0.06em;
+}
+
+/* ================= warm redesign ================= */
+.heroRole {
+  color: var(--accent-strong);
+}
+
+.liveDot {
+  background: var(--sage);
+  box-shadow: 0 0 0 4px rgba(157, 181, 150, 0.2);
+}
+
+.proofItem strong {
+  color: var(--text-primary);
+}
+
+.btnPrimary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 12px 30px -12px rgba(246, 185, 94, 0.55);
+}
+
+.btnPrimary:hover {
+  background: var(--accent-strong);
+}
+
+.heroTitle {
+  letter-spacing: -0.045em;
 }

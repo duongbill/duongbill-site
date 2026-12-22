@@ -1,18 +1,14 @@
 'use client';
 
-import Layout from '@/components/Layout';
-import HeroSection from '@/components/HeroSection';
-import AboutSection from '@/components/AboutSection';
-import ProjectsSection from '@/components/ProjectsSection';
-import { Contact } from '@/components';
+import dynamic from 'next/dynamic';
+import StoryLoader from '@/components/ScrollRoomDemo/StoryLoader';
 
-export default function Home() {
-  return (
-    <Layout>
-      <HeroSection />
-      <AboutSection />
-      <ProjectsSection />
-      <Contact />
-    </Layout>
-  );
+// The 3D story is client-only; while its code downloads, show the same loading screen it starts with.
+const ScrollRoomDemo = dynamic(() => import('@/components/ScrollRoomDemo/ScrollRoomDemo'), {
+  ssr: false,
+  loading: () => <StoryLoader progress={0.12} />,
+});
+
+export default function HomePage() {
+  return <ScrollRoomDemo />;
 }
